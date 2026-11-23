@@ -1679,3 +1679,32 @@ Z poprzedniej zmiany **zostaje** wyrównanie licznika z doborem zadań: `course_
 tylko słówka, które test powtórkowy umie wziąć (aktywne zadanie w dziale tego kursu). Tamto nie
 dotyczyło tej reguły i jest prawdziwe niezależnie od niej — licznik nie ma pokazywać liczby,
 której nie da się zbić.
+
+## Powtórki mają się kończyć (2026-11-23)
+
+Po kilku tygodniach nauki licznik `🔁` zaczął rosnąć sam z siebie i nie dawał się zbić. Zanim
+cokolwiek zmieniliśmy, policzyłem to symulacją roku nauki na funkcjach FSRS z tej bazy
+(10 nowych słówek dziennie, 85% trafień za pierwszym razem, jedno podejście do powtórek dziennie).
+Wynik: **3560 zaległych słówek po roku** i dokładnie 12 powtórek dziennie w każdym wariancie —
+kolejka zawsze pełna, bo dwunastu powtórek nie starcza na kilkaset słówek. Dług, którego nie da
+się spłacić.
+
+Trzy obserwacje z symulacji, każda sprzeczna z intuicją:
+
+- **Zwiększanie porcji powtórek nic nie daje.** 12, 24, 60 na dzień kończyły rok z podobną
+  kolejką: większa porcja otwiera więcej dni z nauką, więcej dni z nauką to więcej nowych
+  słówek, a te generują więcej powtórek. Pętla domyka się na tym samym poziomie.
+- **Samo wydłużenie terminów też nie wystarcza** — z 3560 schodziło do 1367.
+- **Sam hamulec na nowe słówka też nie** — do 1239. Dopiero jedno z drugim dawało około stu.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Docelowa retencja | 0,90 → **0,85** | 0,90 to nastawienie dla kogoś przed egzaminem; każdy termin mniej więcej się podwaja, a efekt się kumuluje (po trzech trafieniach 173 dni zamiast 46) | 0,80 i 0,75 (mniej powtórek, ale dziecko częściej trafia na słowo już zapomniane) |
+| Co znaczy „łatwe" | trafienie przy **pierwszym podejściu** w sesji | w algorytmie „łatwe" ocenia sam uczący się; dziecko własnej pamięci nie ocenia, więc bierzemy jedyny obiektywny ślad — że nie potrzebowało drugiego podejścia ani podpowiedzi | dotychczasowe „szybkie dotknięcie poniżej 4 s" (przy czterech kafelkach mówiło o szybkości stukania, a przy pisaniu nic) |
+| Kiedy słowo wypada z powtórek | gdy wyliczony termin sięga **kwartału** — dostaje datę sto lat naprzód | FSRS zakłada powroty bez końca; słowo, które wytrzymało kwartał, dziecko umie, a jego pilnowanie zabiera miejsce słowom świeżym. Treść kursu i tak je przypomina | kasowanie wiersza `srs_state` (nie dałoby się tej decyzji cofnąć — tak zostaje stan FSRS) |
+| Co zdejmuje blokadę nauki | **jedna skończona powtórka**, zdana czy nie | dziecko, któremu powtórki idą słabo, najbardziej potrzebuje uczyć się dalej; praca i tak została wykonana, bo każda odpowiedź przesuwa termin słówka niezależnie od wyniku testu | zatrzask „raz podjęty test trzeba zdać" (karał dwa razy: słabym wynikiem i straconym dniem nauki) |
+| Hamulec na nowe słówka | **nie teraz** | to jedyna dźwignia, która naprawdę ogranicza kolejkę (5 nowych dziennie → kilkaset zamiast dwóch tysięcy), ale ogranicza też tempo nauki — osobna decyzja | wprowadzenie go razem z resztą bez pytania |
+
+Po tym pakiecie symulacja kończy rok z kolejką około **2270** zamiast 3560, z czego ponad tysiąc
+słówek wypada z obiegu na stałe. Kolejka nadal rośnie — bez hamulca na nowe słówka inaczej być
+nie może i trzeba o tym pamiętać przy następnej skardze na licznik.

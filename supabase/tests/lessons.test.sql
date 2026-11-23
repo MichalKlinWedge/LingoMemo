@@ -174,7 +174,7 @@ select is((select (result ->> 'correct')::boolean from t_r where step = 'dobrze'
 select is((select (result ->> 'points')::integer from t_r where step = 'dobrze'), 10,
           'za poprawną odpowiedź są punkty');
 select is((select (result ->> 'grade')::integer from t_r where step = 'dobrze'), 4,
-          'szybkie dotknięcie to ocena „łatwe” dla harmonogramu powtórek');
+          'trafienie przy pierwszym podejściu to ocena „łatwe” dla harmonogramu powtórek');
 
 -- Błędna odpowiedź.
 insert into t_r
@@ -278,8 +278,10 @@ select 'sluch-dobrze', public.submit_attempt(
 
 select is((select (result ->> 'correct')::boolean from t_r where step = 'sluch-dobrze'), true,
           'komplet poprawnych par ze słuchu jest uznany');
-select is((select (result ->> 'grade')::integer from t_r where step = 'sluch-dobrze'), 4,
-          'szybkie dopasowanie ze słuchu to ocena „łatwe” dla harmonogramu powtórek');
+-- Poprawne dopiero za drugim podejściem: „łatwe” należy się za trafienie od razu, a tu
+-- przed chwilą poszły przestawione pary. Zostaje „dobrze”.
+select is((select (result ->> 'grade')::integer from t_r where step = 'sluch-dobrze'), 3,
+          'dopasowanie poprawione po błędzie to ocena „dobrze”, nie „łatwe”');
 
 -- Wybór obrazka. Ścieżka właściwego pliku wraca dopiero przy błędzie — w treści zadania jej nie
 -- ma, bo inaczej wystarczyłoby zajrzeć w odpowiedź serwera zamiast patrzeć na obrazki.
@@ -319,8 +321,8 @@ select 'obrazek-dobrze', public.submit_attempt(
 
 select is((select (result ->> 'correct')::boolean from t_r where step = 'obrazek-dobrze'), true,
           'wskazanie właściwego obrazka jest uznane');
-select is((select (result ->> 'grade')::integer from t_r where step = 'obrazek-dobrze'), 4,
-          'szybkie wskazanie obrazka to ocena „łatwe” dla harmonogramu powtórek');
+select is((select (result ->> 'grade')::integer from t_r where step = 'obrazek-dobrze'), 3,
+          'obrazek wskazany po dwóch pomyłkach to ocena „dobrze”, nie „łatwe”');
 
 -- Stan powtórek.
 select ok(

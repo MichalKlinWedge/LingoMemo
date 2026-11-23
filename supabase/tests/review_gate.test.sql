@@ -1,15 +1,16 @@
 -- Bramka zaległych powtórek: dziesięć zaległych słówek zamyka kurs.
 --
--- Reguła ma cztery części i każda da się zepsuć osobno: licznik (co liczymy jako zaległe),
--- zamek (co się zamyka), wyjście (zdany test) i zatrzask (raz podjęty test trzeba zdać).
--- Dlatego test idzie etapami — najpierw dziewięć zaległych i otwarty kurs, potem piętnaście
--- i kurs zamknięty, potem oblany test, na końcu zdany.
+-- Reguła ma trzy części i każda da się zepsuć osobno: licznik (co liczymy jako zaległe), zamek
+-- (co się zamyka) i wyjście (zrobiona powtórka). Dlatego test idzie etapami — najpierw dziewięć
+-- zaległych i otwarty kurs, potem piętnaście i kurs zamknięty, potem oblany test, na końcu zdany.
 --
--- Dwie asercje są tu najważniejsze i obie pilnują pułapek, na które reguła już raz wpadła:
+-- Najważniejsze asercje pilnują pułapek, na które reguła już wpadała:
 --
---   * oblany test NIE otwiera kursu, choć licznik zaległych spada po nim tak samo jak po zdanym
---     (błędna odpowiedź też przesuwa termin słówka — FSRS liczy odstępy w dniach),
---   * zdany test otwiera kurs, choć zaległych zostało więcej niż dziesięć (drugie dziecko
+--   * **oblany test też** zdejmuje blokadę — liczy się zrobiona powtórka, nie jej wynik.
+--     Dawniej było odwrotnie (zatrzask do następnego dnia), ale to karze dwa razy dziecko,
+--     któremu powtórki idą słabo: traciło jeszcze dzień nauki. Praca i tak została wykonana,
+--     bo każda odpowiedź przesuwa termin słówka niezależnie od wyniku testu;
+--   * zrobiona powtórka otwiera kurs, choć zaległych zostało więcej niż dziesięć (drugie dziecko
 --     w tym samym kursie) — inaczej po dłuższej przerwie dziecko dostawałoby test za testem.
 
 begin;
@@ -244,8 +245,8 @@ select is(
   'dwanaście błędnych odpowiedzi to oblany test'
 );
 
--- Tu właśnie reguła raz już pękła: błędna odpowiedź przesuwa termin na jutro, więc po oblanym
--- teście zaległych jest mniej niż dziesięć. Sam licznik otworzyłby kurs za nic.
+-- Błędna odpowiedź też przesuwa termin słówka — na jutro — więc po oblanym teście zaległych
+-- jest mniej niż dziesięć. Praca została wykonana, chocćiaż test nie wyszedł.
 select cmp_ok(
   public.course_due_words((select id from t_kurs), (select id from t_ids where name = 'uczen')),
   '<',
@@ -253,17 +254,33 @@ select cmp_ok(
   'po oblanym teście licznik zaległych spada pod próg'
 );
 
+-- Od `20261123090000_powtorki_lagodniej.sql` liczy się samo podejście, a nie wynik: dziecko,
+-- któremu powtórki idą słabo, najbardziej potrzebuje uczyć się dalej, a nie stracić dzień nauki.
 select ok(
-  public.review_gate_on((select id from t_kurs), (select id from t_ids where name = 'uczen')),
-  'oblany test nie zdejmuje blokady, choć licznik już nie wystarcza'
+  not public.review_gate_on((select id from t_kurs), (select id from t_ids where name = 'uczen')),
+  'oblany test też zdejmuje blokadę — liczy się zrobiona powtórka, nie jej wynik'
 );
 
 select ok(
-  not public.is_lesson_unlocked((select id from t_lesson), (select id from t_ids where name = 'uczen')),
-  'po oblanym teście zwykła lekcja dalej jest zamknięta'
+  public.is_lesson_unlocked((select id from t_lesson), (select id from t_ids where name = 'uczen')),
+  'po oblanym teście zwykła lekcja jest otwarta'
 );
 
--- --- etap 4: zdany test zdejmuje blokadę ---
+-- --- etap 4: zdany test tak samo zdejmuje blokadę ---
+--
+-- Kolejka po etapie 3 zeszła pod próg, a test powtórkowy otwiera się dopiero od `review_test_min`
+-- zaległych — więc żeby w ogóle było do czego podejść, dokładamy kolejce zaległych słówek.
+reset role;
+
+insert into public.srs_state (user_id, concept_id, course_id, stability, difficulty, due_on, reps)
+select (select id from t_ids where name = 'uczen'), s.concept_id, (select id from t_kurs),
+       10, 5, current_date - 1, 2
+  from t_slowka s
+ where s.nr between 19 and 24
+on conflict (user_id, concept_id) do update set due_on = current_date - 1;
+
+select set_config('request.jwt.claims', (select claims from t_claims where name = 'uczen'), true),
+       set_config('role', 'authenticated', true);
 
 insert into t_sesja
 select 'zdana', public.start_lesson_session((select id from t_gate), 'bramka-zdana');
@@ -272,7 +289,7 @@ do $$
 declare
   r record;
 begin
-  for r in select o.exercise_id, o.odp from t_odp o where o.nr between 13 and 15 order by o.nr loop
+  for r in select o.exercise_id, o.odp from t_odp o where o.nr between 19 and 24 order by o.nr loop
     perform public.submit_attempt(
       (select id from t_sesja where nazwa = 'zdana'),
       r.exercise_id,

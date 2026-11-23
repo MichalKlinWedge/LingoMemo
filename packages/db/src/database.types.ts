@@ -1233,6 +1233,9 @@ isOneToOne: false
 "srs_apply":
 { Args: { "p_concept": string,"p_course": string,"p_grade": number,"p_time_zone"?: string,"p_user": string }; Returns: undefined
                            },
+"srs_graduate_days":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "stage_size":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
