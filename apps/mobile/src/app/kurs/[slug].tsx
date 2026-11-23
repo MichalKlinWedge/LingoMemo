@@ -244,10 +244,11 @@ function GateCard({ gate }: { gate: NonNullable<CourseData['gate']> }) {
   return (
     <Card>
       <Title>🔁 Test powtórkowy</Title>
+      {/* Jedno zdanie, bo stan jest teraz jeden — tak samo jak na webie. Wersja „ten test
+          jeszcze nie jest zdany” stała tu na wypadek oblanego testu, a od migracji
+          `20261123090000_powtorki_lagodniej.sql` blokadę zdejmuje sama skończona powtórka. */}
       <Body>
-        {gate.triedToday
-          ? `Ten test jeszcze nie jest zdany — spróbuj jeszcze raz. ${plural(gate.due, WORDS)} czeka na powtórzenie.`
-          : `Uzbierało się ${plural(gate.due, WORDS)} do powtórzenia, więc lekcje chwilę poczekają. Przypomnij sobie te słówka, a potem uczysz się dalej.`}
+        {`Uzbierało się ${plural(gate.due, WORDS)} do powtórzenia, więc lekcje chwilę poczekają. Przypomnij sobie te słówka, a potem uczysz się dalej.`}
       </Body>
       <Button label="Zrób test powtórkowy" onPress={() => router.push(`/lekcja/${gate.lessonId}`)} />
     </Card>

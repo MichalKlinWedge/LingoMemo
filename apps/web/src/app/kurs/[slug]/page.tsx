@@ -208,10 +208,13 @@ async function CourseScreen({ params }: { params: PageProps<"/kurs/[slug]">["par
           <h2 className="card-title">
             <span aria-hidden>🔁 </span>Test powtórkowy
           </h2>
+          {/* Jedno zdanie, bo stan jest teraz jeden. Dotąd stała tu druga wersja — „ten test
+              jeszcze nie jest zdany, spróbuj raz jeszcze” — na wypadek oblanego testu. Od
+              `20261123090000_powtorki_lagodniej.sql` blokadę zdejmuje sama skończona powtórka,
+              więc do tamtego stanu nie da się już dojść: po dowolnym podejściu karty tu nie ma. */}
           <p className="text-base text-zinc-600 dark:text-zinc-400">
-            {bramka.triedToday
-              ? `Ten test jeszcze nie jest zdany — spróbuj jeszcze raz. ${plural(bramka.due, WORDS)} czeka na powtórzenie.`
-              : `Uzbierało się ${plural(bramka.due, WORDS)} do powtórzenia, więc lekcje chwilę poczekają. Przypomnij sobie te słówka, a potem uczysz się dalej.`}
+            Uzbierało się {plural(bramka.due, WORDS)} do powtórzenia, więc lekcje chwilę poczekają.
+            Przypomnij sobie te słówka, a potem uczysz się dalej.
           </p>
           <Link href={`/lekcja/${bramka.lessonId}`} className="btn-primary self-start">
             Zrób test powtórkowy
