@@ -31,7 +31,7 @@ describe('stałe FSRS-6', () => {
 describe('gradeFor', () => {
   it('błędna odpowiedź to „again”', () => {
     expect(gradeFor({ correct: false })).toBe(RATING.again);
-    expect(gradeFor({ correct: false, responseMs: 500, singleTap: true })).toBe(RATING.again);
+    expect(gradeFor({ correct: false, firstTry: true })).toBe(RATING.again);
   });
 
   it('literówka i podpowiedź obniżają ocenę do „hard”', () => {
@@ -39,18 +39,17 @@ describe('gradeFor', () => {
     expect(gradeFor({ correct: true, hintUsed: true })).toBe(RATING.hard);
   });
 
-  it('zwykła poprawna odpowiedź to „good”', () => {
+  it('trafienie za pierwszym podejściem to „easy”', () => {
+    expect(gradeFor({ correct: true, firstTry: true })).toBe(RATING.easy);
+  });
+
+  it('powtórka po błędzie to najwyżej „good”', () => {
     expect(gradeFor({ correct: true })).toBe(RATING.good);
-    expect(gradeFor({ correct: true, responseMs: 9000, singleTap: true })).toBe(RATING.good);
+    expect(gradeFor({ correct: true, firstTry: false })).toBe(RATING.good);
   });
 
-  it('„easy” tylko za szybkie dotknięcie, nigdy za pisanie', () => {
-    expect(gradeFor({ correct: true, responseMs: 1200, singleTap: true })).toBe(RATING.easy);
-    expect(gradeFor({ correct: true, responseMs: 1200, singleTap: false })).toBe(RATING.good);
-    expect(gradeFor({ correct: true, responseMs: 1200 })).toBe(RATING.good);
-  });
-
-  it('literówka bije szybkość', () => {
-    expect(gradeFor({ correct: true, nearMiss: true, responseMs: 800, singleTap: true })).toBe(RATING.hard);
+  it('literówka bije pierwsze podejście', () => {
+    expect(gradeFor({ correct: true, nearMiss: true, firstTry: true })).toBe(RATING.hard);
+    expect(gradeFor({ correct: true, hintUsed: true, firstTry: true })).toBe(RATING.hard);
   });
 });

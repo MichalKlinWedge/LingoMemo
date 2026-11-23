@@ -28,26 +28,30 @@ export const FSRS6_DEFAULT_WEIGHTS = [
 export const FSRS6_BOUNDS = { sMin: 0.001, sMax: 36500, dMin: 1, dMax: 10 } as const;
 
 /**
- * Docelowa retencja: jakie prawdopodobieństwo przypomnienia ma być w dniu powtórki. 0,9 to
- * wartość domyślna algorytmu. Niżej = rzadsze powtórki i więcej zapominania, wyżej = więcej
- * pracy. Sensowny zakres to 0,7–0,97.
+ * Docelowa retencja: jakie prawdopodobieństwo przypomnienia ma być w dniu powtórki. Domyślne
+ * 0,9 oznacza, że algorytm pilnuje pamięci dziecka tak, jak pilnuje się materiału przed
+ * egzaminem — i przy kilkuset słówkach robi z tego kolejkę, której nie da się zbić. 0,85
+ * mniej więcej podwaja każdy termin i to się kumuluje: po trzech trafieniach z rzędu słówko
+ * wraca po 173 dniach zamiast po 46. Sensowny zakres to 0,7–0,97.
  */
-export const DESIRED_RETENTION = 0.9;
+export const DESIRED_RETENTION = 0.85;
 
 /**
- * Czas, poniżej którego poprawna odpowiedź jest „łatwa”. Dotyczy tylko zadań na jedno dotknięcie
- * — przy pisaniu z klawiatury czas mówi więcej o sprawności palców dziecka niż o pamięci.
+ * Od jakiego terminu słówko wypada z powtórek NA STAŁE.
+ *
+ * Świadome odejście od FSRS, który zakłada powroty bez końca. Słówko, które wytrzymało
+ * kwartał, dziecko po prostu umie, a jego dalsze pilnowanie zabiera miejsce w kolejce słowom
+ * świeżym. Przypomni je sama treść kursu — to samo słowo wraca w kolejnych lekcjach i zdaniach.
  */
-export const QUICK_ANSWER_MS = 4000;
+export const GRADUATE_DAYS = 90;
 
 export type AttemptResult = {
   correct: boolean;
   /** Poprawna odpowiedź z tolerowaną literówką — dziecko wie, ale pamięta słabiej. */
   nearMiss?: boolean;
   hintUsed?: boolean;
-  responseMs?: number | null;
-  /** Zadanie na jedno dotknięcie (wybór z listy, dopasowanie), a nie pisanie. */
-  singleTap?: boolean;
+  /** Pierwsze podejście do tego zadania w tej sesji — a nie powtórka po błędzie. */
+  firstTry?: boolean;
 };
 
 /**
@@ -58,12 +62,15 @@ export type AttemptResult = {
 export function gradeFor(result: AttemptResult): Rating {
   if (!result.correct) return RATING.again;
   if (result.nearMiss === true || result.hintUsed === true) return RATING.hard;
-  if (
-    result.singleTap === true &&
-    typeof result.responseMs === 'number' &&
-    result.responseMs <= QUICK_ANSWER_MS
-  ) {
-    return RATING.easy;
-  }
+  // Trafienie za pierwszym podejściem to „łatwe”, nie „dobrze”. W algorytmie „łatwe” znaczy
+  // „trywialne” i zwykle ocenia je sam uczący się — dziecko nie ocenia własnej pamięci, więc
+  // bierzemy jedyny obiektywny ślad, jaki mamy: że nie potrzebowało drugiego podejścia ani
+  // podpowiedzi. Terminy rosną przez to szybciej, niż FSRS by sam zaproponował, i o to chodzi:
+  // słowo umiane ma wypadać z kolejki, a nie wracać co kilka dni.
+  //
+  // Dawniej „łatwe” dostawała szybka odpowiedź na jedno dotknięcie (poniżej czterech sekund).
+  // Czas odpadł: przy wyborze z czterech kafelków mówił głównie o tym, jak szybko dziecko stuka,
+  // a przy pisaniu nie mówił nic.
+  if (result.firstTry === true) return RATING.easy;
   return RATING.good;
 }
