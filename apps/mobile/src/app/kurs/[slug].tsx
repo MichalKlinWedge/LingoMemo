@@ -274,6 +274,8 @@ function LessonTile({
 }) {
   const router = useRouter();
   const [asking, setAsking] = useState(false);
+  /** Czy stoi okno z powodem zamka — otwiera je kółko „i” pod kafelkiem. */
+  const [whyOpen, setWhyOpen] = useState(false);
   const state = lesson.status === 'completed' ? 'done' : lesson.is_unlocked === true ? 'available' : 'locked';
 
   // Kłódka do otwarcia punktem — ale tylko wtedy, gdy punkt jest. Bez punktu zostaje zwykły
@@ -315,10 +317,15 @@ function LessonTile({
     router.push(next ? `/lekcja/${lesson.id}?poziom=${next.level}` : `/lekcja/${lesson.id}`);
   };
 
-  // Zamek bez powodu to dla dziecka ślepa ściana — powód mówimy pod kafelkiem. Powody są cztery
-  // i każdy prowadzi gdzie indziej: do testu powtórkowego, do poprzedniego działu, do reszty
-  // lekcji w tym dziale albo do lekcji obok. Bramka powtórek zamyka cały kurs, więc stoi przed
-  // pozostałymi. Piąte wyjście — punkt odblokowania — dopisujemy tylko tam, gdzie jest do wzięcia.
+  // Zamek bez powodu to dla dziecka ślepa ściana. Powody są cztery i każdy prowadzi gdzie indziej:
+  // do testu powtórkowego, do poprzedniego działu, do reszty lekcji w tym dziale albo do lekcji
+  // obok. Bramka powtórek zamyka cały kurs, więc stoi przed pozostałymi. Piąte wyjście — punkt
+  // odblokowania — dopisujemy tylko tam, gdzie jest do wzięcia.
+  //
+  // Powód NIE stoi wypisany pod kafelkiem: zamknięte lekcje idą rzędami, więc to samo zdanie
+  // powtarzało się kilkanaście razy na ekranie (a przy zamkniętym dziale jeszcze raz w nagłówku)
+  // i kafelki rozjeżdżały się na różną wysokość. Pod kafelkiem zostaje kółko „i”, a zdanie
+  // pokazuje okno po dotknięciu.
   const why =
     data.gate?.active === true
       ? 'Najpierw zdaj test powtórkowy'
@@ -378,7 +385,17 @@ function LessonTile({
           </Pressable>
         )}
       </View>
-      {state === 'locked' && <Text style={styles.why}>{why}</Text>}
+      {state === 'locked' && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${lesson.title} — dlaczego zamknięta?`}
+          hitSlop={10}
+          onPress={() => setWhyOpen(true)}
+          style={({ pressed }) => [styles.why, pressed && styles.pressed]}
+        >
+          <Text style={styles.whyMark}>i</Text>
+        </Pressable>
+      )}
 
       <View style={styles.marks}>
         {Array.from({ length: stages }, (_, i) => i + 1).map((nr) => (
@@ -418,6 +435,8 @@ function LessonTile({
         })}
       </View>
 
+      {whyOpen && <WhyDialog title={lesson.title} why={why} onClose={() => setWhyOpen(false)} />}
+
       {asking && (
         <UnlockDialog
           lesson={lesson}
@@ -430,6 +449,25 @@ function LessonTile({
         />
       )}
     </View>
+  );
+}
+
+/**
+ * Powód zamka w lekcji. Osobne okno, a nie zdanie pod kafelkiem: powód jest taki sam dla całego
+ * rzędu zamkniętych lekcji, więc wypisany przy każdej z nich był szumem — a przeczytać go trzeba
+ * raz, i to tę lekcję, w którą dziecko właśnie próbowało wejść.
+ */
+function WhyDialog({ title, why, onClose }: { title: string; why: string; onClose: () => void }) {
+  return (
+    <Modal visible transparent animationType="fade" onRequestClose={onClose}>
+      <View style={styles.backdrop}>
+        <View style={styles.dialog}>
+          <Title>🔒 {title}</Title>
+          <Body>{why}</Body>
+          <Button label="Rozumiem" onPress={onClose} />
+        </View>
+      </View>
+    </Modal>
   );
 }
 
@@ -642,7 +680,19 @@ const styles = StyleSheet.create({
     width: 34,
   },
   owlText: { fontSize: 18 },
-  why: { color: color.muted, fontSize: 13, textAlign: 'center' },
+  // Kółko „i” zamiast wypisanego powodu. Wielkość i kształt sowy obok, żeby rząd pod tytułem
+  // wyglądał na jedną rodzinę przycisków; pole dotyku powiększa `hitSlop`.
+  why: {
+    alignItems: 'center',
+    backgroundColor: color.background,
+    borderColor: color.line,
+    borderRadius: 999,
+    borderWidth: 2,
+    height: 34,
+    justifyContent: 'center',
+    width: 34,
+  },
+  whyMark: { color: color.muted, fontSize: 18, fontWeight: '700' },
   marks: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 2 },
   markCol: { alignItems: 'center', gap: 2 },
   markStars: { color: color.sun, fontSize: 9, height: 11 },
