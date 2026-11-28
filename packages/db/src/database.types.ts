@@ -988,6 +988,9 @@ isOneToOne: false
 "exercise_stage":
 { Args: { "p_exercise": string,"p_lesson": string }; Returns: number
                            },
+"expand_contractions":
+{ Args: { "p": string }; Returns: string
+                           },
 "finish_lesson_session":
 { Args: { "p_session": string }; Returns: Json
                            },

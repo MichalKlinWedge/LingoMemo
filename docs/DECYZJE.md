@@ -1708,3 +1708,22 @@ Trzy obserwacje z symulacji, każda sprzeczna z intuicją:
 Po tym pakiecie symulacja kończy rok z kolejką około **2270** zamiast 3560, z czego ponad tysiąc
 słówek wypada z obiegu na stałe. Kolejka nadal rośnie — bez hamulca na nowe słówka inaczej być
 nie może i trzeba o tym pamiętać przy następnej skardze na licznik.
+
+## Skrót z apostrofem to druga poprawna forma (2026-11-28)
+
+Dziecko wpisywało „I am happy", gdy w kluczu stało „I'm happy", i dostawało „Prawie!" albo
+czerwony panel. Normalizacja odpowiedzi zamieniała apostrof na spację, więc „I'm" stawało się
+„i m" — od „i am" dalej niż od zupełnie innego słowa. To nie literówka do poprawienia, tylko
+druga poprawna forma tego samego zdania.
+
+Kropka na końcu zdania i spacje wokół odpowiedzi już wcześniej nie miały znaczenia
+(`normalize_answer` zdejmuje interpunkcję i nadmiarowe spacje) — doszły na to testy, żeby
+następna kopia bloku porównania tego nie zgubiła.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Gdzie rozwijać skróty | w **`normalize_answer`**, czyli po obu stronach porównania | normalizacja jest jedna, a gałęzi porównania w `submit_attempt` jest kilka kopii; rozwinięcie po obu stronach działa w każdą stronę — klucz ze skrótem przyjmuje formę pełną i odwrotnie | dopisywanie obu form do `accepted` w plikach treści (siedemdziesiąt plików, a następny import i tak by o tym nie wiedział); osobna gałąź w `submit_attempt` |
+| Które skróty | tylko **jednoznaczne** (`n't`, `'ll`, `'re`, `'ve`, `'m`, `'d`, `can't`, `won't`, `let's`) | rozwinięcie musi być jedno, inaczej zgadujemy za dziecko | `ain't` (bez jednej formy pełnej) |
+| `'s` | rozwijane **tylko po zaimku i słowie pytającym** („it's", „what's") | po nazwie to dopełniacz: „Tom's dog" nie znaczy „Tom is dog" | rozwijanie zawsze (psuje dopełniacz); zrównanie `'s` z „is" i „has" naraz („he is" = „he has" to już nie ta sama odpowiedź) |
+| Pozostałe apostrofy | **usuwane bez śladu**, nie zamieniane na spację | „toms" i „lacqua" też mają się zaliczać; apostrof jest interpunkcją i tak samo jak kropka nie jest treścią odpowiedzi | zamiana na spację (dzieliła „l'acqua" na dwa słowa i robiła z brakującego apostrofu błąd) |
+| Elizje włoskie i francuskie | **nie rozwijamy** | „l'acqua" to jedna forma, nie skrót od „la acqua"; reguły angielskie ich nie dotykają, bo po apostrofie stoi tam samogłoska | wspólna lista skrótów dla wszystkich kursów |
