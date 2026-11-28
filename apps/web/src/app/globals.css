@@ -377,6 +377,32 @@ h2 {
     background: var(--color-brand-light);
   }
 
+  /* Kółko „i” przy zamkniętej lekcji: po kliknięciu mówi, co trzeba zrobić, żeby ją otworzyć
+     (`kurs/[slug]/lock-reason.tsx`). Kształt i wielkość sowy obok, żeby rząd pod tytułem
+     wyglądał na jedną rodzinę przycisków i trafiał w 56 px dla palca. Szarości `.lesson-locked`
+     nie dostaje: to jedyna rzecz w zamkniętym kafelku, która coś robi. */
+  .why-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 9999px;
+    border: 2px solid var(--line);
+    border-bottom-width: 4px;
+    background: var(--surface);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-zinc-500);
+  }
+
+  .why-mark:hover {
+    border-color: var(--color-brand);
+    background: var(--color-brand-light);
+  }
+
   /* Liczba słówek jako plakietka przy sowie. Samo „18" zamiast „18 słówek": przy kilkunastu
      lekcjach w dziale to samo słowo powtarzane pod każdą z nich jest szumem, a liczba i tak
      jest tylko dla dorosłego — dziecko patrzy na kafelek. Znaczenie zostaje w `aria-label`. */

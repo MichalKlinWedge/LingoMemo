@@ -11,6 +11,7 @@ import { Loading, Shell } from "@/components/shell";
 import { requireUser } from "@/lib/auth";
 import { dbLoadError } from "@/lib/db-error";
 
+import { LockReason } from "./lock-reason";
 import { ScrollToUnit } from "./scroll-to-unit";
 import { UnlockLesson } from "./unlock-lesson";
 
@@ -285,6 +286,12 @@ async function CourseScreen({ params }: { params: PageProps<"/kurs/[slug]">["par
               // w tym dziale albo do lekcji obok. Bramka powtórek zamyka cały kurs, więc stoi
               // przed pozostałymi powodami. Piąte wyjście — punkt odblokowania — dopisujemy
               // tylko tam, gdzie naprawdę jest do wzięcia (`is_unlockable` liczy to w bazie).
+              //
+              // Mówi to kółko „i” w rzędzie pod tytułem (`LockReason`), a nie dymek `title`
+              // kłódki: dymka nie ma na telefonie ani na tablecie, czyli tam, gdzie dziecko
+              // w tę kłódkę klika. Wypisany pod kafelkiem powód też nie wchodzi w grę —
+              // zamknięte lekcje idą rzędami, więc jedno zdanie powtarzałoby się kilkanaście
+              // razy na ekranie i rozpychało kolumny na różną wysokość.
               const powod = bramka?.active
                 ? "Najpierw zdaj test powtórkowy"
                 : unitLocked
@@ -348,7 +355,7 @@ async function CourseScreen({ params }: { params: PageProps<"/kurs/[slug]">["par
                         left={punkty}
                       />
                     ) : (
-                      <div className="tile" data-state="locked" aria-label={label} title={powod}>
+                      <div className="tile" data-state="locked" aria-label={label}>
                         {tile}
                       </div>
                     )
@@ -398,6 +405,10 @@ async function CourseScreen({ params }: { params: PageProps<"/kurs/[slug]">["par
                           </Link>
                         )}
                       </span>
+                      {/* Powód zamka — po kliknięciu, nie wypisany pod każdą zamkniętą lekcją.
+                          Stoi i przy kłódce do otwarcia punktem: tam dziecko zobaczy pytanie
+                          o punkt dopiero po kliknięciu w kłódkę, a powodu zamka ono nie podaje. */}
+                      {state === "locked" && <LockReason title={lesson.title} why={powod} />}
                     </span>
                     {/* Jedna linia kwadracików na samym dole kafelka: etapy poziomu łatwego oraz
                         wejścia na średni i trudny. Kwadracik staje także przy JEDNYM etapie:
