@@ -6,7 +6,7 @@
 -- Ten plik pilnuje, żeby każda droga odpowiedzi przechodziła przez tę samą normalizację.
 
 begin;
-select plan(17);
+select plan(29);
 
 create or replace function pg_temp.make_user(p_email text) returns uuid
 language plpgsql as $$
@@ -31,6 +31,34 @@ select is(public.normalize_answer('Zażółć gęślą jaźń'), 'zazolc gesla j
 select is(public.normalize_answer('ŻÓŁW'), public.normalize_answer('zolw'), '„ł" po normalizacji to „l"');
 select is(public.normalize_answer('Łódź!'), 'lodz', 'znak przestankowy nie zmienia odpowiedzi');
 select is(public.normalize_answer('  idę   do   szkoły '), 'ide do szkoly', 'nadmiarowe spacje nie zmieniają odpowiedzi');
+select is(public.normalize_answer('  I am happy.  '), 'i am happy', 'kropka na końcu zdania i spacje wokół nie zmieniają odpowiedzi');
+
+-- --- skróty z apostrofem ---
+--
+-- „I'm" i „I am" to dwie formy tego samego zdania, nie odpowiedź i literówka. Rozwinięcie
+-- liczy się po obu stronach porównania, więc działa też wtedy, gdy skrót stoi w kluczu.
+select is(public.normalize_answer('I''m happy.'), public.normalize_answer('I am happy'),
+  '„I''m" to to samo co „I am"');
+select is(public.normalize_answer('He doesn''t know'), public.normalize_answer('He does not know'),
+  '„doesn''t" to to samo co „does not"');
+select is(public.normalize_answer('I can''t swim'), public.normalize_answer('I cannot swim'),
+  '„can''t" to to samo co „cannot"');
+select is(public.normalize_answer('Let''s go'), public.normalize_answer('Let us go'),
+  '„let''s" to to samo co „let us"');
+select is(public.normalize_answer('We''re ready'), public.normalize_answer('We are ready'),
+  '„we''re" to to samo co „we are"');
+select is(public.normalize_answer('I''ve got it'), public.normalize_answer('I have got it'),
+  '„I''ve" to to samo co „I have"');
+select is(public.normalize_answer('What''s your name?'), 'what is your name',
+  '„what''s" rozwija się do „what is"');
+-- Dopełniacza nie rozwijamy („Tom's" to nie „Tom is"), ale sam apostrof znika bez śladu —
+-- tak samo jak w elizji włoskiej czy francuskiej.
+select is(public.normalize_answer('It''s Tom''s dog'), public.normalize_answer('It is Toms dog'),
+  'dopełniacz zostaje dopełniaczem, apostrof ginie');
+select is(public.normalize_answer('l''acqua'), public.normalize_answer('lacqua'),
+  'apostrof w elizji nie dzieli słowa na dwa');
+select isnt(public.normalize_answer('I am happy'), public.normalize_answer('I am sad'),
+  'inne zdanie dalej jest inną odpowiedzią');
 
 -- --- cała droga odpowiedzi ---
 create temporary table t_ids (name text primary key, id uuid);
@@ -101,6 +129,12 @@ insert into public.exercises (lesson_id, type, sort_order, concept_id, payload, 
 select (select id from t_lesson), 'listening', 6, (select id from p),
        jsonb_build_object('speak', 'turtle', 'lang', 'en-US',
          'accepted', jsonb_build_array('turtle')), 15;
+
+-- Tłumaczenie na angielski ze skrótem w kluczu: dziecko ma prawo napisać formę pełną.
+insert into public.exercises (lesson_id, type, sort_order, payload, points)
+select id, 'translate_ab', 7,
+       jsonb_build_object('prompt', 'Jestem szczęśliwy',
+         'accepted', jsonb_build_array('I''m happy')), 15 from t_lesson;
 
 create temporary table t_ex as
 select e.type::text as type, e.id from public.exercises e where e.lesson_id = (select id from t_lesson);
@@ -173,6 +207,14 @@ select is(
      jsonb_build_object('text', 'ksiazka')) ->> 'correct'),
   'true',
   'wpisana luka w zdaniu przyjmuje odpowiedź bez ogonków'
+);
+
+-- Forma pełna zamiast skrótu z klucza. Nie „Prawie!" i nie prośba o poprawkę — zwykłe zaliczenie.
+select is(
+  (select public.submit_attempt((select id from t_session), (select id from t_ex where type = 'translate_ab'),
+     jsonb_build_object('text', 'I am happy.')) ->> 'correct'),
+  'true',
+  'wpisane „I am happy." zalicza klucz „I''m happy"'
 );
 
 -- Po odpowiedzi werdykt mówi, co dziecko właśnie napisało ze słuchu. Bez tego da się zaliczyć
