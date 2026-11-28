@@ -20,12 +20,12 @@
     { "key": "say.whats-up", "tags": ["👋"], "terms": { "pl": [{ "text": "Co słychać?", "pos": "phrase" }], "en": [{ "text": "What's up?", "pos": "phrase" }] } },
     { "key": "say.are-you-sure", "tags": ["🤔"], "terms": { "pl": [{ "text": "Jesteś pewien?", "pos": "phrase" }], "en": [{ "text": "Are you sure?", "pos": "phrase", "ipa": "/ˌɑː jə ˈʃɔː/" }] } },
     { "key": "verb.put-away", "tags": ["🧺"], "terms": { "pl": [{ "text": "odłożyć", "pos": "verb" }], "en": [{ "text": "put away", "pos": "verb", "ipa": "/ˌpʊt əˈweɪ/" }] } },
-    { "key": "spell.box", "tags": ["📦"], "terms": { "pl": [{ "text": "pudełko", "pos": "noun" }], "en": [{ "text": "box", "pos": "noun", "ipa": "/bɒks/" }] } },
+    { "key": "spell.box", "image": "2026/rzecz-box.svg", "tags": ["📦"], "terms": { "pl": [{ "text": "pudełko", "pos": "noun" }], "en": [{ "text": "box", "pos": "noun", "ipa": "/bɒks/" }] } },
     { "key": "people.boy", "tags": ["👦"], "terms": { "pl": [{ "text": "chłopiec", "pos": "noun" }], "en": [{ "text": "boy", "pos": "noun", "ipa": "/bɔɪ/" }] } },
     { "key": "spell.girl", "tags": ["👧"], "terms": { "pl": [{ "text": "dziewczynka", "pos": "noun" }], "en": [{ "text": "girl", "pos": "noun", "ipa": "/gɜːl/" }] } },
     { "key": "animal.clever-cat", "tags": ["🐱"], "terms": { "pl": [{ "text": "sprytny kot", "pos": "noun" }], "en": [{ "text": "clever cat", "pos": "noun", "ipa": "/ˈklevə ˈkæt/" }] } },
     { "key": "thing.size", "tags": ["📐"], "terms": { "pl": [{ "text": "rozmiar", "pos": "noun" }], "en": [{ "text": "size", "pos": "noun", "ipa": "/saɪz/" }] } },
-    { "key": "clothes.suit", "tags": ["🤵"], "terms": { "pl": [{ "text": "garnitur", "pos": "noun" }], "en": [{ "text": "suit", "pos": "noun", "ipa": "/suːt/" }] } }
+    { "key": "clothes.suit", "image": "2026/ubranie-suit.svg", "tags": ["🤵"], "terms": { "pl": [{ "text": "garnitur", "pos": "noun" }], "en": [{ "text": "suit", "pos": "noun", "ipa": "/suːt/" }] } }
   ],
   "exercises": [
     { "type": "translate_ab", "conceptKey": "spell.box", "payload": { "prompt": "pudełko", "accepted": ["box", "a box"] } },
@@ -184,6 +184,28 @@
       "conceptKey": "verb.put-away",
       "points": 15,
       "payload": { "prompt": "Odłóż swój garnitur, proszę.", "tokens": ["Put", "away", "your", "suit,", "please."], "solution": ["Put", "away", "your", "suit,", "please."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.suit",
+      "payload": {
+        "prompt": "suit",
+        "speak": "suit",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-suit.svg", "2026/ubranie-dress.svg", "2026/ubranie-boots.svg", "2026/rzecz-box.svg"],
+        "answer": "2026/ubranie-suit.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "spell.box",
+      "payload": {
+        "prompt": "box",
+        "speak": "box",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-box.svg", "2026/rzecz-backpack.svg", "2026/ubranie-cap.svg", "2026/rzecz-keys.svg"],
+        "answer": "2026/rzecz-box.svg"
+      }
     }
   ]
 }

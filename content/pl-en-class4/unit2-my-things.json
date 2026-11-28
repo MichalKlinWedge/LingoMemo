@@ -14,13 +14,13 @@
     "isPublished": true
   },
   "concepts": [
-    { "key": "thing.backpack", "tags": ["🎒"], "terms": { "pl": [{ "text": "plecak", "pos": "noun" }], "en": [{ "text": "backpack", "pos": "noun", "ipa": "/ˈbækpæk/" }] } },
-    { "key": "thing.headphones", "tags": ["🎧"], "terms": { "pl": [{ "text": "słuchawki", "pos": "noun" }], "en": [{ "text": "headphones", "pos": "noun", "ipa": "/ˈhedˌfəʊnz/" }] } },
-    { "key": "thing.keys", "tags": ["🔑"], "terms": { "pl": [{ "text": "klucze", "pos": "noun" }], "en": [{ "text": "keys", "pos": "noun", "ipa": "/kiːz/" }] } },
-    { "key": "thing.mountain-bike", "tags": ["🚵"], "terms": { "pl": [{ "text": "rower górski", "pos": "noun" }], "en": [{ "text": "mountain bike", "pos": "noun", "ipa": "/ˈmaʊntən baɪk/" }] } },
-    { "key": "thing.smartphone", "tags": ["📱"], "terms": { "pl": [{ "text": "smartfon", "pos": "noun" }], "en": [{ "text": "smartphone", "pos": "noun", "ipa": "/ˈsmɑːtˌfəʊn/" }] } },
-    { "key": "thing.tablet", "tags": ["📲"], "terms": { "pl": [{ "text": "tablet", "pos": "noun" }], "en": [{ "text": "tablet", "pos": "noun", "ipa": "/ˈtæblət/" }] } },
-    { "key": "thing.button", "tags": ["🔘"], "terms": { "pl": [{ "text": "guzik", "pos": "noun" }], "en": [{ "text": "button", "pos": "noun", "ipa": "/ˈbʌtən/" }] } },
+    { "key": "thing.backpack", "image": "2026/rzecz-backpack.svg", "tags": ["🎒"], "terms": { "pl": [{ "text": "plecak", "pos": "noun" }], "en": [{ "text": "backpack", "pos": "noun", "ipa": "/ˈbækpæk/" }] } },
+    { "key": "thing.headphones", "image": "2026/rzecz-headphones.svg", "tags": ["🎧"], "terms": { "pl": [{ "text": "słuchawki", "pos": "noun" }], "en": [{ "text": "headphones", "pos": "noun", "ipa": "/ˈhedˌfəʊnz/" }] } },
+    { "key": "thing.keys", "image": "2026/rzecz-keys.svg", "tags": ["🔑"], "terms": { "pl": [{ "text": "klucze", "pos": "noun" }], "en": [{ "text": "keys", "pos": "noun", "ipa": "/kiːz/" }] } },
+    { "key": "thing.mountain-bike", "image": "2026/rzecz-mountain-bike.svg", "tags": ["🚵"], "terms": { "pl": [{ "text": "rower górski", "pos": "noun" }], "en": [{ "text": "mountain bike", "pos": "noun", "ipa": "/ˈmaʊntən baɪk/" }] } },
+    { "key": "thing.smartphone", "image": "2026/rzecz-smartphone.svg", "tags": ["📱"], "terms": { "pl": [{ "text": "smartfon", "pos": "noun" }], "en": [{ "text": "smartphone", "pos": "noun", "ipa": "/ˈsmɑːtˌfəʊn/" }] } },
+    { "key": "thing.tablet", "image": "2026/rzecz-tablet.svg", "tags": ["📲"], "terms": { "pl": [{ "text": "tablet", "pos": "noun" }], "en": [{ "text": "tablet", "pos": "noun", "ipa": "/ˈtæblət/" }] } },
+    { "key": "thing.button", "image": "2026/rzecz-button.svg", "tags": ["🔘"], "terms": { "pl": [{ "text": "guzik", "pos": "noun" }], "en": [{ "text": "button", "pos": "noun", "ipa": "/ˈbʌtən/" }] } },
     { "key": "thing.pocket", "tags": ["👝"], "terms": { "pl": [{ "text": "kieszeń", "pos": "noun" }], "en": [{ "text": "pocket", "pos": "noun", "ipa": "/ˈpɒkət/" }] } },
     { "key": "thing.gadget", "tags": ["🛠️"], "terms": { "pl": [{ "text": "gadżet", "pos": "noun" }], "en": [{ "text": "gadget", "pos": "noun", "ipa": "/ˈgædʒət/" }] } },
     { "key": "adj.cold", "tags": ["🥶"], "terms": { "pl": [{ "text": "zimny", "pos": "adjective" }, { "text": "zmarznięty", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "cold", "pos": "adjective", "ipa": "/ˈkəʊld/" }] } },
@@ -184,6 +184,83 @@
       "conceptKey": "thing.mountain-bike",
       "points": 15,
       "payload": { "prompt": "To jest mój nowy rower górski.", "tokens": ["This", "is", "my", "new", "mountain", "bike."], "solution": ["This", "is", "my", "new", "mountain", "bike."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.backpack",
+      "payload": {
+        "prompt": "backpack",
+        "speak": "backpack",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-backpack.svg", "2026/rzecz-headphones.svg", "2026/rzecz-keys.svg", "2026/rzecz-mountain-bike.svg"],
+        "answer": "2026/rzecz-backpack.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.headphones",
+      "payload": {
+        "prompt": "headphones",
+        "speak": "headphones",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-headphones.svg", "2026/rzecz-keys.svg", "2026/rzecz-backpack.svg", "2026/rzecz-button.svg"],
+        "answer": "2026/rzecz-headphones.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.keys",
+      "payload": {
+        "prompt": "keys",
+        "speak": "keys",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-keys.svg", "2026/rzecz-button.svg", "2026/rzecz-backpack.svg", "2026/rzecz-headphones.svg"],
+        "answer": "2026/rzecz-keys.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.mountain-bike",
+      "payload": {
+        "prompt": "mountain bike",
+        "speak": "mountain bike",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-mountain-bike.svg", "2026/rzecz-backpack.svg", "2026/rzecz-headphones.svg", "2026/rzecz-keys.svg"],
+        "answer": "2026/rzecz-mountain-bike.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.smartphone",
+      "payload": {
+        "prompt": "smartphone",
+        "speak": "smartphone",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-smartphone.svg", "2026/rzecz-backpack.svg", "2026/rzecz-keys.svg", "2026/rzecz-headphones.svg"],
+        "answer": "2026/rzecz-smartphone.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.tablet",
+      "payload": {
+        "prompt": "tablet",
+        "speak": "tablet",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-tablet.svg", "2026/rzecz-keys.svg", "2026/rzecz-button.svg", "2026/rzecz-mountain-bike.svg"],
+        "answer": "2026/rzecz-tablet.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.button",
+      "payload": {
+        "prompt": "button",
+        "speak": "button",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-button.svg", "2026/rzecz-keys.svg", "2026/rzecz-backpack.svg", "2026/rzecz-tablet.svg"],
+        "answer": "2026/rzecz-button.svg"
+      }
     }
   ]
 }
