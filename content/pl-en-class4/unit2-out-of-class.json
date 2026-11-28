@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit2", "title": "UNIT 2", "sortOrder": 3 },
+  "lesson": {
+    "slug": "4u2-out-of-class",
+    "title": "Out of class",
+    "icon": "💬",
+    "kind": "standard",
+    "sortOrder": 3,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u2-adjectives",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "say.hang-on", "tags": ["✋"], "terms": { "pl": [{ "text": "Poczekaj!", "pos": "phrase" }], "en": [{ "text": "Hang on!", "pos": "phrase" }] } },
+    { "key": "say.here-you-are", "tags": ["🤲"], "terms": { "pl": [{ "text": "Proszę bardzo.", "pos": "phrase" }], "en": [{ "text": "Here you are.", "pos": "phrase" }] } },
+    { "key": "say.over-there", "tags": ["👉"], "terms": { "pl": [{ "text": "Tam.", "pos": "phrase" }], "en": [{ "text": "Over there.", "pos": "phrase" }] } },
+    { "key": "say.whats-up", "tags": ["👋"], "terms": { "pl": [{ "text": "Co słychać?", "pos": "phrase" }], "en": [{ "text": "What's up?", "pos": "phrase" }] } },
+    { "key": "say.are-you-sure", "tags": ["🤔"], "terms": { "pl": [{ "text": "Jesteś pewien?", "pos": "phrase" }], "en": [{ "text": "Are you sure?", "pos": "phrase", "ipa": "/ˌɑː jə ˈʃɔː/" }] } },
+    { "key": "verb.put-away", "tags": ["🧺"], "terms": { "pl": [{ "text": "odłożyć", "pos": "verb" }], "en": [{ "text": "put away", "pos": "verb", "ipa": "/ˌpʊt əˈweɪ/" }] } },
+    { "key": "spell.box", "tags": ["📦"], "terms": { "pl": [{ "text": "pudełko", "pos": "noun" }], "en": [{ "text": "box", "pos": "noun", "ipa": "/bɒks/" }] } },
+    { "key": "people.boy", "tags": ["👦"], "terms": { "pl": [{ "text": "chłopiec", "pos": "noun" }], "en": [{ "text": "boy", "pos": "noun", "ipa": "/bɔɪ/" }] } },
+    { "key": "spell.girl", "tags": ["👧"], "terms": { "pl": [{ "text": "dziewczynka", "pos": "noun" }], "en": [{ "text": "girl", "pos": "noun", "ipa": "/gɜːl/" }] } },
+    { "key": "animal.clever-cat", "tags": ["🐱"], "terms": { "pl": [{ "text": "sprytny kot", "pos": "noun" }], "en": [{ "text": "clever cat", "pos": "noun", "ipa": "/ˈklevə ˈkæt/" }] } },
+    { "key": "thing.size", "tags": ["📐"], "terms": { "pl": [{ "text": "rozmiar", "pos": "noun" }], "en": [{ "text": "size", "pos": "noun", "ipa": "/saɪz/" }] } },
+    { "key": "clothes.suit", "tags": ["🤵"], "terms": { "pl": [{ "text": "garnitur", "pos": "noun" }], "en": [{ "text": "suit", "pos": "noun", "ipa": "/suːt/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "spell.box", "payload": { "prompt": "pudełko", "accepted": ["box", "a box"] } },
+    { "type": "translate_ab", "conceptKey": "people.boy", "payload": { "prompt": "chłopiec", "accepted": ["boy", "a boy"] } },
+    { "type": "translate_ab", "conceptKey": "spell.girl", "payload": { "prompt": "dziewczynka", "accepted": ["girl", "a girl"] } },
+    { "type": "translate_ab", "conceptKey": "thing.size", "payload": { "prompt": "rozmiar", "accepted": ["size"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.suit", "payload": { "prompt": "garnitur", "accepted": ["suit", "a suit"] } },
+    { "type": "translate_ab", "conceptKey": "animal.clever-cat", "payload": { "prompt": "sprytny kot", "accepted": ["clever cat", "a clever cat"] } },
+    { "type": "translate_ab", "conceptKey": "verb.put-away", "payload": { "prompt": "odłożyć", "accepted": ["put away", "to put away"] } },
+    {
+      "type": "translate_ab",
+      "conceptKey": "say.hang-on",
+      "payload": { "prompt": "Poczekaj!", "accepted": ["Hang on!", "Hang on"], "options": ["Hang on!", "Here you are.", "Over there.", "What's up?"] }
+    },
+    {
+      "type": "translate_ab",
+      "conceptKey": "say.here-you-are",
+      "payload": { "prompt": "Proszę bardzo.", "accepted": ["Here you are.", "Here you are"], "options": ["Here you are.", "Hang on!", "Are you sure?", "Over there."] }
+    },
+    {
+      "type": "translate_ab",
+      "conceptKey": "say.over-there",
+      "payload": { "prompt": "Tam.", "accepted": ["Over there.", "Over there"], "options": ["Over there.", "What's up?", "Here you are.", "Hang on!"] }
+    },
+    {
+      "type": "translate_ab",
+      "conceptKey": "say.whats-up",
+      "payload": { "prompt": "Co słychać?", "accepted": ["What's up?", "What's up"], "options": ["What's up?", "Are you sure?", "Over there.", "Here you are."] }
+    },
+    {
+      "type": "translate_ab",
+      "conceptKey": "say.are-you-sure",
+      "payload": { "prompt": "Jesteś pewien?", "accepted": ["Are you sure?", "Are you sure"], "options": ["Are you sure?", "What's up?", "Hang on!", "Here you are."] }
+    },
+    { "type": "translate_ba", "conceptKey": "say.hang-on", "payload": { "prompt": "Hang on!", "accepted": ["Poczekaj!", "Poczekaj"] } },
+    { "type": "translate_ba", "conceptKey": "say.here-you-are", "payload": { "prompt": "Here you are.", "accepted": ["Proszę bardzo.", "Proszę bardzo"] } },
+    { "type": "translate_ba", "conceptKey": "say.whats-up", "payload": { "prompt": "What's up?", "accepted": ["Co słychać?", "Co słychać"] } },
+    { "type": "translate_ba", "conceptKey": "thing.size", "payload": { "prompt": "size", "accepted": ["rozmiar"] } },
+    { "type": "translate_ba", "conceptKey": "clothes.suit", "payload": { "prompt": "suit", "accepted": ["garnitur"] } },
+    { "type": "translate_ba", "conceptKey": "verb.put-away", "payload": { "prompt": "put away", "accepted": ["odłożyć"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — co mówimy poza lekcją.",
+        "pairs": [
+          { "a": "Poczekaj!", "b": "Hang on!" },
+          { "a": "Proszę bardzo.", "b": "Here you are." },
+          { "a": "Tam.", "b": "Over there." },
+          { "a": "Co słychać?", "b": "What's up?" },
+          { "a": "Jesteś pewien?", "b": "Are you sure?" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — rzeczy i osoby.",
+        "pairs": [
+          { "a": "pudełko", "b": "box" },
+          { "a": "chłopiec", "b": "boy" },
+          { "a": "dziewczynka", "b": "girl" },
+          { "a": "rozmiar", "b": "size" },
+          { "a": "garnitur", "b": "suit" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "pudełko", "b": "box" },
+          { "a": "chłopiec", "b": "boy" },
+          { "a": "dziewczynka", "b": "girl" },
+          { "a": "rozmiar", "b": "size" },
+          { "a": "garnitur", "b": "suit" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj zwrot.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "Poczekaj!", "b": "Hang on!" },
+          { "a": "Proszę bardzo.", "b": "Here you are." },
+          { "a": "Tam.", "b": "Over there." },
+          { "a": "sprytny kot", "b": "clever cat" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "spell.box", "points": 15, "payload": { "speak": "box", "lang": "en-GB", "accepted": ["box"] } },
+    { "type": "listening", "conceptKey": "people.boy", "points": 15, "payload": { "speak": "boy", "lang": "en-GB", "accepted": ["boy"] } },
+    { "type": "listening", "conceptKey": "spell.girl", "points": 15, "payload": { "speak": "girl", "lang": "en-GB", "accepted": ["girl"] } },
+    { "type": "listening", "conceptKey": "thing.size", "points": 15, "payload": { "speak": "size", "lang": "en-GB", "accepted": ["size"] } },
+    { "type": "listening", "conceptKey": "clothes.suit", "points": 15, "payload": { "speak": "suit", "lang": "en-GB", "accepted": ["suit"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.hang-on",
+      "payload": { "sentence": "A: Are you ready? B: {{blank}} I need my cap.", "options": ["Hang on!", "Here you are.", "What's up?", "Over there."], "answer": "Hang on!", "translation": "A: Jesteś gotowy? B: Poczekaj! Potrzebuję czapki." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.here-you-are",
+      "payload": { "sentence": "A: Can I have the box, please? B: {{blank}}", "options": ["Here you are.", "Hang on!", "Are you sure?", "What's up?"], "answer": "Here you are.", "translation": "A: Czy mogę prosić to pudełko? B: Proszę bardzo." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.over-there",
+      "payload": { "sentence": "A: Where are my trainers? B: {{blank}} Under the chair.", "options": ["Over there.", "Here you are.", "Hang on!", "What's up?"], "answer": "Over there.", "translation": "A: Gdzie są moje buty sportowe? B: Tam. Pod krzesłem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.whats-up",
+      "payload": { "sentence": "A: Hi, Tom! {{blank}} B: I'm OK, thanks.", "options": ["What's up?", "Over there.", "Here you are.", "Hang on!"], "answer": "What's up?", "translation": "A: Cześć, Tom! Co słychać? B: W porządku, dzięki." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.are-you-sure",
+      "payload": { "sentence": "A: This suit is my size. B: {{blank}} It's very big!", "options": ["Are you sure?", "Here you are.", "Over there.", "Hang on!"], "answer": "Are you sure?", "translation": "A: Ten garnitur jest w moim rozmiarze. B: Jesteś pewien? Jest bardzo duży!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "verb.put-away",
+      "payload": { "sentence": "{{blank}} your clothes, please. They're on the chair.", "options": ["Put away", "Put", "Away put", "Puts away"], "answer": "Put away", "translation": "Odłóż swoje ubrania, proszę. Są na krześle." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "spell.box",
+      "payload": { "sentence": "My new shoes are in that {{blank}}.", "options": ["box", "size", "boy", "girl"], "answer": "box", "translation": "Moje nowe buty są w tamtym pudełku." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.size",
+      "payload": { "sentence": "What {{blank}} are your trainers?", "options": ["size", "box", "suit", "girl"], "answer": "size", "translation": "Jaki rozmiar mają twoje buty sportowe?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "animal.clever-cat",
+      "payload": { "sentence": "That {{blank}} is in the box again!", "options": ["clever cat", "clever cats", "cat clever", "cats clever"], "answer": "clever cat", "translation": "Ten sprytny kot znowu jest w pudełku!" }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "say.here-you-are",
+      "points": 15,
+      "payload": { "prompt": "Proszę bardzo. To jest twoja czapka.", "tokens": ["Here", "you", "are.", "This", "is", "your", "cap."], "solution": ["Here", "you", "are.", "This", "is", "your", "cap."] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "verb.put-away",
+      "points": 15,
+      "payload": { "prompt": "Odłóż swój garnitur, proszę.", "tokens": ["Put", "away", "your", "suit,", "please."], "solution": ["Put", "away", "your", "suit,", "please."] }
+    }
+  ]
+}

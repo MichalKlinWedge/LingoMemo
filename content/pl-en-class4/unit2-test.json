@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit2", "title": "UNIT 2", "sortOrder": 3 },
+  "lesson": {
+    "slug": "4u2-test",
+    "title": "Test: Clothes and my things",
+    "icon": "🏁",
+    "kind": "standard",
+    "sortOrder": 8,
+    "xpReward": 100,
+    "passThreshold": 0.9,
+    "prerequisiteLessonSlug": "4u2-great-idea",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "clothes.boots", "tags": ["👢"], "terms": { "pl": [{ "text": "kozaki", "pos": "noun" }, { "text": "buty zimowe", "pos": "noun", "isPrimary": false }], "en": [{ "text": "boots", "pos": "noun", "ipa": "/buːts/" }] } },
+    { "key": "clothes.hoodie", "tags": ["🥼"], "terms": { "pl": [{ "text": "bluza z kapturem", "pos": "noun" }], "en": [{ "text": "hoodie", "pos": "noun", "ipa": "/ˈhʊdi/" }] } },
+    { "key": "clothes.jumper", "tags": ["🧶"], "terms": { "pl": [{ "text": "sweter", "pos": "noun" }], "en": [{ "text": "jumper", "pos": "noun", "ipa": "/ˈdʒʌmpə/" }] } },
+    { "key": "clothes.trainers", "tags": ["👟"], "terms": { "pl": [{ "text": "buty sportowe", "pos": "noun" }, { "text": "trampki", "pos": "noun", "isPrimary": false }], "en": [{ "text": "trainers", "pos": "noun", "ipa": "/ˈtreɪnəz/" }] } },
+    { "key": "clothes.trousers", "tags": ["🩳"], "terms": { "pl": [{ "text": "spodnie", "pos": "noun" }], "en": [{ "text": "trousers", "pos": "noun", "ipa": "/ˈtraʊzəz/" }] } },
+    { "key": "thing.backpack", "tags": ["🎒"], "terms": { "pl": [{ "text": "plecak", "pos": "noun" }], "en": [{ "text": "backpack", "pos": "noun", "ipa": "/ˈbækpæk/" }] } },
+    { "key": "thing.headphones", "tags": ["🎧"], "terms": { "pl": [{ "text": "słuchawki", "pos": "noun" }], "en": [{ "text": "headphones", "pos": "noun", "ipa": "/ˈhedˌfəʊnz/" }] } },
+    { "key": "thing.smartphone", "tags": ["📱"], "terms": { "pl": [{ "text": "smartfon", "pos": "noun" }], "en": [{ "text": "smartphone", "pos": "noun", "ipa": "/ˈsmɑːtˌfəʊn/" }] } },
+    { "key": "thing.mountain-bike", "tags": ["🚵"], "terms": { "pl": [{ "text": "rower górski", "pos": "noun" }], "en": [{ "text": "mountain bike", "pos": "noun", "ipa": "/ˈmaʊntən baɪk/" }] } },
+    { "key": "thing.games-console", "tags": ["🎮"], "terms": { "pl": [{ "text": "konsola do gier", "pos": "noun" }], "en": [{ "text": "games console", "pos": "noun", "ipa": "/ˈgeɪmz kənˌsəʊl/" }] } },
+    { "key": "adj.boring", "tags": ["😴"], "terms": { "pl": [{ "text": "nudny", "pos": "adjective" }], "en": [{ "text": "boring", "pos": "adjective", "ipa": "/ˈbɔːrɪŋ/" }] } },
+    { "key": "adj.cool", "tags": ["😎"], "terms": { "pl": [{ "text": "fajny", "pos": "adjective" }], "en": [{ "text": "cool", "pos": "adjective", "ipa": "/kuːl/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "clothes.hoodie", "payload": { "prompt": "bluza z kapturem", "accepted": ["hoodie", "a hoodie"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.jumper", "payload": { "prompt": "sweter", "accepted": ["jumper", "a jumper"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.trainers", "payload": { "prompt": "buty sportowe", "accepted": ["trainers"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.trousers", "payload": { "prompt": "spodnie", "accepted": ["trousers"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.boots", "payload": { "prompt": "kozaki", "accepted": ["boots"] } },
+    { "type": "translate_ab", "conceptKey": "thing.backpack", "payload": { "prompt": "plecak", "accepted": ["backpack", "a backpack"] } },
+    { "type": "translate_ab", "conceptKey": "thing.headphones", "payload": { "prompt": "słuchawki", "accepted": ["headphones"] } },
+    { "type": "translate_ab", "conceptKey": "thing.smartphone", "payload": { "prompt": "smartfon", "accepted": ["smartphone", "a smartphone"] } },
+    { "type": "translate_ab", "conceptKey": "thing.mountain-bike", "payload": { "prompt": "rower górski", "accepted": ["mountain bike", "a mountain bike"] } },
+    { "type": "translate_ab", "conceptKey": "adj.boring", "payload": { "prompt": "nudny", "accepted": ["boring"] } },
+    { "type": "translate_ab", "conceptKey": "adj.cool", "payload": { "prompt": "fajny", "accepted": ["cool"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — ubrania.",
+        "pairs": [
+          { "a": "bluza z kapturem", "b": "hoodie" },
+          { "a": "sweter", "b": "jumper" },
+          { "a": "spodnie", "b": "trousers" },
+          { "a": "buty sportowe", "b": "trainers" },
+          { "a": "kozaki", "b": "boots" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — moje rzeczy.",
+        "pairs": [
+          { "a": "plecak", "b": "backpack" },
+          { "a": "słuchawki", "b": "headphones" },
+          { "a": "smartfon", "b": "smartphone" },
+          { "a": "rower górski", "b": "mountain bike" },
+          { "a": "konsola do gier", "b": "games console" }
+        ]
+      }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.games-console",
+      "payload": { "sentence": "Not clothes: {{blank}}.", "options": ["games console", "jumper", "skirt", "hoodie"], "answer": "games console", "translation": "Nie jest ubraniem: konsola do gier." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Not an adjective: {{blank}}.", "options": ["size", "long", "big", "new"], "answer": "size", "translation": "Nie jest przymiotnikiem: rozmiar." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Not a gadget: {{blank}}.", "options": ["mountain bike", "smartphone", "tablet", "games console"], "answer": "mountain bike", "translation": "Nie jest gadżetem elektronicznym: rower górski." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "My sister and I {{blank}} best friends.", "options": ["are", "is", "am", "be"], "answer": "are", "translation": "Moja siostra i ja jesteśmy najlepszymi przyjaciółkami." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "I need new shoes. My old trainers are {{blank}} small for me.", "options": ["too", "to", "two", "so"], "answer": "too", "translation": "Potrzebuję nowych butów. Moje stare buty sportowe są na mnie za małe." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "This is an interesting photo, but I'm {{blank}} in it.", "options": ["not", "no", "aren't", "isn't"], "answer": "not", "translation": "To ciekawe zdjęcie, ale mnie na nim nie ma." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "This is Anna. She's {{blank}} grandmother.", "options": ["Peter's", "Peters", "Peter", "Peters'"], "answer": "Peter's", "translation": "To jest Anna. Jest babcią Petera." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "She isn't Italian, so where is she {{blank}}?", "options": ["from", "of", "in", "at"], "answer": "from", "translation": "Ona nie jest Włoszką, więc skąd jest?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "I like T-shirts, but {{blank}} white T-shirt isn't cool.", "options": ["that", "those", "these", "they"], "answer": "that", "translation": "Lubię T-shirty, ale tamten biały T-shirt nie jest fajny." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Hi! My name {{blank}} Oliwia.", "options": ["is", "are", "am", "be"], "answer": "is", "translation": "Cześć! Mam na imię Oliwia." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "I {{blank}} 10 years old.", "options": ["am", "is", "are", "be"], "answer": "am", "translation": "Mam 10 lat." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} is my class.", "options": ["This", "Those", "These", "Them"], "answer": "This", "translation": "To jest moja klasa." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} students at Green School.", "options": ["We're", "You're", "I'm", "He's"], "answer": "We're", "translation": "Jesteśmy uczniami w Green School." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Is our school big? No, it {{blank}}, but we're happy here!", "options": ["isn't", "not", "is", "aren't"], "answer": "isn't", "translation": "Czy nasza szkoła jest duża? Nie, nie jest, ale jesteśmy tu szczęśliwi!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} you happy in your school?", "options": ["Are", "Am", "Is", "Be"], "answer": "Are", "translation": "Czy jesteś szczęśliwy w swojej szkole?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: What's your name? B: {{blank}}", "options": ["I'm Chris.", "His name is Chris.", "Nice to meet you.", "From the USA."], "answer": "I'm Chris.", "translation": "A: Jak masz na imię? B: Jestem Chris." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Dad, this is my friend, Tina. B: Hi, Tina. {{blank}}", "options": ["Nice to meet you.", "You're right.", "I'm Chris.", "From the USA."], "answer": "Nice to meet you.", "translation": "A: Tato, to moja przyjaciółka Tina. B: Cześć, Tina. Miło cię poznać." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: What's your favourite sport? B: {{blank}}", "options": ["Football.", "It's my skateboard.", "I'm Chris.", "From the USA."], "answer": "Football.", "translation": "A: Jaki jest twój ulubiony sport? B: Piłka nożna." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: {{blank}} your favourite actor from? B: From the USA.", "options": ["Where's", "What's", "Who's", "How's"], "answer": "Where's", "translation": "A: Skąd jest twój ulubiony aktor? B: Z USA." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.mountain-bike",
+      "payload": { "sentence": "Harper's favourite things are her {{blank}} and her yellow backpack.", "options": ["mountain bike", "games console", "headphones", "comic book"], "answer": "mountain bike", "translation": "Ulubione rzeczy Harper to jej rower górski i żółty plecak." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.boring",
+      "payload": { "sentence": "Harper's granny and grandad aren't {{blank}}. They are actors!", "options": ["boring", "cool", "wet", "small"], "answer": "boring", "translation": "Babcia i dziadek Harper nie są nudni. Są aktorami!" }
+    },
+    { "type": "listening", "conceptKey": "clothes.trousers", "points": 15, "payload": { "speak": "trousers", "lang": "en-GB", "accepted": ["trousers"] } },
+    { "type": "listening", "conceptKey": "thing.headphones", "points": 15, "payload": { "speak": "headphones", "lang": "en-GB", "accepted": ["headphones"] } },
+    { "type": "listening", "conceptKey": "clothes.hoodie", "points": 15, "payload": { "speak": "hoodie", "lang": "en-GB", "accepted": ["hoodie"] } },
+    {
+      "type": "sentence_order",
+      "conceptKey": "clothes.trousers",
+      "points": 15,
+      "payload": { "prompt": "Tamte spodnie są za długie.", "tokens": ["Those", "trousers", "are", "too", "long."], "solution": ["Those", "trousers", "are", "too", "long."] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "thing.backpack",
+      "points": 15,
+      "payload": { "prompt": "Czy twój plecak jest niebieski?", "tokens": ["Is", "your", "backpack", "blue", "?"], "solution": ["Is", "your", "backpack", "blue", "?"] }
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit2", "title": "UNIT 2", "sortOrder": 3 },
+  "lesson": {
+    "slug": "4u2-gadgets",
+    "title": "Gadgets",
+    "icon": "📱",
+    "kind": "standard",
+    "sortOrder": 6,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u2-my-things",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "thing.comic-book", "tags": ["📖"], "terms": { "pl": [{ "text": "komiks", "pos": "noun" }], "en": [{ "text": "comic book", "pos": "noun", "ipa": "/ˈkɒmɪk bʊk/" }] } },
+    { "key": "adj.fantastic", "tags": ["🤩"], "terms": { "pl": [{ "text": "fantastyczny", "pos": "adjective" }], "en": [{ "text": "fantastic", "pos": "adjective", "ipa": "/fænˈtæstɪk/" }] } },
+    { "key": "thing.app", "tags": ["🧩"], "terms": { "pl": [{ "text": "aplikacja na smartfon", "pos": "noun" }, { "text": "apka", "pos": "noun", "isPrimary": false }], "en": [{ "text": "app", "pos": "noun", "ipa": "/æp/" }] } },
+    { "key": "adj.average", "tags": ["😐"], "terms": { "pl": [{ "text": "przeciętny", "pos": "adjective" }, { "text": "średni", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "average", "pos": "adjective", "ipa": "/ˈævərɪdʒ/" }] } },
+    { "key": "thing.games-console", "tags": ["🎮"], "terms": { "pl": [{ "text": "konsola do gier", "pos": "noun" }], "en": [{ "text": "games console", "pos": "noun", "ipa": "/ˈgeɪmz kənˌsəʊl/" }] } },
+    { "key": "thing.instant-camera", "tags": ["📷"], "terms": { "pl": [{ "text": "aparat z drukarką do zdjęć", "pos": "noun" }, { "text": "aparat fotograficzny z drukarką do zdjęć", "pos": "noun", "isPrimary": false }], "en": [{ "text": "instant camera", "pos": "noun", "ipa": "/ˈɪnstənt ˌkæmrə/" }] } },
+    { "key": "adj.worried", "tags": ["😟"], "terms": { "pl": [{ "text": "zmartwiony", "pos": "adjective" }], "en": [{ "text": "worried", "pos": "adjective", "ipa": "/ˈwʌrid/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "thing.comic-book", "payload": { "prompt": "komiks", "accepted": ["comic book", "a comic book"] } },
+    { "type": "translate_ab", "conceptKey": "adj.fantastic", "payload": { "prompt": "fantastyczny", "accepted": ["fantastic"] } },
+    { "type": "translate_ab", "conceptKey": "thing.app", "payload": { "prompt": "aplikacja na smartfon", "accepted": ["app", "an app"] } },
+    { "type": "translate_ab", "conceptKey": "adj.average", "payload": { "prompt": "przeciętny", "accepted": ["average"] } },
+    { "type": "translate_ab", "conceptKey": "thing.games-console", "payload": { "prompt": "konsola do gier", "accepted": ["games console", "a games console"] } },
+    { "type": "translate_ab", "conceptKey": "thing.instant-camera", "payload": { "prompt": "aparat z drukarką do zdjęć", "accepted": ["instant camera", "an instant camera"] } },
+    { "type": "translate_ab", "conceptKey": "adj.worried", "payload": { "prompt": "zmartwiony", "accepted": ["worried"] } },
+    { "type": "translate_ba", "conceptKey": "thing.comic-book", "payload": { "prompt": "comic book", "accepted": ["komiks"] } },
+    { "type": "translate_ba", "conceptKey": "thing.games-console", "payload": { "prompt": "games console", "accepted": ["konsola do gier"] } },
+    { "type": "translate_ba", "conceptKey": "adj.average", "payload": { "prompt": "average", "accepted": ["przeciętny", "średni"] } },
+    { "type": "translate_ba", "conceptKey": "adj.worried", "payload": { "prompt": "worried", "accepted": ["zmartwiony"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — sprzęt i zabawki.",
+        "pairs": [
+          { "a": "komiks", "b": "comic book" },
+          { "a": "konsola do gier", "b": "games console" },
+          { "a": "aplikacja na smartfon", "b": "app" },
+          { "a": "aparat z drukarką do zdjęć", "b": "instant camera" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — jaki jest?",
+        "pairs": [
+          { "a": "fantastyczny", "b": "fantastic" },
+          { "a": "przeciętny", "b": "average" },
+          { "a": "zmartwiony", "b": "worried" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj rzecz.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "komiks", "b": "comic book" },
+          { "a": "konsola do gier", "b": "games console" },
+          { "a": "aplikacja na smartfon", "b": "app" },
+          { "a": "aparat z drukarką do zdjęć", "b": "instant camera" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj przymiotnik.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "fantastyczny", "b": "fantastic" },
+          { "a": "przeciętny", "b": "average" },
+          { "a": "zmartwiony", "b": "worried" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "thing.app", "points": 15, "payload": { "speak": "app", "lang": "en-GB", "accepted": ["app"] } },
+    { "type": "listening", "conceptKey": "adj.fantastic", "points": 15, "payload": { "speak": "fantastic", "lang": "en-GB", "accepted": ["fantastic"] } },
+    { "type": "listening", "conceptKey": "adj.average", "points": 15, "payload": { "speak": "average", "lang": "en-GB", "accepted": ["average"] } },
+    { "type": "listening", "conceptKey": "adj.worried", "points": 15, "payload": { "speak": "worried", "lang": "en-GB", "accepted": ["worried"] } },
+    { "type": "listening", "conceptKey": "thing.comic-book", "points": 15, "payload": { "speak": "comic book", "lang": "en-GB", "accepted": ["comic book"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.comic-book",
+      "payload": { "sentence": "This {{blank}} is about a clever cat.", "options": ["comic book", "games console", "app", "instant camera"], "answer": "comic book", "translation": "Ten komiks jest o sprytnym kocie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.games-console",
+      "payload": { "sentence": "My brother plays computer games on his {{blank}}.", "options": ["games console", "comic book", "backpack", "pocket"], "answer": "games console", "translation": "Mój brat gra w gry komputerowe na konsoli." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.app",
+      "payload": { "sentence": "This {{blank}} is on my smartphone. It's fantastic!", "options": ["app", "button", "key", "pocket"], "answer": "app", "translation": "Ta aplikacja jest na moim smartfonie. Jest fantastyczna!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.instant-camera",
+      "payload": { "sentence": "An {{blank}} is a camera with a photo printer.", "options": ["instant camera", "games console", "app", "comic book"], "answer": "instant camera", "translation": "Aparat natychmiastowy to aparat z drukarką do zdjęć." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.fantastic",
+      "payload": { "sentence": "That film isn't boring. It's {{blank}}!", "options": ["fantastic", "average", "worried", "small"], "answer": "fantastic", "translation": "Ten film nie jest nudny. Jest fantastyczny!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.average",
+      "payload": { "sentence": "This game isn't fantastic. It's {{blank}}.", "options": ["average", "fantastic", "worried", "wet"], "answer": "average", "translation": "Ta gra nie jest fantastyczna. Jest przeciętna." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.worried",
+      "payload": { "sentence": "My keys aren't in my pocket. I'm {{blank}}!", "options": ["worried", "fantastic", "average", "dry"], "answer": "worried", "translation": "Moich kluczy nie ma w kieszeni. Jestem zmartwiony!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} comic books are my brother's.", "options": ["These", "This", "That", "Is"], "answer": "These", "translation": "Te komiksy są mojego brata." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} games console over there is new.", "options": ["That", "These", "Those", "Are"], "answer": "That", "translation": "Tamta konsola do gier jest nowa." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Is this app fantastic? B: No, {{blank}}. It's average.", "options": ["it isn't", "it is", "they aren't", "isn't it"], "answer": "it isn't", "translation": "A: Czy ta aplikacja jest fantastyczna? B: Nie, nie jest. Jest przeciętna." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Are those your comic books? B: Yes, {{blank}}.", "options": ["they are", "it is", "they aren't", "are they"], "answer": "they are", "translation": "A: Czy to są twoje komiksy? B: Tak, są." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.app",
+      "payload": { "sentence": "My new {{blank}} isn't average. It's cool!", "options": ["app", "apps", "an app", "the apps"], "answer": "app", "translation": "Moja nowa aplikacja nie jest przeciętna. Jest fajna!" }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "thing.games-console",
+      "points": 15,
+      "payload": { "prompt": "To jest moja nowa konsola do gier.", "tokens": ["This", "is", "my", "new", "games", "console."], "solution": ["This", "is", "my", "new", "games", "console."] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "adj.fantastic",
+      "points": 15,
+      "payload": { "prompt": "Te komiksy są fantastyczne.", "tokens": ["These", "comic", "books", "are", "fantastic."], "solution": ["These", "comic", "books", "are", "fantastic."] }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit2", "title": "UNIT 2", "sortOrder": 3 },
+  "lesson": {
+    "slug": "4u2-my-things",
+    "title": "My things",
+    "icon": "🎒",
+    "kind": "standard",
+    "sortOrder": 5,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u2-personal-information",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "thing.backpack", "tags": ["🎒"], "terms": { "pl": [{ "text": "plecak", "pos": "noun" }], "en": [{ "text": "backpack", "pos": "noun", "ipa": "/ˈbækpæk/" }] } },
+    { "key": "thing.headphones", "tags": ["🎧"], "terms": { "pl": [{ "text": "słuchawki", "pos": "noun" }], "en": [{ "text": "headphones", "pos": "noun", "ipa": "/ˈhedˌfəʊnz/" }] } },
+    { "key": "thing.keys", "tags": ["🔑"], "terms": { "pl": [{ "text": "klucze", "pos": "noun" }], "en": [{ "text": "keys", "pos": "noun", "ipa": "/kiːz/" }] } },
+    { "key": "thing.mountain-bike", "tags": ["🚵"], "terms": { "pl": [{ "text": "rower górski", "pos": "noun" }], "en": [{ "text": "mountain bike", "pos": "noun", "ipa": "/ˈmaʊntən baɪk/" }] } },
+    { "key": "thing.smartphone", "tags": ["📱"], "terms": { "pl": [{ "text": "smartfon", "pos": "noun" }], "en": [{ "text": "smartphone", "pos": "noun", "ipa": "/ˈsmɑːtˌfəʊn/" }] } },
+    { "key": "thing.tablet", "tags": ["📲"], "terms": { "pl": [{ "text": "tablet", "pos": "noun" }], "en": [{ "text": "tablet", "pos": "noun", "ipa": "/ˈtæblət/" }] } },
+    { "key": "thing.button", "tags": ["🔘"], "terms": { "pl": [{ "text": "guzik", "pos": "noun" }], "en": [{ "text": "button", "pos": "noun", "ipa": "/ˈbʌtən/" }] } },
+    { "key": "thing.pocket", "tags": ["👝"], "terms": { "pl": [{ "text": "kieszeń", "pos": "noun" }], "en": [{ "text": "pocket", "pos": "noun", "ipa": "/ˈpɒkət/" }] } },
+    { "key": "thing.gadget", "tags": ["🛠️"], "terms": { "pl": [{ "text": "gadżet", "pos": "noun" }], "en": [{ "text": "gadget", "pos": "noun", "ipa": "/ˈgædʒət/" }] } },
+    { "key": "adj.cold", "tags": ["🥶"], "terms": { "pl": [{ "text": "zimny", "pos": "adjective" }, { "text": "zmarznięty", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "cold", "pos": "adjective", "ipa": "/ˈkəʊld/" }] } },
+    { "key": "adj.warm", "tags": ["🔥"], "terms": { "pl": [{ "text": "ciepły", "pos": "adjective" }], "en": [{ "text": "warm", "pos": "adjective", "ipa": "/wɔːm/" }] } },
+    { "key": "adj.dry", "tags": ["🏜️"], "terms": { "pl": [{ "text": "suchy", "pos": "adjective" }], "en": [{ "text": "dry", "pos": "adjective", "ipa": "/draɪ/" }] } },
+    { "key": "adj.wet", "tags": ["💧"], "terms": { "pl": [{ "text": "mokry", "pos": "adjective" }], "en": [{ "text": "wet", "pos": "adjective", "ipa": "/wet/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "thing.backpack", "payload": { "prompt": "plecak", "accepted": ["backpack", "a backpack"] } },
+    { "type": "translate_ab", "conceptKey": "thing.headphones", "payload": { "prompt": "słuchawki", "accepted": ["headphones"] } },
+    { "type": "translate_ab", "conceptKey": "thing.keys", "payload": { "prompt": "klucze", "accepted": ["keys"] } },
+    { "type": "translate_ab", "conceptKey": "thing.mountain-bike", "payload": { "prompt": "rower górski", "accepted": ["mountain bike", "a mountain bike"] } },
+    { "type": "translate_ab", "conceptKey": "thing.smartphone", "payload": { "prompt": "smartfon", "accepted": ["smartphone", "a smartphone"] } },
+    { "type": "translate_ab", "conceptKey": "thing.tablet", "payload": { "prompt": "tablet", "accepted": ["tablet", "a tablet"] } },
+    { "type": "translate_ab", "conceptKey": "thing.button", "payload": { "prompt": "guzik", "accepted": ["button", "a button"] } },
+    { "type": "translate_ab", "conceptKey": "thing.pocket", "payload": { "prompt": "kieszeń", "accepted": ["pocket", "a pocket"] } },
+    { "type": "translate_ab", "conceptKey": "thing.gadget", "payload": { "prompt": "gadżet", "accepted": ["gadget", "a gadget"] } },
+    { "type": "translate_ab", "conceptKey": "adj.cold", "payload": { "prompt": "zimny", "accepted": ["cold"] } },
+    { "type": "translate_ab", "conceptKey": "adj.warm", "payload": { "prompt": "ciepły", "accepted": ["warm"] } },
+    { "type": "translate_ab", "conceptKey": "adj.dry", "payload": { "prompt": "suchy", "accepted": ["dry"] } },
+    { "type": "translate_ab", "conceptKey": "adj.wet", "payload": { "prompt": "mokry", "accepted": ["wet"] } },
+    { "type": "translate_ba", "conceptKey": "thing.headphones", "payload": { "prompt": "headphones", "accepted": ["słuchawki"] } },
+    { "type": "translate_ba", "conceptKey": "thing.mountain-bike", "payload": { "prompt": "mountain bike", "accepted": ["rower górski"] } },
+    { "type": "translate_ba", "conceptKey": "thing.pocket", "payload": { "prompt": "pocket", "accepted": ["kieszeń"] } },
+    { "type": "translate_ba", "conceptKey": "thing.button", "payload": { "prompt": "button", "accepted": ["guzik"] } },
+    { "type": "translate_ba", "conceptKey": "adj.wet", "payload": { "prompt": "wet", "accepted": ["mokry"] } },
+    { "type": "translate_ba", "conceptKey": "adj.dry", "payload": { "prompt": "dry", "accepted": ["suchy"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — moje rzeczy.",
+        "pairs": [
+          { "a": "plecak", "b": "backpack" },
+          { "a": "słuchawki", "b": "headphones" },
+          { "a": "klucze", "b": "keys" },
+          { "a": "rower górski", "b": "mountain bike" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — elektronika i drobiazgi.",
+        "pairs": [
+          { "a": "smartfon", "b": "smartphone" },
+          { "a": "tablet", "b": "tablet" },
+          { "a": "gadżet", "b": "gadget" },
+          { "a": "guzik", "b": "button" },
+          { "a": "kieszeń", "b": "pocket" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — jak jest?",
+        "pairs": [
+          { "a": "zimny", "b": "cold" },
+          { "a": "ciepły", "b": "warm" },
+          { "a": "suchy", "b": "dry" },
+          { "a": "mokry", "b": "wet" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj rzecz.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "plecak", "b": "backpack" },
+          { "a": "słuchawki", "b": "headphones" },
+          { "a": "klucze", "b": "keys" },
+          { "a": "smartfon", "b": "smartphone" },
+          { "a": "tablet", "b": "tablet" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "guzik", "b": "button" },
+          { "a": "kieszeń", "b": "pocket" },
+          { "a": "gadżet", "b": "gadget" },
+          { "a": "mokry", "b": "wet" },
+          { "a": "suchy", "b": "dry" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "thing.headphones", "points": 15, "payload": { "speak": "headphones", "lang": "en-GB", "accepted": ["headphones"] } },
+    { "type": "listening", "conceptKey": "thing.backpack", "points": 15, "payload": { "speak": "backpack", "lang": "en-GB", "accepted": ["backpack"] } },
+    { "type": "listening", "conceptKey": "thing.pocket", "points": 15, "payload": { "speak": "pocket", "lang": "en-GB", "accepted": ["pocket"] } },
+    { "type": "listening", "conceptKey": "thing.gadget", "points": 15, "payload": { "speak": "gadget", "lang": "en-GB", "accepted": ["gadget"] } },
+    { "type": "listening", "conceptKey": "adj.warm", "points": 15, "payload": { "speak": "warm", "lang": "en-GB", "accepted": ["warm"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.backpack",
+      "payload": { "sentence": "My books and my pencil case are in my {{blank}}.", "options": ["backpack", "pocket", "button", "keys"], "answer": "backpack", "translation": "Moje książki i piórnik są w plecaku." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.headphones",
+      "payload": { "sentence": "I listen to rock with my new {{blank}}.", "options": ["headphones", "keys", "buttons", "pockets"], "answer": "headphones", "translation": "Słucham rocka w moich nowych słuchawkach." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.keys",
+      "payload": { "sentence": "Where are my {{blank}}? I can't open the door.", "options": ["keys", "headphones", "gadgets", "buttons"], "answer": "keys", "translation": "Gdzie są moje klucze? Nie mogę otworzyć drzwi." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.mountain-bike",
+      "payload": { "sentence": "Harper's favourite things are her {{blank}} and her yellow backpack.", "options": ["mountain bike", "mountain bikes", "bike mountain", "mountains bike"], "answer": "mountain bike", "translation": "Ulubione rzeczy Harper to jej rower górski i żółty plecak." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.pocket",
+      "payload": { "sentence": "My smartphone is in my jacket {{blank}}.", "options": ["pocket", "button", "key", "tablet"], "answer": "pocket", "translation": "Mój smartfon jest w kieszeni kurtki." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.button",
+      "payload": { "sentence": "This coat is old. A {{blank}} isn't here.", "options": ["button", "pocket", "key", "gadget"], "answer": "button", "translation": "Ten płaszcz jest stary. Brakuje guzika." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.cold",
+      "payload": { "sentence": "I'm {{blank}}. Where's my jumper?", "options": ["cold", "warm", "dry", "big"], "answer": "cold", "translation": "Jest mi zimno. Gdzie jest mój sweter?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.warm",
+      "payload": { "sentence": "This hoodie is nice and {{blank}}.", "options": ["warm", "cold", "wet", "small"], "answer": "warm", "translation": "Ta bluza z kapturem jest ładna i ciepła." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.wet",
+      "payload": { "sentence": "My trainers are {{blank}}. It's raining!", "options": ["wet", "dry", "warm", "new"], "answer": "wet", "translation": "Moje buty sportowe są mokre. Pada deszcz!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.dry",
+      "payload": { "sentence": "My cap isn't wet. It's {{blank}}.", "options": ["dry", "wet", "cold", "long"], "answer": "dry", "translation": "Moja czapka nie jest mokra. Jest sucha." }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "thing.backpack",
+      "points": 15,
+      "payload": { "prompt": "Czy twój plecak jest niebieski?", "tokens": ["Is", "your", "backpack", "blue", "?"], "solution": ["Is", "your", "backpack", "blue", "?"] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "thing.mountain-bike",
+      "points": 15,
+      "payload": { "prompt": "To jest mój nowy rower górski.", "tokens": ["This", "is", "my", "new", "mountain", "bike."], "solution": ["This", "is", "my", "new", "mountain", "bike."] }
+    }
+  ]
+}

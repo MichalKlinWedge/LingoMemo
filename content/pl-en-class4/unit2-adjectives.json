@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit2", "title": "UNIT 2", "sortOrder": 3 },
+  "lesson": {
+    "slug": "4u2-adjectives",
+    "title": "Adjectives",
+    "icon": "📏",
+    "kind": "standard",
+    "sortOrder": 2,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u2-clothes",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "adj.big", "tags": ["🐘"], "terms": { "pl": [{ "text": "duży", "pos": "adjective" }], "en": [{ "text": "big", "pos": "adjective", "ipa": "/bɪg/" }] } },
+    { "key": "adj.boring", "tags": ["😴"], "terms": { "pl": [{ "text": "nudny", "pos": "adjective" }], "en": [{ "text": "boring", "pos": "adjective", "ipa": "/ˈbɔːrɪŋ/" }] } },
+    { "key": "adj.cool", "tags": ["😎"], "terms": { "pl": [{ "text": "fajny", "pos": "adjective" }], "en": [{ "text": "cool", "pos": "adjective", "ipa": "/kuːl/" }] } },
+    { "key": "adj.long", "tags": ["📏"], "terms": { "pl": [{ "text": "długi", "pos": "adjective" }], "en": [{ "text": "long", "pos": "adjective", "ipa": "/lɒŋ/" }] } },
+    { "key": "adj.new", "tags": ["✨"], "terms": { "pl": [{ "text": "nowy", "pos": "adjective" }], "en": [{ "text": "new", "pos": "adjective", "ipa": "/njuː/" }] } },
+    { "key": "adj.old", "tags": ["🕰️"], "terms": { "pl": [{ "text": "stary", "pos": "adjective" }], "en": [{ "text": "old", "pos": "adjective", "ipa": "/əʊld/" }] } },
+    { "key": "adj.short", "tags": ["✂️"], "terms": { "pl": [{ "text": "krótki", "pos": "adjective" }], "en": [{ "text": "short", "pos": "adjective", "ipa": "/ʃɔːt/" }] } },
+    { "key": "adj.small", "tags": ["🐭"], "terms": { "pl": [{ "text": "mały", "pos": "adjective" }], "en": [{ "text": "small", "pos": "adjective", "ipa": "/smɔːl/" }] } },
+    { "key": "say.too-small", "tags": ["😣"], "terms": { "pl": [{ "text": "za mały", "pos": "phrase" }], "en": [{ "text": "too small", "pos": "phrase", "ipa": "/tuː smɔːl/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "adj.big", "payload": { "prompt": "duży", "accepted": ["big"] } },
+    { "type": "translate_ab", "conceptKey": "adj.boring", "payload": { "prompt": "nudny", "accepted": ["boring"] } },
+    { "type": "translate_ab", "conceptKey": "adj.cool", "payload": { "prompt": "fajny", "accepted": ["cool"] } },
+    { "type": "translate_ab", "conceptKey": "adj.long", "payload": { "prompt": "długi", "accepted": ["long"] } },
+    { "type": "translate_ab", "conceptKey": "adj.new", "payload": { "prompt": "nowy", "accepted": ["new"] } },
+    { "type": "translate_ab", "conceptKey": "adj.old", "payload": { "prompt": "stary", "accepted": ["old"] } },
+    { "type": "translate_ab", "conceptKey": "adj.short", "payload": { "prompt": "krótki", "accepted": ["short"] } },
+    { "type": "translate_ab", "conceptKey": "adj.small", "payload": { "prompt": "mały", "accepted": ["small"] } },
+    { "type": "translate_ab", "conceptKey": "say.too-small", "payload": { "prompt": "za mały", "accepted": ["too small"] } },
+    { "type": "translate_ba", "conceptKey": "adj.boring", "payload": { "prompt": "boring", "accepted": ["nudny"] } },
+    { "type": "translate_ba", "conceptKey": "adj.cool", "payload": { "prompt": "cool", "accepted": ["fajny"] } },
+    { "type": "translate_ba", "conceptKey": "adj.short", "payload": { "prompt": "short", "accepted": ["krótki"] } },
+    { "type": "translate_ba", "conceptKey": "adj.small", "payload": { "prompt": "small", "accepted": ["mały"] } },
+    { "type": "translate_ba", "conceptKey": "say.too-small", "payload": { "prompt": "too small", "accepted": ["za mały"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — przymiotniki.",
+        "pairs": [
+          { "a": "duży", "b": "big" },
+          { "a": "mały", "b": "small" },
+          { "a": "długi", "b": "long" },
+          { "a": "krótki", "b": "short" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — jaka jest ta rzecz?",
+        "pairs": [
+          { "a": "nowy", "b": "new" },
+          { "a": "stary", "b": "old" },
+          { "a": "fajny", "b": "cool" },
+          { "a": "nudny", "b": "boring" },
+          { "a": "za mały", "b": "too small" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj przymiotnik.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "duży", "b": "big" },
+          { "a": "mały", "b": "small" },
+          { "a": "długi", "b": "long" },
+          { "a": "krótki", "b": "short" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj przymiotnik.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "nowy", "b": "new" },
+          { "a": "stary", "b": "old" },
+          { "a": "fajny", "b": "cool" },
+          { "a": "nudny", "b": "boring" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "adj.boring", "points": 15, "payload": { "speak": "boring", "lang": "en-GB", "accepted": ["boring"] } },
+    { "type": "listening", "conceptKey": "adj.short", "points": 15, "payload": { "speak": "short", "lang": "en-GB", "accepted": ["short"] } },
+    { "type": "listening", "conceptKey": "adj.small", "points": 15, "payload": { "speak": "small", "lang": "en-GB", "accepted": ["small"] } },
+    { "type": "listening", "conceptKey": "adj.cool", "points": 15, "payload": { "speak": "cool", "lang": "en-GB", "accepted": ["cool"] } },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} is my new hoodie.", "options": ["This", "These", "Those", "Are"], "answer": "This", "translation": "To jest moja nowa bluza z kapturem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} are my favourite trainers.", "options": ["These", "This", "That", "Is"], "answer": "These", "translation": "To są moje ulubione buty sportowe." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} trousers over there are too long.", "options": ["Those", "This", "These", "That"], "answer": "Those", "translation": "Tamte spodnie są za długie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} phone over there is old and boring.", "options": ["That", "These", "Those", "This"], "answer": "That", "translation": "Tamten telefon jest stary i nudny." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.big",
+      "payload": { "sentence": "Maggie's coat is {{blank}} big.", "options": ["too", "to", "two", "so"], "answer": "too", "translation": "Płaszcz Maggie jest za duży." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.too-small",
+      "payload": { "sentence": "These shoes are {{blank}} for me. I need size 38.", "options": ["too small", "small too", "to small", "too smalls"], "answer": "too small", "translation": "Te buty są na mnie za małe. Potrzebuję rozmiaru 38." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.old",
+      "payload": { "sentence": "My trainers aren't new. They're {{blank}}.", "options": ["old", "long", "cool", "big"], "answer": "old", "translation": "Moje buty sportowe nie są nowe. Są stare." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.boring",
+      "payload": { "sentence": "That film isn't cool. It's {{blank}}.", "options": ["boring", "new", "big", "short"], "answer": "boring", "translation": "Ten film nie jest fajny. Jest nudny." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "These are my favourite {{blank}}.", "options": ["trainers", "are too long", "old and boring", "brown bike"], "answer": "trainers", "translation": "To są moje ulubione buty sportowe." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Those trousers {{blank}}.", "options": ["are too long", "is too long", "am too long", "be too long"], "answer": "are too long", "translation": "Tamte spodnie są za długie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Those aren't {{blank}}.", "options": ["her computer games", "hers computer games", "she computer games", "her computer game's"], "answer": "her computer games", "translation": "To nie są jej gry komputerowe." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "That phone is {{blank}}.", "options": ["old and boring", "olds and boring", "old and bore", "boring and olds"], "answer": "old and boring", "translation": "Tamten telefon jest stary i nudny." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "This is my old {{blank}}.", "options": ["brown bike", "bike brown", "brown bikes", "bike browns"], "answer": "brown bike", "translation": "To jest mój stary brązowy rower." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.long",
+      "payload": { "sentence": "Her green coat is very {{blank}}.", "options": ["long", "short", "small", "new"], "answer": "long", "translation": "Jej zielony płaszcz jest bardzo długi." }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "say.too-small",
+      "points": 15,
+      "payload": { "prompt": "Ta bluza z kapturem jest za mała.", "tokens": ["This", "hoodie", "is", "too", "small."], "solution": ["This", "hoodie", "is", "too", "small."] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "adj.long",
+      "points": 15,
+      "payload": { "prompt": "Tamte spodnie są za długie.", "tokens": ["Those", "trousers", "are", "too", "long."], "solution": ["Those", "trousers", "are", "too", "long."] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "adj.cool",
+      "points": 15,
+      "payload": { "prompt": "Ta nowa sukienka jest fajna.", "tokens": ["That", "new", "dress", "is", "cool."], "solution": ["That", "new", "dress", "is", "cool."] }
+    }
+  ]
+}

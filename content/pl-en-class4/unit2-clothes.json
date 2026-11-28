@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit2", "title": "UNIT 2", "sortOrder": 3 },
+  "lesson": {
+    "slug": "4u2-clothes",
+    "title": "Clothes",
+    "icon": "👕",
+    "kind": "standard",
+    "sortOrder": 1,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "en-4-unit1/4u1-test",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "clothes.boots", "tags": ["👢"], "terms": { "pl": [{ "text": "kozaki", "pos": "noun" }, { "text": "buty zimowe", "pos": "noun", "isPrimary": false }], "en": [{ "text": "boots", "pos": "noun", "ipa": "/buːts/" }] } },
+    { "key": "clothes.cap", "tags": ["🧢"], "terms": { "pl": [{ "text": "czapka", "pos": "noun" }], "en": [{ "text": "cap", "pos": "noun", "ipa": "/kæp/" }] } },
+    { "key": "clothes.coat", "tags": ["🧥"], "terms": { "pl": [{ "text": "płaszcz", "pos": "noun" }], "en": [{ "text": "coat", "pos": "noun", "ipa": "/kəʊt/" }] } },
+    { "key": "clothes.dress", "tags": ["👗"], "terms": { "pl": [{ "text": "sukienka", "pos": "noun" }], "en": [{ "text": "dress", "pos": "noun", "ipa": "/dres/" }] } },
+    { "key": "clothes.hoodie", "tags": ["🥼"], "terms": { "pl": [{ "text": "bluza z kapturem", "pos": "noun" }], "en": [{ "text": "hoodie", "pos": "noun", "ipa": "/ˈhʊdi/" }] } },
+    { "key": "clothes.jacket", "tags": ["🦺"], "terms": { "pl": [{ "text": "kurtka", "pos": "noun" }], "en": [{ "text": "jacket", "pos": "noun", "ipa": "/ˈdʒækət/" }] } },
+    { "key": "clothes.jeans", "tags": ["👖"], "terms": { "pl": [{ "text": "dżinsy", "pos": "noun" }], "en": [{ "text": "jeans", "pos": "noun", "ipa": "/dʒiːnz/" }] } },
+    { "key": "clothes.jumper", "tags": ["🧶"], "terms": { "pl": [{ "text": "sweter", "pos": "noun" }], "en": [{ "text": "jumper", "pos": "noun", "ipa": "/ˈdʒʌmpə/" }] } },
+    { "key": "clothes.shirt", "tags": ["👔"], "terms": { "pl": [{ "text": "koszula", "pos": "noun" }], "en": [{ "text": "shirt", "pos": "noun", "ipa": "/ʃɜːt/" }] } },
+    { "key": "clothes.shoes", "tags": ["👞"], "terms": { "pl": [{ "text": "buty", "pos": "noun" }], "en": [{ "text": "shoes", "pos": "noun", "ipa": "/ʃuːz/" }] } },
+    { "key": "clothes.skirt", "tags": ["🥻"], "terms": { "pl": [{ "text": "spódnica", "pos": "noun" }], "en": [{ "text": "skirt", "pos": "noun", "ipa": "/skɜːt/" }] } },
+    { "key": "clothes.t-shirt", "tags": ["👕"], "terms": { "pl": [{ "text": "koszulka z krótkim rękawem", "pos": "noun" }], "en": [{ "text": "T-shirt", "pos": "noun", "ipa": "/ˈtiː ʃɜːt/" }] } },
+    { "key": "clothes.top", "tags": ["👚"], "terms": { "pl": [{ "text": "bluzka", "pos": "noun" }], "en": [{ "text": "top", "pos": "noun", "ipa": "/tɒp/" }] } },
+    { "key": "clothes.tracksuit", "tags": ["🎽"], "terms": { "pl": [{ "text": "dres", "pos": "noun" }], "en": [{ "text": "tracksuit", "pos": "noun", "ipa": "/ˈtræksuːt/" }] } },
+    { "key": "clothes.trainers", "tags": ["👟"], "terms": { "pl": [{ "text": "buty sportowe", "pos": "noun" }, { "text": "trampki", "pos": "noun", "isPrimary": false }], "en": [{ "text": "trainers", "pos": "noun", "ipa": "/ˈtreɪnəz/" }] } },
+    { "key": "clothes.trousers", "tags": ["🩳"], "terms": { "pl": [{ "text": "spodnie", "pos": "noun" }], "en": [{ "text": "trousers", "pos": "noun", "ipa": "/ˈtraʊzəz/" }] } },
+    { "key": "time.at-the-weekend", "tags": ["📅"], "terms": { "pl": [{ "text": "w weekend", "pos": "phrase" }], "en": [{ "text": "at the weekend", "pos": "phrase", "ipa": "/ət ðə ˈwiːkend/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "clothes.boots", "payload": { "prompt": "kozaki", "accepted": ["boots"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.cap", "payload": { "prompt": "czapka", "accepted": ["cap", "a cap"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.coat", "payload": { "prompt": "płaszcz", "accepted": ["coat", "a coat"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.dress", "payload": { "prompt": "sukienka", "accepted": ["dress", "a dress"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.hoodie", "payload": { "prompt": "bluza z kapturem", "accepted": ["hoodie", "a hoodie"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.jacket", "payload": { "prompt": "kurtka", "accepted": ["jacket", "a jacket"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.jeans", "payload": { "prompt": "dżinsy", "accepted": ["jeans"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.jumper", "payload": { "prompt": "sweter", "accepted": ["jumper", "a jumper"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.shirt", "payload": { "prompt": "koszula", "accepted": ["shirt", "a shirt"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.shoes", "payload": { "prompt": "buty", "accepted": ["shoes"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.skirt", "payload": { "prompt": "spódnica", "accepted": ["skirt", "a skirt"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.t-shirt", "payload": { "prompt": "koszulka z krótkim rękawem", "accepted": ["T-shirt", "a T-shirt"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.top", "payload": { "prompt": "bluzka", "accepted": ["top", "a top"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.tracksuit", "payload": { "prompt": "dres", "accepted": ["tracksuit", "a tracksuit"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.trainers", "payload": { "prompt": "buty sportowe", "accepted": ["trainers"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.trousers", "payload": { "prompt": "spodnie", "accepted": ["trousers"] } },
+    { "type": "translate_ab", "conceptKey": "time.at-the-weekend", "payload": { "prompt": "w weekend", "accepted": ["at the weekend"] } },
+    { "type": "translate_ba", "conceptKey": "clothes.hoodie", "payload": { "prompt": "hoodie", "accepted": ["bluza z kapturem"] } },
+    { "type": "translate_ba", "conceptKey": "clothes.jumper", "payload": { "prompt": "jumper", "accepted": ["sweter"] } },
+    { "type": "translate_ba", "conceptKey": "clothes.tracksuit", "payload": { "prompt": "tracksuit", "accepted": ["dres"] } },
+    { "type": "translate_ba", "conceptKey": "clothes.trainers", "payload": { "prompt": "trainers", "accepted": ["buty sportowe", "trampki"] } },
+    { "type": "translate_ba", "conceptKey": "clothes.trousers", "payload": { "prompt": "trousers", "accepted": ["spodnie"] } },
+    { "type": "translate_ba", "conceptKey": "clothes.boots", "payload": { "prompt": "boots", "accepted": ["kozaki", "buty zimowe"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — ubrania na wierzch.",
+        "pairs": [
+          { "a": "płaszcz", "b": "coat" },
+          { "a": "kurtka", "b": "jacket" },
+          { "a": "bluza z kapturem", "b": "hoodie" },
+          { "a": "sweter", "b": "jumper" },
+          { "a": "czapka", "b": "cap" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — spodnie, spódnice, sukienki.",
+        "pairs": [
+          { "a": "dżinsy", "b": "jeans" },
+          { "a": "spodnie", "b": "trousers" },
+          { "a": "spódnica", "b": "skirt" },
+          { "a": "sukienka", "b": "dress" },
+          { "a": "dres", "b": "tracksuit" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — buty i koszulki.",
+        "pairs": [
+          { "a": "buty", "b": "shoes" },
+          { "a": "kozaki", "b": "boots" },
+          { "a": "buty sportowe", "b": "trainers" },
+          { "a": "koszula", "b": "shirt" },
+          { "a": "bluzka", "b": "top" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj ubranie.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "sukienka", "b": "dress" },
+          { "a": "spódnica", "b": "skirt" },
+          { "a": "koszula", "b": "shirt" },
+          { "a": "płaszcz", "b": "coat" },
+          { "a": "czapka", "b": "cap" },
+          { "a": "buty", "b": "shoes" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj ubranie.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "dżinsy", "b": "jeans" },
+          { "a": "spodnie", "b": "trousers" },
+          { "a": "sweter", "b": "jumper" },
+          { "a": "kurtka", "b": "jacket" },
+          { "a": "buty sportowe", "b": "trainers" },
+          { "a": "dres", "b": "tracksuit" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "clothes.hoodie", "points": 15, "payload": { "speak": "hoodie", "lang": "en-GB", "accepted": ["hoodie"] } },
+    { "type": "listening", "conceptKey": "clothes.trousers", "points": 15, "payload": { "speak": "trousers", "lang": "en-GB", "accepted": ["trousers"] } },
+    { "type": "listening", "conceptKey": "clothes.trainers", "points": 15, "payload": { "speak": "trainers", "lang": "en-GB", "accepted": ["trainers"] } },
+    { "type": "listening", "conceptKey": "clothes.skirt", "points": 15, "payload": { "speak": "skirt", "lang": "en-GB", "accepted": ["skirt"] } },
+    { "type": "listening", "conceptKey": "clothes.jumper", "points": 15, "payload": { "speak": "jumper", "lang": "en-GB", "accepted": ["jumper"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "clothes.cap",
+      "payload": { "sentence": "I wear a {{blank}} on my head.", "options": ["cap", "skirt", "shoes", "jeans"], "answer": "cap", "translation": "Na głowie noszę czapkę." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "clothes.coat",
+      "payload": { "sentence": "Maggie's {{blank}} is green and long.", "options": ["coat", "trainers", "jeans", "boots"], "answer": "coat", "translation": "Płaszcz Maggie jest zielony i długi." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "clothes.jeans",
+      "payload": { "sentence": "Alan's {{blank}} are blue.", "options": ["jeans", "shirt", "cap", "dress"], "answer": "jeans", "translation": "Dżinsy Alana są niebieskie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "clothes.trainers",
+      "payload": { "sentence": "These are my favourite {{blank}}. I run in them.", "options": ["trainers", "shirts", "skirts", "caps"], "answer": "trainers", "translation": "To są moje ulubione buty sportowe. Biegam w nich." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "clothes.hoodie",
+      "payload": { "sentence": "This cool {{blank}} is my brother Dan's.", "options": ["hoodie", "shirt", "skirt", "cap"], "answer": "hoodie", "translation": "Ta fajna bluza z kapturem jest mojego brata Dana." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "clothes.dress",
+      "payload": { "sentence": "That new {{blank}} is my mother Anne's.", "options": ["dress", "tracksuit", "boots", "cap"], "answer": "dress", "translation": "Ta nowa sukienka jest mojej mamy Anne." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "clothes.tracksuit",
+      "payload": { "sentence": "I play football in my {{blank}}.", "options": ["tracksuit", "coat", "shirt", "dress"], "answer": "tracksuit", "translation": "Gram w piłkę w dresie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "clothes.jacket",
+      "payload": { "sentence": "It's cold. Put on your {{blank}} and your boots.", "options": ["jacket", "top", "skirt", "T-shirt"], "answer": "jacket", "translation": "Jest zimno. Włóż kurtkę i kozaki." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "time.at-the-weekend",
+      "payload": { "sentence": "I wear jeans and trainers {{blank}}.", "options": ["at the weekend", "at school", "in my bag", "on holiday"], "answer": "at the weekend", "translation": "W weekend noszę dżinsy i buty sportowe." }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "clothes.hoodie",
+      "points": 15,
+      "payload": { "prompt": "To jest moja nowa bluza z kapturem.", "tokens": ["This", "is", "my", "new", "hoodie."], "solution": ["This", "is", "my", "new", "hoodie."] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "clothes.trainers",
+      "points": 15,
+      "payload": { "prompt": "Moje buty sportowe są niebieskie.", "tokens": ["My", "trainers", "are", "blue."], "solution": ["My", "trainers", "are", "blue."] }
+    }
+  ]
+}
