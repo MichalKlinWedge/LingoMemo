@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit2", "title": "UNIT 2", "sortOrder": 3 },
+  "lesson": {
+    "slug": "4u2-personal-information",
+    "title": "Asking for personal information",
+    "icon": "🙋",
+    "kind": "standard",
+    "sortOrder": 4,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u2-out-of-class",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "ask.name", "tags": ["❓"], "terms": { "pl": [{ "text": "Jak masz na imię?", "pos": "phrase" }], "en": [{ "text": "What's your name?", "pos": "phrase" }] } },
+    { "key": "ask.how-old", "tags": ["🎂"], "terms": { "pl": [{ "text": "Ile masz lat?", "pos": "phrase" }], "en": [{ "text": "How old are you?", "pos": "phrase" }] } },
+    { "key": "ask.where-from", "tags": ["🌍"], "terms": { "pl": [{ "text": "Skąd jesteś?", "pos": "phrase" }], "en": [{ "text": "Where are you from?", "pos": "phrase" }] } },
+    { "key": "ask.favourite-film", "tags": ["🎬"], "terms": { "pl": [{ "text": "Jaki jest twój ulubiony film?", "pos": "phrase" }], "en": [{ "text": "What's your favourite film?", "pos": "phrase" }] } },
+    { "key": "ask.favourite-music", "tags": ["🎵"], "terms": { "pl": [{ "text": "Jaką muzykę najbardziej lubisz?", "pos": "phrase" }], "en": [{ "text": "What's your favourite music?", "pos": "phrase" }] } },
+    { "key": "ask.favourite-sport", "tags": ["⚽"], "terms": { "pl": [{ "text": "Jaki jest twój ulubiony sport?", "pos": "phrase" }], "en": [{ "text": "What's your favourite sport?", "pos": "phrase" }] } },
+    { "key": "ask.favourite-actor", "tags": ["🎭"], "terms": { "pl": [{ "text": "Kto jest twoim ulubionym aktorem?", "pos": "phrase" }], "en": [{ "text": "Who's your favourite actor?", "pos": "phrase" }] } },
+    { "key": "ask.favourite-singer", "tags": ["🎤"], "terms": { "pl": [{ "text": "Kto jest twoim ulubionym piosenkarzem?", "pos": "phrase" }], "en": [{ "text": "Who's your favourite singer?", "pos": "phrase" }] } },
+    { "key": "ask.favourite-sports-person", "tags": ["🏅"], "terms": { "pl": [{ "text": "Kto jest twoim ulubionym sportowcem?", "pos": "phrase" }], "en": [{ "text": "Who's your favourite sports person?", "pos": "phrase" }] } },
+    { "key": "say.good-question", "tags": ["💡"], "terms": { "pl": [{ "text": "Dobre pytanie.", "pos": "phrase" }], "en": [{ "text": "Good question.", "pos": "phrase", "ipa": "/gʊd ˈkwestʃ(ə)n/" }] } },
+    { "key": "say.high-five", "tags": ["🙌"], "terms": { "pl": [{ "text": "Przybij piątkę!", "pos": "phrase" }], "en": [{ "text": "High five!", "pos": "phrase", "ipa": "/ˌhaɪ ˈfaɪv/" }] } },
+    { "key": "music.rock", "tags": ["🎸"], "terms": { "pl": [{ "text": "rock", "pos": "noun" }], "en": [{ "text": "rock", "pos": "noun", "ipa": "/rɒk/" }] } },
+    { "key": "music.school-band", "tags": ["🥁"], "terms": { "pl": [{ "text": "zespół szkolny", "pos": "noun" }], "en": [{ "text": "school band", "pos": "noun", "ipa": "/ˌskuːl ˈbænd/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "music.rock", "payload": { "prompt": "rock (muzyka)", "accepted": ["rock"] } },
+    { "type": "translate_ab", "conceptKey": "music.school-band", "payload": { "prompt": "zespół szkolny", "accepted": ["school band", "a school band"] } },
+    { "type": "translate_ab", "conceptKey": "ask.name", "payload": { "prompt": "Jak masz na imię?", "accepted": ["What's your name?", "What's your name", "What is your name?"] } },
+    { "type": "translate_ab", "conceptKey": "ask.how-old", "payload": { "prompt": "Ile masz lat?", "accepted": ["How old are you?", "How old are you"] } },
+    { "type": "translate_ab", "conceptKey": "ask.where-from", "payload": { "prompt": "Skąd jesteś?", "accepted": ["Where are you from?", "Where are you from"] } },
+    { "type": "translate_ab", "conceptKey": "ask.favourite-film", "payload": { "prompt": "Jaki jest twój ulubiony film?", "accepted": ["What's your favourite film?", "What's your favourite film", "What is your favourite film?"] } },
+    { "type": "translate_ab", "conceptKey": "ask.favourite-sport", "payload": { "prompt": "Jaki jest twój ulubiony sport?", "accepted": ["What's your favourite sport?", "What's your favourite sport", "What is your favourite sport?"] } },
+    { "type": "translate_ab", "conceptKey": "say.good-question", "payload": { "prompt": "Dobre pytanie.", "accepted": ["Good question.", "Good question"] } },
+    { "type": "translate_ab", "conceptKey": "say.high-five", "payload": { "prompt": "Przybij piątkę!", "accepted": ["High five!", "High five"] } },
+    {
+      "type": "translate_ab",
+      "conceptKey": "ask.favourite-music",
+      "payload": {
+        "prompt": "Jaką muzykę najbardziej lubisz?",
+        "accepted": ["What's your favourite music?", "What's your favourite music"],
+        "options": ["What's your favourite music?", "What's your favourite film?", "Who's your favourite singer?", "Where are you from?"]
+      }
+    },
+    {
+      "type": "translate_ab",
+      "conceptKey": "ask.favourite-actor",
+      "payload": {
+        "prompt": "Kto jest twoim ulubionym aktorem?",
+        "accepted": ["Who's your favourite actor?", "Who's your favourite actor"],
+        "options": ["Who's your favourite actor?", "Who's your favourite singer?", "What's your favourite film?", "How old are you?"]
+      }
+    },
+    {
+      "type": "translate_ab",
+      "conceptKey": "ask.favourite-singer",
+      "payload": {
+        "prompt": "Kto jest twoim ulubionym piosenkarzem?",
+        "accepted": ["Who's your favourite singer?", "Who's your favourite singer"],
+        "options": ["Who's your favourite singer?", "Who's your favourite actor?", "What's your favourite music?", "What's your name?"]
+      }
+    },
+    {
+      "type": "translate_ab",
+      "conceptKey": "ask.favourite-sports-person",
+      "payload": {
+        "prompt": "Kto jest twoim ulubionym sportowcem?",
+        "accepted": ["Who's your favourite sports person?", "Who's your favourite sports person"],
+        "options": ["Who's your favourite sports person?", "What's your favourite sport?", "Who's your favourite actor?", "Where are you from?"]
+      }
+    },
+    { "type": "translate_ba", "conceptKey": "ask.how-old", "payload": { "prompt": "How old are you?", "accepted": ["Ile masz lat?", "Ile masz lat"] } },
+    { "type": "translate_ba", "conceptKey": "ask.where-from", "payload": { "prompt": "Where are you from?", "accepted": ["Skąd jesteś?", "Skąd jesteś"] } },
+    { "type": "translate_ba", "conceptKey": "say.good-question", "payload": { "prompt": "Good question.", "accepted": ["Dobre pytanie.", "Dobre pytanie"] } },
+    { "type": "translate_ba", "conceptKey": "say.high-five", "payload": { "prompt": "High five!", "accepted": ["Przybij piątkę!", "Przybij piątkę"] } },
+    { "type": "translate_ba", "conceptKey": "music.school-band", "payload": { "prompt": "school band", "accepted": ["zespół szkolny"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — pytania o ciebie.",
+        "pairs": [
+          { "a": "Jak masz na imię?", "b": "What's your name?" },
+          { "a": "Ile masz lat?", "b": "How old are you?" },
+          { "a": "Skąd jesteś?", "b": "Where are you from?" },
+          { "a": "Dobre pytanie.", "b": "Good question." }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — pytania o ulubione rzeczy.",
+        "pairs": [
+          { "a": "Jaki jest twój ulubiony film?", "b": "What's your favourite film?" },
+          { "a": "Jaką muzykę najbardziej lubisz?", "b": "What's your favourite music?" },
+          { "a": "Jaki jest twój ulubiony sport?", "b": "What's your favourite sport?" },
+          { "a": "Kto jest twoim ulubionym aktorem?", "b": "Who's your favourite actor?" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — muzyka i zwroty.",
+        "pairs": [
+          { "a": "rock", "b": "rock" },
+          { "a": "zespół szkolny", "b": "school band" },
+          { "a": "Przybij piątkę!", "b": "High five!" },
+          { "a": "Kto jest twoim ulubionym piosenkarzem?", "b": "Who's your favourite singer?" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj pytanie.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "Jak masz na imię?", "b": "What's your name?" },
+          { "a": "Ile masz lat?", "b": "How old are you?" },
+          { "a": "Skąd jesteś?", "b": "Where are you from?" },
+          { "a": "Jaki jest twój ulubiony sport?", "b": "What's your favourite sport?" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj zwrot.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "Dobre pytanie.", "b": "Good question." },
+          { "a": "Przybij piątkę!", "b": "High five!" },
+          { "a": "zespół szkolny", "b": "school band" },
+          { "a": "rock", "b": "rock" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "music.rock", "points": 15, "payload": { "speak": "rock", "lang": "en-GB", "accepted": ["rock"] } },
+    { "type": "listening", "conceptKey": "say.high-five", "points": 15, "payload": { "speak": "High five!", "lang": "en-GB", "accepted": ["High five!", "High five"] } },
+    { "type": "listening", "conceptKey": "ask.how-old", "points": 15, "payload": { "speak": "How old are you?", "lang": "en-GB", "accepted": ["How old are you?", "How old are you"] } },
+    { "type": "listening", "conceptKey": "ask.where-from", "points": 15, "payload": { "speak": "Where are you from?", "lang": "en-GB", "accepted": ["Where are you from?", "Where are you from"] } },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Is your backpack blue? B: Yes, {{blank}}.", "options": ["it is", "it's", "is it", "they are"], "answer": "it is", "translation": "A: Czy twój plecak jest niebieski? B: Tak, jest." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Are those your books? B: No, {{blank}}.", "options": ["they aren't", "it isn't", "they are", "aren't they"], "answer": "they aren't", "translation": "A: Czy to są twoje książki? B: Nie, nie są." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Is he at school? B: Yes, {{blank}}.", "options": ["he is", "he's", "is he", "they are"], "answer": "he is", "translation": "A: Czy on jest w szkole? B: Tak, jest." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Is she Italian? B: No, {{blank}}.", "options": ["she isn't", "she's", "isn't she", "they aren't"], "answer": "she isn't", "translation": "A: Czy ona jest Włoszką? B: Nie, nie jest." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Are you my best friend? B: Yes, {{blank}}.", "options": ["I am", "I'm", "am I", "you are"], "answer": "I am", "translation": "A: Czy jesteś moim najlepszym przyjacielem? B: Tak, jestem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "ask.how-old",
+      "payload": { "sentence": "A: {{blank}} B: I'm eleven.", "options": ["How old are you?", "What's your name?", "Where are you from?", "What's up?"], "answer": "How old are you?", "translation": "A: Ile masz lat? B: Mam jedenaście." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "ask.where-from",
+      "payload": { "sentence": "A: {{blank}} B: I'm from Poland.", "options": ["Where are you from?", "How old are you?", "What's your favourite sport?", "Are you sure?"], "answer": "Where are you from?", "translation": "A: Skąd jesteś? B: Jestem z Polski." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "ask.favourite-music",
+      "payload": { "sentence": "A: {{blank}} B: I like rock.", "options": ["What's your favourite music?", "What's your favourite film?", "Who's your favourite actor?", "How old are you?"], "answer": "What's your favourite music?", "translation": "A: Jaką muzykę najbardziej lubisz? B: Lubię rock." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.good-question",
+      "payload": { "sentence": "A: Who's your favourite sports person? B: {{blank}} I'm not sure.", "options": ["Good question.", "High five!", "Here you are.", "Over there."], "answer": "Good question.", "translation": "A: Kto jest twoim ulubionym sportowcem? B: Dobre pytanie. Nie jestem pewien." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "music.school-band",
+      "payload": { "sentence": "My brother is in the {{blank}}. He plays the drums.", "options": ["school band", "school bands", "band school", "school band's"], "answer": "school band", "translation": "Mój brat jest w zespole szkolnym. Gra na perkusji." }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "ask.name",
+      "points": 15,
+      "payload": { "prompt": "Jak masz na imię?", "tokens": ["What's", "your", "name", "?"], "solution": ["What's", "your", "name", "?"] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "ask.how-old",
+      "points": 15,
+      "payload": { "prompt": "Ile masz lat?", "tokens": ["How", "old", "are", "you", "?"], "solution": ["How", "old", "are", "you", "?"] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "ask.where-from",
+      "points": 15,
+      "payload": { "prompt": "Skąd jesteś?", "tokens": ["Where", "are", "you", "from", "?"], "solution": ["Where", "are", "you", "from", "?"] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "ask.favourite-music",
+      "points": 15,
+      "payload": { "prompt": "Jaką muzykę najbardziej lubisz?", "tokens": ["What's", "your", "favourite", "music", "?"], "solution": ["What's", "your", "favourite", "music", "?"] }
+    },
+    {
+      "type": "sentence_order",
+      "conceptKey": "ask.favourite-actor",
+      "points": 15,
+      "payload": { "prompt": "Kto jest twoim ulubionym aktorem?", "tokens": ["Who's", "your", "favourite", "actor", "?"], "solution": ["Who's", "your", "favourite", "actor", "?"] }
+    }
+  ]
+}
