@@ -299,10 +299,12 @@ async function CourseScreen({ params }: { params: PageProps<"/kurs/[slug]">["par
               // Znikające kwadraciki wyglądały jak usterka: rząd pod jedną lekcją był krótszy
               // od sąsiednich i kolumny przestawały się zgadzać. Zrobioną lekcję poznaje się
               // po zielonym kafelku i gwiazdkach, nie po braku kwadracików.
-              // Zamknięta lekcja szarzeje w całości: kafelek sam w sobie zostawiał w kolorze
-              // gwiazdki, liczbę słówek i kwadraciki etapów, więc przy stojącej bramce powtórek
+              // Zamknięta lekcja szarzeje: kafelek sam w sobie zostawiał w kolorze gwiazdki,
+              // liczbę słówek i kwadraciki etapów, więc przy stojącej bramce powtórek
               // (zamknięty cały kurs) ekran dalej wyglądał na otwarty. Kłódki do otwarcia
               // punktem to nie dotyczy — tam lekcja jest w zasięgu i szary by kłamał.
+              // Szarość omija sowę (`.lesson-locked` w `globals.css` szarzeje wymienione
+              // kawałki, nie cały kafelek): plansza ze słówkami stoi otwarta także przy zamku.
               //
               // Pytamy o `is_unlocked`, nie o `state`: ZALICZONA lekcja w zamkniętym dziale ma
               // stan „done", więc po samym stanie zostawała kolorowa i rząd zamkniętych lekcji
@@ -331,7 +333,7 @@ async function CourseScreen({ params }: { params: PageProps<"/kurs/[slug]">["par
               // poza kafelek i wchodziły sąsiadowi w gap. Etap jest szerszy od swojego
               // kwadracika, bo nad każdym stoją trzy gwiazdki; stąd 12 rem, nie 9,5.
               return (
-                <li key={lesson.id} className={`card lesson-box${szara ? " locked-gray" : ""}`}>
+                <li key={lesson.id} className={`card lesson-box${szara ? " lesson-locked" : ""}`}>
                   {state === "locked" ? (
                     // Kłódka do otwarcia punktem jest przyciskiem, a nie martwym kwadratem —
                     // ale tylko wtedy, gdy punkt jest. Bez punktu zostaje zwykły zamek, którego
@@ -376,12 +378,16 @@ async function CourseScreen({ params }: { params: PageProps<"/kurs/[slug]">["par
                         {lesson.word_count ?? 0}
                       </span>
                       {/* Sowa prowadzi na planszę ze słówkami lekcji: dziecko najpierw ich słucha,
-                          potem wchodzi w lekcję. Przy zamkniętej lekcji sowy nie ma, bo polityki
-                          bazy i tak nie wydadzą jej słówek, a przy powtórce — bo powtórka nie ma
-                          własnych słówek, składa się z przerobionych. Miejsce po niej zostaje
-                          puste, żeby rzędy zgadzały się w całym dziale. */}
+                          potem wchodzi w lekcję. Stoi także przy ZAMKNIĘTEJ lekcji — słuchanie
+                          słówek nie jest nagradzane, nic nie wchodzi do powtórek i nic nie
+                          przeskakuje kolejności, a polityka `lessons_read` i tak wydaje treść
+                          każdej opublikowanej lekcji (zamek pilnuje `get_lesson_exercises`, nie
+                          słownika). Dziecko może więc oglądać słówka naprzód, choćby u kolegi
+                          w książce. Sowy nie ma tylko przy powtórce — ta nie ma własnych słówek,
+                          składa się z przerobionych — i przy lekcji bez słówek. Miejsce po niej
+                          zostaje puste, żeby rzędy zgadzały się w całym dziale. */}
                       <span className="owl-slot">
-                        {state !== "locked" && lesson.kind !== "review" && (lesson.word_count ?? 0) > 0 && (
+                        {lesson.kind !== "review" && (lesson.word_count ?? 0) > 0 && (
                           <Link
                             href={`/lekcja/${lesson.id}/nauka`}
                             className="owl"
