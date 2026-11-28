@@ -1728,3 +1728,28 @@ następna kopia bloku porównania tego nie zgubiła.
 | `'s` | rozwijane **tylko po zaimku i słowie pytającym** („it's", „what's") | po nazwie to dopełniacz: „Tom's dog" nie znaczy „Tom is dog" | rozwijanie zawsze (psuje dopełniacz); zrównanie `'s` z „is" i „has" naraz („he is" = „he has" to już nie ta sama odpowiedź) |
 | Pozostałe apostrofy | **usuwane bez śladu**, nie zamieniane na spację | „toms" i „lacqua" też mają się zaliczać; apostrof jest interpunkcją i tak samo jak kropka nie jest treścią odpowiedzi | zamiana na spację (dzieliła „l'acqua" na dwa słowa i robiła z brakującego apostrofu błąd) |
 | Elizje włoskie i francuskie | **nie rozwijamy** | „l'acqua" to jedna forma, nie skrót od „la acqua"; reguły angielskie ich nie dotykają, bo po apostrofie stoi tam samogłoska | wspólna lista skrótów dla wszystkich kursów |
+
+## Pierwszy etap lekcji to same słówka (2026-11-28)
+
+Dziecko wchodziło w nową lekcję i w pierwszym etapie dostawało zdania z luką oraz rozsypanki —
+zbudowane ze słów, których jeszcze nie widziało. Nie był to pech jednej lekcji: poziom łatwy
+daje na słówko jeden kafelek, a o tym, czy będzie to wybór z listy, czy zdanie z luką,
+decydowało ziarno dnia — więc średnio co drugie słówko wchodziło do lekcji od razu zdaniem.
+
+Poziom łatwy ma uczyć słów; zdania są od tego, żeby ich użyć. Pierwszy etap jest więc teraz
+słownikiem lekcji, a zdania zaczynają się od drugiego.
+
+Zdania przypisane do słówka nie przepadają: z każdej luki powstaje wersja do wpisania na
+poziomie trudnym (`build_fill_blank_typing`), a przy podpowiedzi wraca ta sama luka
+z kafelkami. Zdania wspólne dla lekcji (rozsypanki, luki bez słówka) zostają na poziomie
+łatwym — tyle że od drugiego etapu.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Co to jest „zdanie" | typ zadania: `fill_blank_choice`, `sentence_order`, `fill_blank_typing` | to jedyne zadania, które stawiają przed dzieckiem cały wiersz tekstu do przeczytania; reszta pyta o jedno hasło ze słownika lekcji | patrzenie na spację w treści (hasła takie jak „at the weekend" czy „What's your name?" też ją mają, a są słówkami z listy w podręczniku) |
+| Który wariant dostaje kafelek słówka | **słówkowy**, zdaniowy tylko gdy innego nie ma | pierwsze spotkanie ze słowem ma być krótkie i jednoznaczne | ziarno dnia jak dotąd (losowało zdania do pierwszego etapu) |
+| Ziarno dnia | zostaje — rozstrzyga **między zadaniami słówkowymi** | lekcja powtórzona innego dnia nadal wygląda inaczej: raz obrazek, raz lista, raz dopasowanka | wybór stały (lekcja wyglądałaby zawsze identycznie) |
+| Słówka bez wejścia słówkowego | dorabia je generator wariantów łatwych | pojęcie wprowadzone w pliku treści wyłącznie zdaniem z luką nie miało z czego wybrać | dopisywanie zadań do plików treści (dwadzieścia jeden plików samej klasy czwartej, a następny import i tak by ich nie miał) |
+| Zdanie w pierwszym etapie | **nigdy**, gdy etapów jest więcej niż jeden | cały sens zmiany; etap pierwszy bywa przez to krótszy od drugiego | równy podział co do zadania (wpuszczał zdania z powrotem tam, gdzie słówek było mało) |
+| Lekcja ze słówkami i zdaniami | ma **co najmniej dwa etapy**, jeśli słówek starcza na pół etapu | przy jednym etapie nie ma dokąd przesunąć zdań | próg bez warunku (lekcja na cztery zadania dostawałaby osobny etap na jedno zdanie) |
+| Kto już zaliczył | **zostaje zaliczony** | `finish_lesson_session` nigdy nie cofa `completed`, a ekran kursu przy zaliczonej lekcji pokazuje wszystkie etapy jako zrobione — nawet gdy etapów przybyło | osobna kolejność dla tych, którzy lekcję zrobili (podział musiałby zależeć od ucznia, a wtedy podgląd administratora pokazuje co innego niż dziecko) |

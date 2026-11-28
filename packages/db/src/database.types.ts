@@ -982,6 +982,9 @@ isOneToOne: false
 "exercise_allowed_in_lesson":
 { Args: { "p_exercise": string,"p_lesson": string }; Returns: boolean
                            },
+"exercise_is_sentence":
+{ Args: { "p": Json,"t": Database["public"]['Enums']["exercise_type"] }; Returns: boolean
+                           },
 "exercise_order":
 { Args: { "p_exercise": string }; Returns: number
                            },
@@ -1097,6 +1100,9 @@ isOneToOne: false
 { Args: { "p_lesson": string,"p_level": number }; Returns: {
               "exercise_id": string
             }[]
+                           },
+"lesson_needs_word_stage":
+{ Args: { "p_lesson": string }; Returns: boolean
                            },
 "lesson_stage_count":
 { Args: { "p_lesson": string,"p_user": string }; Returns: number
