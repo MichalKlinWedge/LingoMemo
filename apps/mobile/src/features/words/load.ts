@@ -26,6 +26,8 @@ export type Board = {
   courseSlug: string;
   targetLang: string;
   kind: string;
+  /** Czy lekcja jest już otwarta. Plansza stoi otwarta zawsze, zadania — nie. */
+  isUnlocked: boolean;
   words: BoardWord[];
 };
 
@@ -43,9 +45,12 @@ export async function loadBoard(lessonId: string): Promise<Result<Board>> {
 
   const course = lesson.units.courses;
 
-  const [{ data: items, error }, { data: languages }] = await Promise.all([
+  const [{ data: items, error }, { data: languages }, { data: lessonRow }] = await Promise.all([
     supabase.from('lesson_items').select('concept_id, sort_order').eq('lesson_id', lessonId).order('sort_order'),
     supabase.from('languages').select('code, tts_lang').in('code', [course.source_lang, course.target_lang]),
+    // Czy lekcja jest dla tego dziecka otwarta: przycisk „Zacznij lekcję" prowadziłby przy
+    // zamku na ekran z komunikatem błędu z bazy.
+    supabase.from('v_my_lessons').select('is_unlocked').eq('id', lessonId).maybeSingle(),
   ]);
 
   if (error) return { ok: false, error: dbErrorMessage(error, 'Nie udało się wczytać słówek.') };
@@ -84,6 +89,7 @@ export async function loadBoard(lessonId: string): Promise<Result<Board>> {
       title: lesson.title,
       courseSlug: course.slug,
       kind: lesson.kind,
+      isUnlocked: lessonRow?.is_unlocked === true,
       targetLang: (languages ?? []).find((row) => row.code === course.target_lang)?.tts_lang ?? course.target_lang,
       words,
     },

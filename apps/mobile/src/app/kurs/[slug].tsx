@@ -331,7 +331,7 @@ function LessonTile({
             : 'Najpierw skończ poprzednią lekcję';
 
   return (
-    <View style={[styles.box, gray && styles.boxLocked]}>
+    <View style={styles.box}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${lesson.title}${
@@ -344,6 +344,7 @@ function LessonTile({
           styles.tile,
           state === 'done' && styles.tileDone,
           state === 'locked' && styles.tileLocked,
+          gray && styles.grayed,
           pressed && styles.pressed,
         ]}
       >
@@ -354,13 +355,18 @@ function LessonTile({
 
       <Text style={styles.boxTitle}>{lesson.title}</Text>
       <View style={styles.meta}>
-        <Text style={styles.words} accessibilityLabel={plural(lesson.word_count ?? 0, WORDS)}>
+        <Text
+          style={[styles.words, gray && styles.grayed]}
+          accessibilityLabel={plural(lesson.word_count ?? 0, WORDS)}
+        >
           {lesson.word_count ?? 0}
         </Text>
         {/* Sowa prowadzi na planszę ze słówkami: dziecko najpierw ich słucha, potem wchodzi
-            w lekcję. Przy zamkniętej lekcji sowy nie ma, bo polityki bazy i tak nie wydadzą jej
-            słówek, a przy powtórce — bo powtórka nie ma własnych słówek. */}
-        {state !== 'locked' && lesson.kind !== 'review' && (lesson.word_count ?? 0) > 0 && (
+            w lekcję. Stoi także przy ZAMKNIĘTEJ lekcji — słuchanie nie jest nagradzane, nic
+            nie wchodzi do powtórek i polityki bazy wydają treść każdej opublikowanej lekcji
+            (zamek pilnuje `get_lesson_exercises`, nie słownika). Sowy nie ma tylko przy
+            powtórce, bo ta nie ma własnych słówek. */}
+        {lesson.kind !== 'review' && (lesson.word_count ?? 0) > 0 && (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`${lesson.title} — posłuchaj słówek`}
@@ -603,8 +609,11 @@ const styles = StyleSheet.create({
    * kolorów nie przestawimy z kodu. Androidowi starcza do tego nowa architektura, czyli
    * domyślna od Expo SDK 55; gdyby jej kiedyś nie było, filtr nic nie zrobi — dlatego
    * kwadraciki dostają szary kolor wprost, a całość przygasza `opacity`.
+   *
+   * Styl idzie na kawałki kafelka, nie na całe pudełko: sowa zostaje w kolorze, bo plansza
+   * ze słówkami jest otwarta także przy zamku, a szara mówiłaby, że nie ma tam po co wchodzić.
    */
-  boxLocked: { filter: [{ grayscale: 1 }], opacity: 0.8 },
+  grayed: { filter: [{ grayscale: 1 }], opacity: 0.8 },
   tile: {
     alignItems: 'center',
     backgroundColor: color.brandLight,

@@ -16,8 +16,10 @@ async function Board({ params }: { params: PageProps<"/lekcja/[id]/nauka">["para
   const { id } = await params;
   const { supabase } = await requireUser(`/lekcja/${id}/nauka`);
 
-  // Polityka `lessons_read` przepuszcza tylko lekcję opublikowaną i otwartą dla tego dziecka,
-  // więc zamknięta lekcja po prostu nie ma tu wiersza — tak samo jak przy wejściu do lekcji.
+  // Polityka `lessons_read` przepuszcza każdą opublikowaną lekcję opublikowanego kursu, także
+  // zamkniętą — plansza ze słówkami jest otwarta od początku do końca kursu, bo samo słuchanie
+  // nie jest nagradzane i nie wchodzi do powtórek. Zamka pilnuje `get_lesson_exercises`, czyli
+  // wejście w zadania, nie słownik.
   // `units!unit_id`: lekcja wskazuje dział dwoma kluczami (zwykłym i zakresem powtórki).
   const { data: lesson } = await supabase
     .from("lessons")
@@ -29,10 +31,13 @@ async function Board({ params }: { params: PageProps<"/lekcja/[id]/nauka">["para
 
   const course = lesson.units.courses;
 
-  const [{ data: items, error }, { data: languages }] = await Promise.all([
+  const [{ data: items, error }, { data: languages }, { data: lessonRow }] = await Promise.all([
     supabase.from("lesson_items").select("concept_id, sort_order").eq("lesson_id", id).order("sort_order"),
     // Znacznik języka dla syntezatora bierzemy ze słownika, a nie zgadujemy z kodu kursu.
     supabase.from("languages").select("code, tts_lang").in("code", [course.source_lang, course.target_lang]),
+    // Czy lekcja jest dla tego dziecka otwarta. Plansza jest otwarta zawsze, ale przycisk
+    // „Zacznij lekcję" prowadziłby wtedy na ekran z kłódką i komunikatem błędu z bazy.
+    supabase.from("v_my_lessons").select("is_unlocked").eq("id", id).maybeSingle(),
   ]);
 
   if (error) return <p className="msg-error">{dbLoadError(error)}</p>;
@@ -69,6 +74,8 @@ async function Board({ params }: { params: PageProps<"/lekcja/[id]/nauka">["para
 
   const tts = (code: string) => (languages ?? []).find((row) => row.code === code)?.tts_lang ?? code;
 
+  const otwarta = lessonRow?.is_unlocked === true;
+
   return (
     <>
       <PageHeader
@@ -95,9 +102,24 @@ async function Board({ params }: { params: PageProps<"/lekcja/[id]/nauka">["para
         <WordBoard words={words} targetLang={tts(course.target_lang)} />
       )}
 
-      <Link href={`/lekcja/${id}`} className="btn-primary self-start">
-        Zacznij lekcję
-      </Link>
+      {/* Zamknięta lekcja: samo słuchanie wolno, ale zadań jeszcze nie — przycisk prowadziłby
+          na ekran z kłódką. Zamiast niego droga z powrotem na mapę kursu, gdzie stoi powód
+          zamka i to, co trzeba zrobić wcześniej. */}
+      {otwarta ? (
+        <Link href={`/lekcja/${id}`} className="btn-primary self-start">
+          Zacznij lekcję
+        </Link>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <p className="text-base text-zinc-600 dark:text-zinc-400">
+            Tej lekcji jeszcze nie otworzyłeś — słówek możesz się posłuchać już teraz, a zadania
+            poczekają.
+          </p>
+          <Link href={`/kurs/${course.slug}`} className="btn-secondary self-start">
+            Wróć do kursu
+          </Link>
+        </div>
+      )}
     </>
   );
 }

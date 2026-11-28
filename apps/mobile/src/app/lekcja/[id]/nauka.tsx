@@ -65,7 +65,24 @@ export default function BoardScreen() {
           <WordBoard words={board.words} targetLang={board.targetLang} />
         </>
       )}
-      <Button label="Zacznij lekcję" onPress={() => router.replace(`/lekcja/${id}`)} />
+      {/* Zamknięta lekcja: samo słuchanie wolno, ale zadań jeszcze nie — przycisk prowadziłby
+          na ekran z błędem z bazy. Zamiast niego droga na mapę kursu, gdzie pod kafelkiem stoi
+          powód zamka. */}
+      {board.isUnlocked ? (
+        <Button label="Zacznij lekcję" onPress={() => router.replace(`/lekcja/${id}`)} />
+      ) : (
+        <>
+          <Body muted>
+            Tej lekcji jeszcze nie otworzyłeś — słówek możesz się posłuchać już teraz, a zadania
+            poczekają.
+          </Body>
+          <Button
+            label="Wróć do kursu"
+            kind="quiet"
+            onPress={() => router.replace(`/kurs/${board.courseSlug}`)}
+          />
+        </>
+      )}
     </Screen>
   );
 }
