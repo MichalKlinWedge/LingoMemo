@@ -14,16 +14,16 @@
     "isPublished": true
   },
   "concepts": [
-    { "key": "clothes.boots", "tags": ["👢"], "terms": { "pl": [{ "text": "kozaki", "pos": "noun" }, { "text": "buty zimowe", "pos": "noun", "isPrimary": false }], "en": [{ "text": "boots", "pos": "noun", "ipa": "/buːts/" }] } },
-    { "key": "clothes.hoodie", "tags": ["🥼"], "terms": { "pl": [{ "text": "bluza z kapturem", "pos": "noun" }], "en": [{ "text": "hoodie", "pos": "noun", "ipa": "/ˈhʊdi/" }] } },
-    { "key": "clothes.jumper", "tags": ["🧶"], "terms": { "pl": [{ "text": "sweter", "pos": "noun" }], "en": [{ "text": "jumper", "pos": "noun", "ipa": "/ˈdʒʌmpə/" }] } },
-    { "key": "clothes.trainers", "tags": ["👟"], "terms": { "pl": [{ "text": "buty sportowe", "pos": "noun" }, { "text": "trampki", "pos": "noun", "isPrimary": false }], "en": [{ "text": "trainers", "pos": "noun", "ipa": "/ˈtreɪnəz/" }] } },
-    { "key": "clothes.trousers", "tags": ["🩳"], "terms": { "pl": [{ "text": "spodnie", "pos": "noun" }], "en": [{ "text": "trousers", "pos": "noun", "ipa": "/ˈtraʊzəz/" }] } },
-    { "key": "thing.backpack", "tags": ["🎒"], "terms": { "pl": [{ "text": "plecak", "pos": "noun" }], "en": [{ "text": "backpack", "pos": "noun", "ipa": "/ˈbækpæk/" }] } },
-    { "key": "thing.headphones", "tags": ["🎧"], "terms": { "pl": [{ "text": "słuchawki", "pos": "noun" }], "en": [{ "text": "headphones", "pos": "noun", "ipa": "/ˈhedˌfəʊnz/" }] } },
-    { "key": "thing.smartphone", "tags": ["📱"], "terms": { "pl": [{ "text": "smartfon", "pos": "noun" }], "en": [{ "text": "smartphone", "pos": "noun", "ipa": "/ˈsmɑːtˌfəʊn/" }] } },
-    { "key": "thing.mountain-bike", "tags": ["🚵"], "terms": { "pl": [{ "text": "rower górski", "pos": "noun" }], "en": [{ "text": "mountain bike", "pos": "noun", "ipa": "/ˈmaʊntən baɪk/" }] } },
-    { "key": "thing.games-console", "tags": ["🎮"], "terms": { "pl": [{ "text": "konsola do gier", "pos": "noun" }], "en": [{ "text": "games console", "pos": "noun", "ipa": "/ˈgeɪmz kənˌsəʊl/" }] } },
+    { "key": "clothes.boots", "image": "2026/ubranie-boots.svg", "tags": ["👢"], "terms": { "pl": [{ "text": "kozaki", "pos": "noun" }, { "text": "buty zimowe", "pos": "noun", "isPrimary": false }], "en": [{ "text": "boots", "pos": "noun", "ipa": "/buːts/" }] } },
+    { "key": "clothes.hoodie", "image": "2026/ubranie-hoodie.svg", "tags": ["🥼"], "terms": { "pl": [{ "text": "bluza z kapturem", "pos": "noun" }], "en": [{ "text": "hoodie", "pos": "noun", "ipa": "/ˈhʊdi/" }] } },
+    { "key": "clothes.jumper", "image": "2026/ubranie-jumper.svg", "tags": ["🧶"], "terms": { "pl": [{ "text": "sweter", "pos": "noun" }], "en": [{ "text": "jumper", "pos": "noun", "ipa": "/ˈdʒʌmpə/" }] } },
+    { "key": "clothes.trainers", "image": "2026/ubranie-trainers.svg", "tags": ["👟"], "terms": { "pl": [{ "text": "buty sportowe", "pos": "noun" }, { "text": "trampki", "pos": "noun", "isPrimary": false }], "en": [{ "text": "trainers", "pos": "noun", "ipa": "/ˈtreɪnəz/" }] } },
+    { "key": "clothes.trousers", "image": "2026/ubranie-trousers.svg", "tags": ["🩳"], "terms": { "pl": [{ "text": "spodnie", "pos": "noun" }], "en": [{ "text": "trousers", "pos": "noun", "ipa": "/ˈtraʊzəz/" }] } },
+    { "key": "thing.backpack", "image": "2026/rzecz-backpack.svg", "tags": ["🎒"], "terms": { "pl": [{ "text": "plecak", "pos": "noun" }], "en": [{ "text": "backpack", "pos": "noun", "ipa": "/ˈbækpæk/" }] } },
+    { "key": "thing.headphones", "image": "2026/rzecz-headphones.svg", "tags": ["🎧"], "terms": { "pl": [{ "text": "słuchawki", "pos": "noun" }], "en": [{ "text": "headphones", "pos": "noun", "ipa": "/ˈhedˌfəʊnz/" }] } },
+    { "key": "thing.smartphone", "image": "2026/rzecz-smartphone.svg", "tags": ["📱"], "terms": { "pl": [{ "text": "smartfon", "pos": "noun" }], "en": [{ "text": "smartphone", "pos": "noun", "ipa": "/ˈsmɑːtˌfəʊn/" }] } },
+    { "key": "thing.mountain-bike", "image": "2026/rzecz-mountain-bike.svg", "tags": ["🚵"], "terms": { "pl": [{ "text": "rower górski", "pos": "noun" }], "en": [{ "text": "mountain bike", "pos": "noun", "ipa": "/ˈmaʊntən baɪk/" }] } },
+    { "key": "thing.games-console", "image": "2026/rzecz-games-console.svg", "tags": ["🎮"], "terms": { "pl": [{ "text": "konsola do gier", "pos": "noun" }], "en": [{ "text": "games console", "pos": "noun", "ipa": "/ˈgeɪmz kənˌsəʊl/" }] } },
     { "key": "adj.boring", "tags": ["😴"], "terms": { "pl": [{ "text": "nudny", "pos": "adjective" }], "en": [{ "text": "boring", "pos": "adjective", "ipa": "/ˈbɔːrɪŋ/" }] } },
     { "key": "adj.cool", "tags": ["😎"], "terms": { "pl": [{ "text": "fajny", "pos": "adjective" }], "en": [{ "text": "cool", "pos": "adjective", "ipa": "/kuːl/" }] } }
   ],
@@ -168,6 +168,50 @@
       "conceptKey": "thing.backpack",
       "points": 15,
       "payload": { "prompt": "Czy twój plecak jest niebieski?", "tokens": ["Is", "your", "backpack", "blue", "?"], "solution": ["Is", "your", "backpack", "blue", "?"] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.hoodie",
+      "payload": {
+        "prompt": "hoodie",
+        "speak": "hoodie",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-hoodie.svg", "2026/ubranie-boots.svg", "2026/ubranie-skirt.svg", "2026/ubranie-cap.svg"],
+        "answer": "2026/ubranie-hoodie.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.trousers",
+      "payload": {
+        "prompt": "trousers",
+        "speak": "trousers",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-trousers.svg", "2026/ubranie-cap.svg", "2026/ubranie-trainers.svg", "2026/rzecz-backpack.svg"],
+        "answer": "2026/ubranie-trousers.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.backpack",
+      "payload": {
+        "prompt": "backpack",
+        "speak": "backpack",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-backpack.svg", "2026/rzecz-headphones.svg", "2026/ubranie-boots.svg", "2026/rzecz-games-console.svg"],
+        "answer": "2026/rzecz-backpack.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.headphones",
+      "payload": {
+        "prompt": "headphones",
+        "speak": "headphones",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-headphones.svg", "2026/rzecz-smartphone.svg", "2026/ubranie-cap.svg", "2026/rzecz-keys.svg"],
+        "answer": "2026/rzecz-headphones.svg"
+      }
     }
   ]
 }

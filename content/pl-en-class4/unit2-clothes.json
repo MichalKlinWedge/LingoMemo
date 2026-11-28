@@ -14,22 +14,22 @@
     "isPublished": true
   },
   "concepts": [
-    { "key": "clothes.boots", "tags": ["👢"], "terms": { "pl": [{ "text": "kozaki", "pos": "noun" }, { "text": "buty zimowe", "pos": "noun", "isPrimary": false }], "en": [{ "text": "boots", "pos": "noun", "ipa": "/buːts/" }] } },
-    { "key": "clothes.cap", "tags": ["🧢"], "terms": { "pl": [{ "text": "czapka", "pos": "noun" }], "en": [{ "text": "cap", "pos": "noun", "ipa": "/kæp/" }] } },
-    { "key": "clothes.coat", "tags": ["🧥"], "terms": { "pl": [{ "text": "płaszcz", "pos": "noun" }], "en": [{ "text": "coat", "pos": "noun", "ipa": "/kəʊt/" }] } },
-    { "key": "clothes.dress", "tags": ["👗"], "terms": { "pl": [{ "text": "sukienka", "pos": "noun" }], "en": [{ "text": "dress", "pos": "noun", "ipa": "/dres/" }] } },
-    { "key": "clothes.hoodie", "tags": ["🥼"], "terms": { "pl": [{ "text": "bluza z kapturem", "pos": "noun" }], "en": [{ "text": "hoodie", "pos": "noun", "ipa": "/ˈhʊdi/" }] } },
-    { "key": "clothes.jacket", "tags": ["🦺"], "terms": { "pl": [{ "text": "kurtka", "pos": "noun" }], "en": [{ "text": "jacket", "pos": "noun", "ipa": "/ˈdʒækət/" }] } },
-    { "key": "clothes.jeans", "tags": ["👖"], "terms": { "pl": [{ "text": "dżinsy", "pos": "noun" }], "en": [{ "text": "jeans", "pos": "noun", "ipa": "/dʒiːnz/" }] } },
-    { "key": "clothes.jumper", "tags": ["🧶"], "terms": { "pl": [{ "text": "sweter", "pos": "noun" }], "en": [{ "text": "jumper", "pos": "noun", "ipa": "/ˈdʒʌmpə/" }] } },
-    { "key": "clothes.shirt", "tags": ["👔"], "terms": { "pl": [{ "text": "koszula", "pos": "noun" }], "en": [{ "text": "shirt", "pos": "noun", "ipa": "/ʃɜːt/" }] } },
-    { "key": "clothes.shoes", "tags": ["👞"], "terms": { "pl": [{ "text": "buty", "pos": "noun" }], "en": [{ "text": "shoes", "pos": "noun", "ipa": "/ʃuːz/" }] } },
-    { "key": "clothes.skirt", "tags": ["🥻"], "terms": { "pl": [{ "text": "spódnica", "pos": "noun" }], "en": [{ "text": "skirt", "pos": "noun", "ipa": "/skɜːt/" }] } },
-    { "key": "clothes.t-shirt", "tags": ["👕"], "terms": { "pl": [{ "text": "koszulka z krótkim rękawem", "pos": "noun" }], "en": [{ "text": "T-shirt", "pos": "noun", "ipa": "/ˈtiː ʃɜːt/" }] } },
-    { "key": "clothes.top", "tags": ["👚"], "terms": { "pl": [{ "text": "bluzka", "pos": "noun" }], "en": [{ "text": "top", "pos": "noun", "ipa": "/tɒp/" }] } },
-    { "key": "clothes.tracksuit", "tags": ["🎽"], "terms": { "pl": [{ "text": "dres", "pos": "noun" }], "en": [{ "text": "tracksuit", "pos": "noun", "ipa": "/ˈtræksuːt/" }] } },
-    { "key": "clothes.trainers", "tags": ["👟"], "terms": { "pl": [{ "text": "buty sportowe", "pos": "noun" }, { "text": "trampki", "pos": "noun", "isPrimary": false }], "en": [{ "text": "trainers", "pos": "noun", "ipa": "/ˈtreɪnəz/" }] } },
-    { "key": "clothes.trousers", "tags": ["🩳"], "terms": { "pl": [{ "text": "spodnie", "pos": "noun" }], "en": [{ "text": "trousers", "pos": "noun", "ipa": "/ˈtraʊzəz/" }] } },
+    { "key": "clothes.boots", "image": "2026/ubranie-boots.svg", "tags": ["👢"], "terms": { "pl": [{ "text": "kozaki", "pos": "noun" }, { "text": "buty zimowe", "pos": "noun", "isPrimary": false }], "en": [{ "text": "boots", "pos": "noun", "ipa": "/buːts/" }] } },
+    { "key": "clothes.cap", "image": "2026/ubranie-cap.svg", "tags": ["🧢"], "terms": { "pl": [{ "text": "czapka", "pos": "noun" }], "en": [{ "text": "cap", "pos": "noun", "ipa": "/kæp/" }] } },
+    { "key": "clothes.coat", "image": "2026/ubranie-coat.svg", "tags": ["🧥"], "terms": { "pl": [{ "text": "płaszcz", "pos": "noun" }], "en": [{ "text": "coat", "pos": "noun", "ipa": "/kəʊt/" }] } },
+    { "key": "clothes.dress", "image": "2026/ubranie-dress.svg", "tags": ["👗"], "terms": { "pl": [{ "text": "sukienka", "pos": "noun" }], "en": [{ "text": "dress", "pos": "noun", "ipa": "/dres/" }] } },
+    { "key": "clothes.hoodie", "image": "2026/ubranie-hoodie.svg", "tags": ["🥼"], "terms": { "pl": [{ "text": "bluza z kapturem", "pos": "noun" }], "en": [{ "text": "hoodie", "pos": "noun", "ipa": "/ˈhʊdi/" }] } },
+    { "key": "clothes.jacket", "image": "2026/ubranie-jacket.svg", "tags": ["🦺"], "terms": { "pl": [{ "text": "kurtka", "pos": "noun" }], "en": [{ "text": "jacket", "pos": "noun", "ipa": "/ˈdʒækət/" }] } },
+    { "key": "clothes.jeans", "image": "2026/ubranie-jeans.svg", "tags": ["👖"], "terms": { "pl": [{ "text": "dżinsy", "pos": "noun" }], "en": [{ "text": "jeans", "pos": "noun", "ipa": "/dʒiːnz/" }] } },
+    { "key": "clothes.jumper", "image": "2026/ubranie-jumper.svg", "tags": ["🧶"], "terms": { "pl": [{ "text": "sweter", "pos": "noun" }], "en": [{ "text": "jumper", "pos": "noun", "ipa": "/ˈdʒʌmpə/" }] } },
+    { "key": "clothes.shirt", "image": "2026/ubranie-shirt.svg", "tags": ["👔"], "terms": { "pl": [{ "text": "koszula", "pos": "noun" }], "en": [{ "text": "shirt", "pos": "noun", "ipa": "/ʃɜːt/" }] } },
+    { "key": "clothes.shoes", "image": "2026/ubranie-shoes.svg", "tags": ["👞"], "terms": { "pl": [{ "text": "buty", "pos": "noun" }], "en": [{ "text": "shoes", "pos": "noun", "ipa": "/ʃuːz/" }] } },
+    { "key": "clothes.skirt", "image": "2026/ubranie-skirt.svg", "tags": ["🥻"], "terms": { "pl": [{ "text": "spódnica", "pos": "noun" }], "en": [{ "text": "skirt", "pos": "noun", "ipa": "/skɜːt/" }] } },
+    { "key": "clothes.t-shirt", "image": "2026/ubranie-t-shirt.svg", "tags": ["👕"], "terms": { "pl": [{ "text": "koszulka z krótkim rękawem", "pos": "noun" }], "en": [{ "text": "T-shirt", "pos": "noun", "ipa": "/ˈtiː ʃɜːt/" }] } },
+    { "key": "clothes.top", "image": "2026/ubranie-top.svg", "tags": ["👚"], "terms": { "pl": [{ "text": "bluzka", "pos": "noun" }], "en": [{ "text": "top", "pos": "noun", "ipa": "/tɒp/" }] } },
+    { "key": "clothes.tracksuit", "image": "2026/ubranie-tracksuit.svg", "tags": ["🎽"], "terms": { "pl": [{ "text": "dres", "pos": "noun" }], "en": [{ "text": "tracksuit", "pos": "noun", "ipa": "/ˈtræksuːt/" }] } },
+    { "key": "clothes.trainers", "image": "2026/ubranie-trainers.svg", "tags": ["👟"], "terms": { "pl": [{ "text": "buty sportowe", "pos": "noun" }, { "text": "trampki", "pos": "noun", "isPrimary": false }], "en": [{ "text": "trainers", "pos": "noun", "ipa": "/ˈtreɪnəz/" }] } },
+    { "key": "clothes.trousers", "image": "2026/ubranie-trousers.svg", "tags": ["🩳"], "terms": { "pl": [{ "text": "spodnie", "pos": "noun" }], "en": [{ "text": "trousers", "pos": "noun", "ipa": "/ˈtraʊzəz/" }] } },
     { "key": "time.at-the-weekend", "tags": ["📅"], "terms": { "pl": [{ "text": "w weekend", "pos": "phrase" }], "en": [{ "text": "at the weekend", "pos": "phrase", "ipa": "/ət ðə ˈwiːkend/" }] } }
   ],
   "exercises": [
@@ -191,6 +191,94 @@
       "conceptKey": "clothes.trainers",
       "points": 15,
       "payload": { "prompt": "Moje buty sportowe są niebieskie.", "tokens": ["My", "trainers", "are", "blue."], "solution": ["My", "trainers", "are", "blue."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.boots",
+      "payload": {
+        "prompt": "boots",
+        "speak": "boots",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-boots.svg", "2026/ubranie-cap.svg", "2026/ubranie-dress.svg", "2026/ubranie-skirt.svg"],
+        "answer": "2026/ubranie-boots.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.cap",
+      "payload": {
+        "prompt": "cap",
+        "speak": "cap",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-cap.svg", "2026/ubranie-boots.svg", "2026/ubranie-jeans.svg", "2026/ubranie-dress.svg"],
+        "answer": "2026/ubranie-cap.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.dress",
+      "payload": {
+        "prompt": "dress",
+        "speak": "dress",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-dress.svg", "2026/ubranie-trousers.svg", "2026/ubranie-cap.svg", "2026/ubranie-shoes.svg"],
+        "answer": "2026/ubranie-dress.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.skirt",
+      "payload": {
+        "prompt": "skirt",
+        "speak": "skirt",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-skirt.svg", "2026/ubranie-t-shirt.svg", "2026/ubranie-boots.svg", "2026/ubranie-cap.svg"],
+        "answer": "2026/ubranie-skirt.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.jeans",
+      "payload": {
+        "prompt": "jeans",
+        "speak": "jeans",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-jeans.svg", "2026/ubranie-dress.svg", "2026/ubranie-cap.svg", "2026/ubranie-shirt.svg"],
+        "answer": "2026/ubranie-jeans.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.trousers",
+      "payload": {
+        "prompt": "trousers",
+        "speak": "trousers",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-trousers.svg", "2026/ubranie-skirt.svg", "2026/ubranie-shoes.svg", "2026/ubranie-cap.svg"],
+        "answer": "2026/ubranie-trousers.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.t-shirt",
+      "payload": {
+        "prompt": "T-shirt",
+        "speak": "T-shirt",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-t-shirt.svg", "2026/ubranie-boots.svg", "2026/ubranie-skirt.svg", "2026/ubranie-trousers.svg"],
+        "answer": "2026/ubranie-t-shirt.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "clothes.trainers",
+      "payload": {
+        "prompt": "trainers",
+        "speak": "trainers",
+        "lang": "en-GB",
+        "options": ["2026/ubranie-trainers.svg", "2026/ubranie-cap.svg", "2026/ubranie-dress.svg", "2026/ubranie-trousers.svg"],
+        "answer": "2026/ubranie-trainers.svg"
+      }
     }
   ]
 }

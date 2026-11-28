@@ -14,12 +14,12 @@
     "isPublished": true
   },
   "concepts": [
-    { "key": "thing.comic-book", "tags": ["📖"], "terms": { "pl": [{ "text": "komiks", "pos": "noun" }], "en": [{ "text": "comic book", "pos": "noun", "ipa": "/ˈkɒmɪk bʊk/" }] } },
+    { "key": "thing.comic-book", "image": "2026/rzecz-comic-book.svg", "tags": ["📖"], "terms": { "pl": [{ "text": "komiks", "pos": "noun" }], "en": [{ "text": "comic book", "pos": "noun", "ipa": "/ˈkɒmɪk bʊk/" }] } },
     { "key": "adj.fantastic", "tags": ["🤩"], "terms": { "pl": [{ "text": "fantastyczny", "pos": "adjective" }], "en": [{ "text": "fantastic", "pos": "adjective", "ipa": "/fænˈtæstɪk/" }] } },
     { "key": "thing.app", "tags": ["🧩"], "terms": { "pl": [{ "text": "aplikacja na smartfon", "pos": "noun" }, { "text": "apka", "pos": "noun", "isPrimary": false }], "en": [{ "text": "app", "pos": "noun", "ipa": "/æp/" }] } },
     { "key": "adj.average", "tags": ["😐"], "terms": { "pl": [{ "text": "przeciętny", "pos": "adjective" }, { "text": "średni", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "average", "pos": "adjective", "ipa": "/ˈævərɪdʒ/" }] } },
-    { "key": "thing.games-console", "tags": ["🎮"], "terms": { "pl": [{ "text": "konsola do gier", "pos": "noun" }], "en": [{ "text": "games console", "pos": "noun", "ipa": "/ˈgeɪmz kənˌsəʊl/" }] } },
-    { "key": "thing.instant-camera", "tags": ["📷"], "terms": { "pl": [{ "text": "aparat z drukarką do zdjęć", "pos": "noun" }, { "text": "aparat fotograficzny z drukarką do zdjęć", "pos": "noun", "isPrimary": false }], "en": [{ "text": "instant camera", "pos": "noun", "ipa": "/ˈɪnstənt ˌkæmrə/" }] } },
+    { "key": "thing.games-console", "image": "2026/rzecz-games-console.svg", "tags": ["🎮"], "terms": { "pl": [{ "text": "konsola do gier", "pos": "noun" }], "en": [{ "text": "games console", "pos": "noun", "ipa": "/ˈgeɪmz kənˌsəʊl/" }] } },
+    { "key": "thing.instant-camera", "image": "2026/rzecz-instant-camera.svg", "tags": ["📷"], "terms": { "pl": [{ "text": "aparat z drukarką do zdjęć", "pos": "noun" }, { "text": "aparat fotograficzny z drukarką do zdjęć", "pos": "noun", "isPrimary": false }], "en": [{ "text": "instant camera", "pos": "noun", "ipa": "/ˈɪnstənt ˌkæmrə/" }] } },
     { "key": "adj.worried", "tags": ["😟"], "terms": { "pl": [{ "text": "zmartwiony", "pos": "adjective" }], "en": [{ "text": "worried", "pos": "adjective", "ipa": "/ˈwʌrid/" }] } }
   ],
   "exercises": [
@@ -158,6 +158,39 @@
       "conceptKey": "adj.fantastic",
       "points": 15,
       "payload": { "prompt": "Te komiksy są fantastyczne.", "tokens": ["These", "comic", "books", "are", "fantastic."], "solution": ["These", "comic", "books", "are", "fantastic."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.comic-book",
+      "payload": {
+        "prompt": "comic book",
+        "speak": "comic book",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-comic-book.svg", "2026/rzecz-games-console.svg", "2026/rzecz-instant-camera.svg", "2026/rzecz-button.svg"],
+        "answer": "2026/rzecz-comic-book.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.games-console",
+      "payload": {
+        "prompt": "games console",
+        "speak": "games console",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-games-console.svg", "2026/rzecz-comic-book.svg", "2026/rzecz-instant-camera.svg", "2026/rzecz-keys.svg"],
+        "answer": "2026/rzecz-games-console.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.instant-camera",
+      "payload": {
+        "prompt": "instant camera",
+        "speak": "instant camera",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-instant-camera.svg", "2026/rzecz-comic-book.svg", "2026/rzecz-games-console.svg", "2026/rzecz-backpack.svg"],
+        "answer": "2026/rzecz-instant-camera.svg"
+      }
     }
   ]
 }
