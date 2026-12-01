@@ -1753,3 +1753,27 @@ z kafelkami. Zdania wspólne dla lekcji (rozsypanki, luki bez słówka) zostają
 | Zdanie w pierwszym etapie | **nigdy**, gdy etapów jest więcej niż jeden | cały sens zmiany; etap pierwszy bywa przez to krótszy od drugiego | równy podział co do zadania (wpuszczał zdania z powrotem tam, gdzie słówek było mało) |
 | Lekcja ze słówkami i zdaniami | ma **co najmniej dwa etapy**, jeśli słówek starcza na pół etapu | przy jednym etapie nie ma dokąd przesunąć zdań | próg bez warunku (lekcja na cztery zadania dostawałaby osobny etap na jedno zdanie) |
 | Kto już zaliczył | **zostaje zaliczony** | `finish_lesson_session` nigdy nie cofa `completed`, a ekran kursu przy zaliczonej lekcji pokazuje wszystkie etapy jako zrobione — nawet gdy etapów przybyło | osobna kolejność dla tych, którzy lekcję zrobili (podział musiałby zależeć od ucznia, a wtedy podgląd administratora pokazuje co innego niż dziecko) |
+
+## Jedna literówka w długim zdaniu przechodzi bez poprawki (2026-12-01)
+
+Zgłoszone z ekranu: dziecko tłumaczy całe zdanie, myli jedną literę w jednym z sześciu słów
+i dostaje „Prawie! Zajrzyj w litery i popraw" — a potem musi przepisać całe zdanie bez błędu, bo
+po prośbie o poprawkę liczy się odpowiedź dokładna (wpis z 2026-11-17). Przy jednym słowie to
+sekunda roboty i nauka pisowni. Przy zdaniu na pięć wyrazów to szukanie jednej litery we własnym
+tekście — zadanie na spostrzegawczość, nie na język, a przy każdym przepisaniu rośnie szansa
+na literówkę gdzie indziej.
+
+Od teraz przy poprawnej odpowiedzi od **dwudziestu znaków** (po normalizacji, czyli bez
+interpunkcji) pomyłka o jeden znak jest zaliczana od razu: werdykt „prawie" (ocena 2 dla
+harmonogramu powtórek), punkty przyznane, zadanie zrobione.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Próg | **20 znaków** poprawnej odpowiedzi, w `typo_pass_length()` | tyle ma zdanie na trzy–cztery słowa; jedno słowo (najdłuższe w kursach ma kilkanaście znaków) zostaje po starej stronie progu, bo tam poprawianie litery jest całą nauką | próg liczony od liczby wyrazów (to samo da się napisać jednym złożeniem, a liczba wyrazów nie mówi, ile jest do przepisania) |
+| Ile znaków darowane | **jeden**, bez względu na długość | pomyłka o jeden znak to potknięcie palca; druga to już nieznajomość pisowni | tolerancja proporcjonalna (jeden znak na dziesięć — przy zdaniu na pięćdziesiąt znaków przechodziłoby całe źle napisane słowo) |
+| Prośba o poprawkę przy długim zdaniu | **zostaje** dla dwóch znaków obok i dla przestawionych wyrazów | dwie pomyłki i zły porządek dziecko ma zobaczyć i poprawić; jedna litera nie jest tego warta | zniesienie prośby przy długich odpowiedziach w ogóle |
+| Tolerancja po „Prawie!" | przy długiej odpowiedzi **działa też po niej** | luka „Sprawdź drugi raz bez dotykania pola" się tu nie otwiera: przy długiej odpowiedzi prośba wychodzi tylko przy odległości co najmniej dwóch znaków, a ta sama odpowiedź ma tę samą odległość | utrzymanie wymogu dokładności (po poprawieniu jednej z dwóch literówek zdanie i tak byłoby błędem) |
+| Gdzie próg | osobna funkcja `typo_pass_length()` | ta liczba stoi w jednym miejscu, jak `review_limit()` i `srs_graduate_days()` | stała wpisana w dwóch warunkach `submit_attempt` |
+
+Krótkie odpowiedzi nie zmieniają się w niczym: „kalendasz" zamiast „kalendarz" dalej wraca jako
+prośba o poprawkę, a po niej liczy się odpowiedź dokładna.
