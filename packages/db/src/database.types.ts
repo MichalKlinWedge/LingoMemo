@@ -1257,6 +1257,9 @@ isOneToOne: false
 "test_limit":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"typo_pass_length":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "unit_practice_limit":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
