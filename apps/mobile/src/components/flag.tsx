@@ -24,6 +24,8 @@ const PLIKI: Record<string, ImageSourcePropType> = {
   fr: require('../../assets/flagi/fr.png') as ImageSourcePropType,
   it: require('../../assets/flagi/it.png') as ImageSourcePropType,
   pl: require('../../assets/flagi/pl.png') as ImageSourcePropType,
+  // Flaga regionu, nie języka: darija to arabski z Maroka (`ar-MA`).
+  'ar-ma': require('../../assets/flagi/ar-ma.png') as ImageSourcePropType,
 };
 
 export function Flag({
@@ -31,14 +33,14 @@ export function Flag({
   fallback,
   size = 40,
 }: {
-  /** Kod języka, np. „en" albo „en-GB" — liczy się część przed myślnikiem. */
+  /** Kod języka, np. „en" albo „en-GB" — liczy się pełny kod, jeśli ma flagę, inaczej część przed myślnikiem. */
   code: string | null | undefined;
   /** Co pokazać, gdy nie ma pliku z flagą: zwykle ikona kursu. */
   fallback?: string | null;
   size?: number;
 }) {
-  const kod = (code ?? '').slice(0, 2).toLowerCase();
-  const plik = PLIKI[kod];
+  const pelny = (code ?? '').toLowerCase();
+  const plik = PLIKI[pelny] ?? PLIKI[pelny.slice(0, 2)];
 
   if (plik === undefined) {
     return <Text style={{ fontSize: size * 0.8 }}>{fallback ?? '📘'}</Text>;

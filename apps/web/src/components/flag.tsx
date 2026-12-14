@@ -10,8 +10,12 @@
  * a nie dziura w układzie.
  */
 
-/** Języki, dla których mamy plik z flagą. Lista jest po to, żeby nie żądać pliku, którego nie ma. */
-const FLAGI = new Set(["en", "de", "es", "fr", "it", "pl"]);
+/**
+ * Języki, dla których mamy plik z flagą. Lista jest po to, żeby nie żądać pliku, którego nie ma.
+ * Zwykle wystarcza sam język („en"); pełny kod z regionem („ar-ma") jest tam, gdzie flaga
+ * należy do regionu, a nie do języka — darija to arabski z Maroka, nie z całego świata arabskiego.
+ */
+const FLAGI = new Set(["en", "de", "es", "fr", "it", "pl", "ar-ma"]);
 
 export function Flag({
   code,
@@ -19,14 +23,15 @@ export function Flag({
   size = 32,
   title,
 }: {
-  /** Kod języka, np. „en" albo „en-GB" — liczy się część przed myślnikiem. */
+  /** Kod języka, np. „en" albo „en-GB" — liczy się pełny kod, jeśli ma flagę, inaczej część przed myślnikiem. */
   code: string | null | undefined;
   /** Co pokazać, gdy nie ma pliku z flagą: zwykle ikona kursu. */
   fallback?: string | null;
   size?: number;
   title?: string;
 }) {
-  const kod = (code ?? "").slice(0, 2).toLowerCase();
+  const pelny = (code ?? "").toLowerCase();
+  const kod = FLAGI.has(pelny) ? pelny : pelny.slice(0, 2);
   const box = { width: size, height: Math.round((size * 3) / 4) };
 
   if (!FLAGI.has(kod)) {

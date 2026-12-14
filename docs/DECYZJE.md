@@ -1777,3 +1777,19 @@ harmonogramu powtórek), punkty przyznane, zadanie zrobione.
 
 Krótkie odpowiedzi nie zmieniają się w niczym: „kalendasz" zamiast „kalendarz" dalej wraca jako
 prośba o poprawkę, a po niej liczy się odpowiedź dokładna.
+
+## Marokański (darija): zapis po polsku i polski głos (2026-12-14)
+
+Kurs „Marokański dla początkujących" (`pl-darija-starter`, `content/pl-darija/`) przygotowuje
+dziecko do wyjazdu turystycznego: powitania, grzeczności, liczby, suk, jedzenie i zwiedzanie.
+Darija nie ma jednej pisowni łacińskiej, a pismo arabskie odpada — dziecko go nie przeczyta
+ani nie wpisze z klawiatury.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Kod języka | `ar-MA` | `languages.code` i schemat importu przyjmują dwie litery z regionem; „arabski w Maroku" to dokładnie darija | `ary` z ISO 639-3 (trzy litery łamią ograniczenie kolumny i schemat zod) |
+| Zapis słówek | **polski fonetyczny**: „szukran", „bslama", „ła alejkum salam" | Polak czyta go od razu tak, jak trzeba; „ch" jak w „chleb", „r" w „rali" i „brit" to gardłowe „gh" | pisownia z Maroka w stylu francuskim („choukran") — polskie dziecko czyta ją źle; pismo arabskie |
+| Inne pisownie | **synonimy w `terms`** (shukran, choukran, 3afak…) | wpisanie pisowni z szyldu albo przewodnika też jest zaliczane, a ekran pokazuje jedną | jedna pisownia (odrzucałaby poprawną odpowiedź z innego źródła) |
+| Głos | `tts_lang = 'pl-PL'` | polski głos jest na każdym urządzeniu i z zapisu fonetycznego wymawia słowo blisko oryginału | głos `ar-MA` — łacinki nie czyta, a na wielu telefonach go nie ma; kurs bez dźwięku (bez zadań ze słuchu nie ma poziomu trudnego) |
+| Pismo arabskie | w notce przy słówku („Po arabsku: شكرا") | do pokazania komuś na miejscu, bez wymagania od dziecka | osobne pole w `terms` (zmiana modelu dla jednego kursu) |
+| Flaga | `flagi/ar-ma.svg`, komponent szuka najpierw pełnego kodu, potem dwóch liter | flaga należy do regionu, nie do języka; `ar.svg` z flagą Maroka byłby błędny dla innego kursu arabskiego | `ar.svg` |

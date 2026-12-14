@@ -97,7 +97,8 @@ select ok(
      where e.lesson_id = (select lesson_id from t_ctx)
        and e.type = 'translate_ab'
        and not (e.payload ? 'options')
-       and e.concept_id = (select id from public.concepts where key = 'greet.morning')
+       and e.concept_id = (select id from public.concepts
+                            where key = 'greet.morning' and course_id = (select course_id from t_ctx))
   ),
   'zwrotu do wpisania generator nie dorabia');
 
