@@ -1793,3 +1793,15 @@ ani nie wpisze z klawiatury.
 | Głos | `tts_lang = 'pl-PL'` | polski głos jest na każdym urządzeniu i z zapisu fonetycznego wymawia słowo blisko oryginału | głos `ar-MA` — łacinki nie czyta, a na wielu telefonach go nie ma; kurs bez dźwięku (bez zadań ze słuchu nie ma poziomu trudnego) |
 | Pismo arabskie | w notce przy słówku („Po arabsku: شكرا") | do pokazania komuś na miejscu, bez wymagania od dziecka | osobne pole w `terms` (zmiana modelu dla jednego kursu) |
 | Flaga | `flagi/ar-ma.svg`, komponent szuka najpierw pełnego kodu, potem dwóch liter | flaga należy do regionu, nie do języka; `ar.svg` z flagą Maroka byłby błędny dla innego kursu arabskiego | `ar.svg` |
+
+## Gwiazdka znaczy „zaliczone” (2026-12-15)
+
+W „Angielskim klasa 4” lekcje „Test: …” miały `pass_threshold` 0,9, a pierwsza gwiazdka jest od
+0,8. Wynik pomiędzy dawał gwiazdkę bez zaliczenia: gwiazdki nad wszystkimi etapami, ostatni
+kwadracik pusty, test działu zamknięty.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Kiedy etap albo poziom jest zaliczony | **od jednej gwiazdki**, bez względu na `pass_threshold` | gwiazdka to jedyna ocena, jaką dziecko widzi; każdy osobny próg kłóci się z ekranem | poprawienie progu tylko w dwóch plikach treści (następny import albo formularz odtworzyłby usterkę); chowanie gwiazdki poniżej progu (zabiera to, co dziecko już dostało) |
+| Pole „Próg zaliczenia” w panelu | usunięte | niczego by nie zmieniało | pole bez skutku |
+| Zapisane postępy | migracja zalicza etapy i poziomy z gwiazdką oraz lekcje z kompletem etapów | dziecko nie powtarza tego, co według ekranu już zdało | poprawa dopiero przy następnym podejściu |

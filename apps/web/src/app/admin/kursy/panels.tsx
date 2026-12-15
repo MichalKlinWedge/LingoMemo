@@ -709,7 +709,7 @@ function LessonFields({
   lesson,
   others,
 }: {
-  lesson?: { title: string; icon: string | null; kind: string; sort_order: number; xp_reward: number; pass_threshold: number; prerequisite_lesson_id: string | null; is_published: boolean };
+  lesson?: { title: string; icon: string | null; kind: string; sort_order: number; xp_reward: number; prerequisite_lesson_id: string | null; is_published: boolean };
   others: LessonOption[];
 }) {
   return (
@@ -744,15 +744,6 @@ function LessonFields({
           </select>
         </label>
       </div>
-      <Field
-        label="Próg zaliczenia (0–1)"
-        name="pass_threshold"
-        type="number"
-        min="0"
-        max="1"
-        step="0.05"
-        defaultValue={String(lesson?.pass_threshold ?? 0.8)}
-      />
       <Published defaultChecked={lesson?.is_published ?? true} />
     </>
   );
@@ -789,7 +780,6 @@ export type LessonRow = {
   kind: string;
   sort_order: number;
   xp_reward: number;
-  pass_threshold: number;
   prerequisite_lesson_id: string | null;
   is_published: boolean;
   counts: LessonCounts;

@@ -38,7 +38,7 @@ async function Unit({ params }: { params: PageProps<"/admin/kursy/[slug]/[unit]"
   const [{ data: lessons, error }, { data: courseLessons }] = await Promise.all([
     supabase
       .from("lessons")
-      .select("id, slug, title, icon, kind, sort_order, xp_reward, pass_threshold, prerequisite_lesson_id, is_published")
+      .select("id, slug, title, icon, kind, sort_order, xp_reward, prerequisite_lesson_id, is_published")
       .eq("unit_id", unit.id)
       .order("sort_order"),
     supabase

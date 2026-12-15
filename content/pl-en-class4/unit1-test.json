@@ -9,7 +9,7 @@
     "kind": "standard",
     "sortOrder": 7,
     "xpReward": 100,
-    "passThreshold": 0.9,
+    "passThreshold": 0.8,
     "prerequisiteLessonSlug": "4u1-english-around-the-world",
     "isPublished": true
   },

@@ -271,7 +271,6 @@ function lessonFields(form: FormData, unitId: string) {
     kind: kind as "standard" | "review",
     sort_order: Math.trunc(number(form, "sort_order", 1)),
     xp_reward: Math.trunc(number(form, "xp_reward", 50)),
-    pass_threshold: Math.min(Math.max(number(form, "pass_threshold", 0.8), 0), 1),
     prerequisite_lesson_id: optional(form, "prerequisite_lesson_id"),
     review_scope_unit_id: kind === "review" ? unitId : null,
     is_published: flag(form, "is_published"),

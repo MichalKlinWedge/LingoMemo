@@ -9,7 +9,7 @@
     "kind": "standard",
     "sortOrder": 8,
     "xpReward": 100,
-    "passThreshold": 0.9,
+    "passThreshold": 0.8,
     "prerequisiteLessonSlug": "4u2-great-idea",
     "isPublished": true
   },
