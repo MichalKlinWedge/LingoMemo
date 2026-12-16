@@ -7,7 +7,7 @@ import { canShowPictures, Picture } from '@/components/picture';
 import { Body, Button, Message, Screen, Title } from '@/components/ui';
 import { color, size } from '@/constants/theme';
 import { withCopy } from '@/features/offline/copy';
-import { isOpenOffline } from '@/features/offline/course';
+import { readPack } from '@/features/offline/store';
 import { type Board, boardCopy, type BoardWord, loadBoard } from '@/features/words/load';
 import { mediaUrl } from '@/lib/media';
 import { useSession } from '@/lib/session';
@@ -32,9 +32,9 @@ export default function BoardScreen() {
         setLoaded({ error: result.error });
         return;
       }
-      // Zamek w kopii jest z dnia pobrania, a w podróży lekcja mogła się już otworzyć.
+      // Bez sieci zamków nie ma: wejść da się w każdą lekcję, która leży w telefonie.
       const board = result.offline
-        ? { ...result.value, isUnlocked: isOpenOffline(userId, result.value.courseSlug, id) }
+        ? { ...result.value, isUnlocked: readPack(userId, id) !== null }
         : result.value;
       setLoaded({ board });
     });

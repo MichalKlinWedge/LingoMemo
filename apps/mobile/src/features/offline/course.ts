@@ -7,33 +7,41 @@ import { clearProgress, downloadedLessons, pendingSessions, readCopy, readProgre
 
 const courseCopy = (slug: string) => `kurs/${slug}`;
 
-/** Kurs z ostatniej kopii z dołożonym tym, co zrobione bez sieci. */
+/**
+ * Kurs z ostatniej kopii z dołożonym tym, co zrobione bez sieci. Zamków tu nie ma: otwarte jest
+ * wszystko, co leży w telefonie — także poziomy, testy i działy, które z siecią jeszcze czekają.
+ */
 export function localCourse(userId: string, courseSlug: string): CourseData | null {
   const copy = readCopy<CourseData>(userId, courseCopy(courseSlug));
   if (copy === null) return null;
-  const { lessons, stageStars } = offlineCourse(
-    copy.lessons,
-    copy.stageStars,
-    readProgress(userId, courseSlug),
-    downloadedLessons(userId),
-    copy.gate?.active === true,
-  );
+  const progress = readProgress(userId, courseSlug);
+  const downloaded = downloadedLessons(userId);
+  const course = offlineCourse(copy, progress, downloaded);
+
+  // Test powtórkowy nie zamyka bez sieci kursu, ale da się go zrobić — raz, bo drugi raz byłby tym
+  // samym zestawem. Nowy ułoży baza po wysłaniu odpowiedzi.
+  const review = copy.gate?.lessonId ?? null;
+  const reviewOpen =
+    review !== null &&
+    downloaded.has(review) &&
+    progress.stages[review] === undefined &&
+    (copy.gate?.due ?? 0) > 0;
+
   return {
     ...copy,
-    lessons,
-    stageStars,
-    // Poziom średni i trudny układa baza przy każdym wejściu na nowo, więc w paczce ich nie ma.
-    levels: copy.levels.map((row) => ({ ...row, is_unlocked: false })),
+    ...course,
+    gate: copy.gate && { ...copy.gate, active: false, testOpen: reviewOpen, due: reviewOpen ? copy.gate.due : 0 },
     unlockLeft: 0,
-    done: lessons.filter((lesson) => lesson.status === 'completed').length,
+    done: course.lessons.filter((lesson) => lesson.status === 'completed').length,
   };
 }
 
-export const isOpenOffline = (userId: string, courseSlug: string, lessonId: string): boolean =>
-  localCourse(userId, courseSlug)?.lessons.find((lesson) => lesson.id === lessonId)?.is_unlocked === true;
-
-export const openMyCourses = (userId: string): Promise<Copied<MyCourse[]>> =>
-  withCopy(userId, 'kursy', () => loadMyCourses(userId));
+export async function openMyCourses(userId: string): Promise<Copied<MyCourse[]>> {
+  const result = await withCopy(userId, 'kursy', () => loadMyCourses(userId));
+  if (!result.ok || !result.offline) return result;
+  // Bramka powtórek bez sieci nie zamyka, więc karta kursu nie może wyglądać na zamkniętą.
+  return { ...result, value: result.value.map((course) => ({ ...course, gate: null })) };
+}
 
 /** Kurs z bazy, a bez internetu z kopii razem z tym, co zrobione od tamtej pory. */
 export async function openCourse(slug: string, userId: string): Promise<Copied<CourseData>> {

@@ -2,24 +2,33 @@ import { starsFor } from './scoring.ts';
 
 /**
  * Stan kursu na telefonie bez internetu: ostatnia kopia z bazy z dołożonym tym, co dziecko zrobiło
- * od tamtej pory. Reguły zamków liczy normalnie baza (`is_lesson_unlocked`) — tutaj jest tylko tyle,
- * ile trzeba, żeby w podróży po skończonej lekcji otworzyła się następna. Po powrocie sieci ten stan
- * idzie do kosza, a ekran pokazuje znowu to, co mówi baza.
+ * od tamtej pory. Zamków bez sieci nie ma — otwarte jest wszystko, co leży w telefonie, razem
+ * z poziomami i testami. Po powrocie sieci ten stan idzie do kosza, a ekran pokazuje znowu to,
+ * co mówi baza.
  */
 
-/** Gwiazdki etapów: identyfikator lekcji -> (numer etapu -> gwiazdki). */
+/** Gwiazdki: identyfikator lekcji -> (numer etapu albo poziomu -> gwiazdki). */
 export type StageStars = Record<string, Record<number, number>>;
+
+/** To, co zrobione bez sieci. Poziomy osobno, bo etap drugi i poziom drugi mają ten sam numer. */
+export type OfflineProgress = { stages: StageStars; levels: StageStars };
 
 export type OfflineLesson = {
   id: string;
-  kind: string;
   status: string | null;
   stars: number | null;
   stage_count: number | null;
   stages_done: number | null;
   is_unlocked: boolean | null;
   is_unlockable: boolean | null;
-  prerequisite_lesson_id: string | null;
+};
+
+export type OfflineLevel = {
+  lesson_id: string | null;
+  level: number | null;
+  status: string | null;
+  stars: number | null;
+  is_unlocked: boolean | null;
 };
 
 /** Suma dwóch map gwiazdek — z każdego etapu zostaje lepszy wynik, tak jak w bazie. */
@@ -40,44 +49,72 @@ export function passedStages(stars: Record<number, number> | undefined, stages: 
   return Array.from({ length: stages }, (_, i) => i + 1).filter((nr) => (stars?.[nr] ?? 0) > 0);
 }
 
-/**
- * @param courseClosed czy w ostatniej kopii stała bramka powtórek. Zostaje zamknięta także bez
- *   sieci — inaczej wyłączenie Wi-Fi byłoby sposobem na ominięcie powtórek.
- */
-export function offlineCourse<L extends OfflineLesson>(
-  lessons: L[],
-  base: StageStars,
-  local: StageStars,
+export function offlineCourse<L extends OfflineLesson, V extends OfflineLevel>(
+  course: { lessons: L[]; levels: V[]; stageStars: StageStars },
+  local: OfflineProgress,
   downloaded: ReadonlySet<string>,
-  courseClosed: boolean,
-): { lessons: L[]; stageStars: StageStars } {
-  const stageStars = mergeStageStars(base, local);
-  const passed = new Map(
-    lessons.map((lesson) => [lesson.id, passedStages(stageStars[lesson.id], lesson.stage_count ?? 1)]),
-  );
-  const isDone = (lesson: L) =>
-    lesson.status === 'completed' || (passed.get(lesson.id)?.length ?? 0) >= (lesson.stage_count ?? 1);
-  const done = new Set(lessons.filter(isDone).map((lesson) => lesson.id));
+): { lessons: L[]; levels: V[]; stageStars: StageStars } {
+  const stageStars = mergeStageStars(course.stageStars, local.stages);
 
   return {
     stageStars,
-    lessons: lessons.map((lesson) => {
-      const before = lesson.prerequisite_lesson_id;
-      const open = lesson.is_unlocked === true || before === null || done.has(before);
-      const stars = Object.values(stageStars[lesson.id] ?? {});
+    lessons: course.lessons.map((lesson) => {
+      const stages = lesson.stage_count ?? 1;
+      const passed = passedStages(stageStars[lesson.id], stages).length;
+      const before = lesson.status === 'completed';
+      const done = before || passed >= stages;
       return {
         ...lesson,
-        status: done.has(lesson.id) ? 'completed' : lesson.status,
+        status: done ? 'completed' : lesson.status,
         // Baza liczy gwiazdki lekcji ze średniej etapów. Telefon zna same gwiazdki, więc pokazuje
         // najsłabszy etap: to nigdy nie jest więcej, niż potem policzy baza.
-        stars:
-          done.has(lesson.id) && lesson.status !== 'completed' ? Math.min(...stars) : lesson.stars,
-        stages_done: passed.get(lesson.id)?.length ?? 0,
-        is_unlocked: !courseClosed && lesson.kind === 'standard' && downloaded.has(lesson.id) && open,
+        stars: done && !before ? Math.min(...Object.values(stageStars[lesson.id] ?? {})) : lesson.stars,
+        stages_done: passed,
+        is_unlocked: downloaded.has(lesson.id),
         is_unlockable: false,
       };
     }),
+    levels: course.levels.map((row) => {
+      const stars = local.levels[row.lesson_id ?? '']?.[row.level ?? 0];
+      return {
+        ...row,
+        stars: Math.max(row.stars ?? 0, stars ?? 0),
+        status:
+          stars === undefined || row.status === 'completed' ? row.status : stars > 0 ? 'completed' : 'in_progress',
+        is_unlocked: row.lesson_id !== null && downloaded.has(row.lesson_id),
+      };
+    }),
   };
+}
+
+/** Kopia listy w losowej kolejności. */
+export function shuffled<T>(items: readonly T[], random: () => number = Math.random): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j]!, copy[i]!];
+  }
+  return copy;
+}
+
+/**
+ * Jedno wejście na poziom średni albo trudny, wylosowane z całej puli: po jednym zadaniu na słówko,
+ * najwyżej `size`. Ta sama reguła co `pick_level_exercises` w bazie.
+ */
+export function pickLevelRun<E extends { id: string; concept_id: string | null }>(
+  pool: readonly E[],
+  size: number,
+  random?: () => number,
+): E[] {
+  const seen = new Set<string>();
+  return shuffled(pool, random)
+    .filter((exercise) => {
+      const word = exercise.concept_id ?? exercise.id;
+      if (seen.has(word)) return false;
+      seen.add(word);
+      return true;
+    })
+    .slice(0, size);
 }
 
 /** Wynik etapu z listy ocen — ten sam rachunek co w `finish_lesson_session`. */

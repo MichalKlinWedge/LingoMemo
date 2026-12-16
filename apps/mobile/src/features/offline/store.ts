@@ -1,4 +1,4 @@
-import type { AnswerKey, StageStars } from '@lingomemo/core';
+import type { AnswerKey, OfflineProgress } from '@lingomemo/core';
 import { Storage } from 'expo-sqlite/kv-store';
 
 import type { Answer, Exercise } from '@/features/lesson/api';
@@ -22,9 +22,11 @@ export type Pack = {
   courseSlug: string;
   sourceLang: string;
   targetLang: string;
-  prerequisiteLessonId: string | null;
   autoNextSeconds: number;
   stages: { nr: number; exercises: PackExercise[] }[];
+  /** Cała pula poziomu średniego i trudnego. Jedno wejście losuje z niej `levelRunSize` zadań. */
+  levels: { level: number; exercises: PackExercise[] }[];
+  levelRunSize: number;
 };
 
 /** Podejście do etapu zrobione bez sieci. Zapisane po KAŻDEJ odpowiedzi, więc przeżywa zamknięcie. */
@@ -34,6 +36,7 @@ export type PendingSession = {
   lessonId: string;
   courseSlug: string;
   stage: number;
+  level: number;
   startedAt: string;
   /** `null`, gdy dziecko wyszło w połowie. */
   finishedAt: string | null;
@@ -75,9 +78,9 @@ export const writeCopy = (userId: string, name: string, value: unknown) =>
 
 // --- pobrane lekcje ---
 
-export const readPack = (userId: string, lessonId: string) => read<Pack>(path(userId, 'lekcja', lessonId));
-export const writePack = (userId: string, pack: Pack) => write(path(userId, 'lekcja', pack.lessonId), pack);
-export const downloadedLessons = (userId: string): Set<string> => new Set(list(path(userId, 'lekcja')));
+export const readPack = (userId: string, lessonId: string) => read<Pack>(path(userId, 'paczka', lessonId));
+export const writePack = (userId: string, pack: Pack) => write(path(userId, 'paczka', pack.lessonId), pack);
+export const downloadedLessons = (userId: string): Set<string> => new Set(list(path(userId, 'paczka')));
 
 // --- odpowiedzi do wysłania ---
 
@@ -96,11 +99,11 @@ export const pendingSessions = (userId: string): PendingSession[] =>
 // --- gwiazdki zdobyte bez sieci ---
 //
 // Osobno od odpowiedzi: po wysłaniu odpowiedzi znikają, a kopia ekranu kursu jest jeszcze sprzed
-// lekcji. Gdyby sieć padła akurat wtedy, dziecko zobaczyłoby z powrotem zamkniętą lekcję.
+// lekcji. Gdyby sieć padła akurat wtedy, dziecko zobaczyłoby lekcję bez zdobytych gwiazdek.
 
-export const readProgress = (userId: string, courseSlug: string): StageStars =>
-  read<StageStars>(path(userId, 'gwiazdki', courseSlug)) ?? {};
-export const writeProgress = (userId: string, courseSlug: string, stars: StageStars) =>
-  write(path(userId, 'gwiazdki', courseSlug), stars);
+export const readProgress = (userId: string, courseSlug: string): OfflineProgress =>
+  read<OfflineProgress>(path(userId, 'postep', courseSlug)) ?? { stages: {}, levels: {} };
+export const writeProgress = (userId: string, courseSlug: string, progress: OfflineProgress) =>
+  write(path(userId, 'postep', courseSlug), progress);
 export const clearProgress = (userId: string, courseSlug: string) =>
-  void Storage.removeItemSync(path(userId, 'gwiazdki', courseSlug));
+  void Storage.removeItemSync(path(userId, 'postep', courseSlug));

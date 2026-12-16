@@ -16,7 +16,7 @@ import { Body, Button, Card, Chip, Message, Screen, Title } from '@/components/u
 import { color, level as levelColor, size } from '@/constants/theme';
 import { type CourseData, type Lesson, unlockLesson } from '@/features/courses/load';
 import { openCourse } from '@/features/offline/course';
-import { downloadLessons } from '@/features/offline/download';
+import { downloadCourse, useDownload } from '@/features/offline/download';
 import { downloadedLessons, pendingSessions } from '@/features/offline/store';
 import { useSession } from '@/lib/session';
 
@@ -33,13 +33,17 @@ export default function CourseScreen() {
   const [error, setError] = useState<string | null>(null);
   /** Ile podejść czeka na wysłanie; `null`, gdy jest internet. */
   const [waiting, setWaiting] = useState<number | null>(null);
-  /** Lekcje leżące w telefonie — do znacznika pod nazwą działu. */
+  /** Lekcje leżące w telefonie. */
   const [saved, setSaved] = useState<ReadonlySet<string>>(new Set());
   const scroll = useRef<ScrollViewInstance>(null);
   /** Zmierzone położenie każdego działu w treści przewijanej: identyfikator działu -> `y`. */
   const yDzialu = useRef(new Map<string, number>());
   /** Dziecko przewinęło palcem — od tej chwili ekran przestaje się ustawiać sam. */
   const recznie = useRef(false);
+
+  const refreshSaved = useCallback(() => {
+    if (userId !== null) setSaved(downloadedLessons(userId));
+  }, [userId]);
 
   /**
    * Wczytanie kursu. Ta sama funkcja obsługuje wejście na ekran (po lekcji zmieniają się gwiazdki
@@ -160,13 +164,16 @@ export default function CourseScreen() {
       </View>
       <Body muted>Ukończone: {plural(data.done, LESSONS)}</Body>
       {waiting !== null && <OfflineNote pending={waiting} onRetry={load} />}
+      {userId !== null && waiting === null && (
+        <DownloadCourse userId={userId} data={data} saved={saved} onSaved={refreshSaved} />
+      )}
 
       {/* Zaległe powtórki tego kursu, póki bramka jeszcze nie stoi. Pasek na ekranie kursów
           sumuje wszystkie kursy, a blokada liczy każdy kurs osobno — stąd własny licznik.
           Wejście jest tu dobrowolne: dziecko z długą kolejką zbija ją od razu, zamiast czekać,
           aż jutro zamknie mu lekcje. Przy stojącej bramce mówi to już karta bramki. */}
-      {waiting === null && data.gate !== null && !data.gate.active && data.gate.testOpen && data.gate.lessonId !== null && (
-        <ReviewCard gate={data.gate} />
+      {data.gate !== null && !data.gate.active && data.gate.testOpen && data.gate.lessonId !== null && (
+        <ReviewCard gate={data.gate} offline={waiting !== null} />
       )}
 
       {/* Krótka kolejka: sam licznik, bez wejścia. Test z dwóch zadań nie jest wart otwierania,
@@ -217,14 +224,6 @@ export default function CourseScreen() {
                   : 'Ten dział otworzy się po zdanym teście poprzedniego działu.'}
               </Body>
             )}
-            {userId !== null && waiting === null && !unitLocked && (
-              <DownloadUnit
-                userId={userId}
-                lessonIds={lessons.filter((lesson) => lesson.kind === 'standard').map((lesson) => lesson.id)}
-                saved={saved}
-                onSaved={() => setSaved(downloadedLessons(userId))}
-              />
-            )}
             {absent && <Body muted>Tego działu nie ma w telefonie — poczeka na internet.</Body>}
             <View style={styles.tiles}>
               {lessons.map((lesson) => (
@@ -246,44 +245,50 @@ export default function CourseScreen() {
 }
 
 /**
- * Pobranie działu na czas bez internetu. Działami, a nie lekcjami: w podróży potrzebna jest też
- * następna lekcja, a znacznik przy każdym kafelku to kolejny rząd przycisków na ciasnym ekranie.
+ * Pobranie całego kursu na czas bez internetu. Jeden przycisk na kurs: w podróży otwarte jest
+ * wszystko, co leży w telefonie, więc wybieranie po kawałku nie ma czego oszczędzać.
  */
-function DownloadUnit({
+function DownloadCourse({
   userId,
-  lessonIds,
+  data,
   saved,
   onSaved,
 }: {
   userId: string;
-  lessonIds: string[];
+  data: CourseData;
   saved: ReadonlySet<string>;
+  /** Musi być stałe między renderami — od niego zależy efekt. */
   onSaved: () => void;
 }) {
-  const [done, setDone] = useState<number | null>(null);
-  const [failure, setFailure] = useState<string | null>(null);
-  if (lessonIds.length === 0) return null;
+  const last = useDownload();
+  const mine = last?.userId === userId && last.courseSlug === data.course.slug ? last : null;
+  const busy = mine?.busy === true;
 
-  if (done !== null) return <Chip>⏳ Pobieram {done} z {lessonIds.length}</Chip>;
+  // Pobieranie kończy się także wtedy, gdy ten ekran był w międzyczasie zamknięty i otwarty.
+  useEffect(() => {
+    if (!busy) onSaved();
+  }, [busy, onSaved]);
 
-  const ready = lessonIds.every((id) => saved.has(id));
+  if (data.lessons.length === 0) return null;
+  if (busy) return <Chip>⏳ Pobieram {mine.done} z {mine.total}</Chip>;
+
+  const ready = data.lessons.every((lesson) => saved.has(lesson.id));
   return (
     <>
       <Chip
-        label={ready ? 'Dział jest w telefonie — pobierz jeszcze raz' : 'Pobierz dział na czas bez internetu'}
-        onPress={() => {
-          setFailure(null);
-          setDone(0);
-          void downloadLessons(userId, lessonIds, setDone).then((error) => {
-            setDone(null);
-            setFailure(error);
-            onSaved();
-          });
-        }}
+        label={ready ? 'Kurs jest w telefonie — pobierz jeszcze raz' : 'Pobierz cały kurs na czas bez internetu'}
+        onPress={() =>
+          void downloadCourse(
+            userId,
+            data.course.slug,
+            data.lessons.map((lesson) => lesson.id),
+            data.gate !== null && data.gate.due > 0 ? data.gate.lessonId : null,
+          )
+        }
       >
-        {ready ? '✅ W telefonie' : '📥 Pobierz na drogę'}
+        {ready ? '✅ Kurs w telefonie' : '📥 Pobierz kurs na drogę'}
       </Chip>
-      {failure !== null && <Message kind="error" text={failure} />}
+      {mine !== null && mine.failure !== null && <Message kind="error" text={mine.failure} />}
     </>
   );
 }
@@ -292,14 +297,21 @@ function DownloadUnit({
  * Powtórki bez przymusu: kolejka jest, ale jeszcze nie zamknęła lekcji. Przycisk prowadzi
  * w ten sam test co karta bramki — baza trzyma go otwartym, dopóki jest co powtarzać.
  */
-function ReviewCard({ gate }: { gate: NonNullable<CourseData['gate']> }) {
+function ReviewCard({
+  gate,
+  offline,
+}: {
+  gate: NonNullable<CourseData['gate']>;
+  /** Bez sieci powtórki niczego nie zamykają, więc nie ma czym ostrzegać. */
+  offline: boolean;
+}) {
   const router = useRouter();
   return (
     <Card>
       <Title>🔁 Powtórki</Title>
       <Body>
-        {plural(gate.due, WORDS)} czeka na powtórzenie. Przy {gate.limit} lekcje poczekają, aż
-        zrobisz test.
+        {plural(gate.due, WORDS)} czeka na powtórzenie.
+        {!offline && ` Przy ${gate.limit} lekcje poczekają, aż zrobisz test.`}
       </Body>
       <Button kind="quiet" label="Powtórz teraz" onPress={() => router.push(`/lekcja/${gate.lessonId}`)} />
     </Card>

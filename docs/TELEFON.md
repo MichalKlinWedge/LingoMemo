@@ -115,12 +115,17 @@ i zmiany hasła. Wszystko to jest na stronie: https://lingo-memo.vercel.app
 
 ## Nauka bez internetu
 
-Przed wyjazdem, jeszcze z internetem, dotknij **„📥 Pobierz na drogę”** pod nazwą działu. Gdy zamieni
-się w „✅ W telefonie”, zwykłe lekcje tego działu (poziom łatwy) i plansze ze słówkami działają bez
-sieci, a po skończonej lekcji otwiera się następna.
+Przed wyjazdem, jeszcze z internetem, wejdź w kurs i dotknij **„📥 Pobierz kurs na drogę”** pod jego
+tytułem. Gdy zamieni się w „✅ Kurs w telefonie”, cały kurs działa bez sieci. Każdy kurs pobiera się
+osobno.
+
+Bez internetu **otwarte jest wszystko**: każdy dział, wszystkie poziomy, testy i powtórki. Po powrocie
+sieci zamki wracają, ale to, co dziecko zrobiło, zostaje zaliczone.
 
 - Odpowiedzi czekają w telefonie i wysyłają się same, gdy wróci internet i aplikacja jest otwarta.
   Dopiero wtedy przybywa punktów, serii i odznak — z datą dnia, w którym dziecko się uczyło.
 - **Nie odinstalowuj aplikacji i nie czyść jej danych**, zanim odpowiedzi się wyślą — przepadną.
-- Internetu dalej wymagają: poziom średni i trudny, testy działów, powtórki i podpowiedzi.
+- Bez internetu nie ma podpowiedzi. Testy mają za każdym razem ten sam zestaw zadań, a test powtórkowy
+  da się zrobić raz.
+- Kursu pobranego dawno temu nie trzeba usuwać: „✅ Kurs w telefonie” dotknięte jeszcze raz go odświeża.
 - Do wymowy bez sieci potrzebny jest głos pobrany w ustawieniach telefonu.

@@ -30,6 +30,7 @@ async function sendAll(userId: string): Promise<void> {
       p_pack: session.packId,
       p_key: session.key,
       p_stage: session.stage,
+      p_level: session.level,
       p_started_at: session.startedAt,
       // Typ z generatora nie wie, że ten argument może być pusty (podejście przerwane w połowie).
       p_finished_at: session.finishedAt as string,

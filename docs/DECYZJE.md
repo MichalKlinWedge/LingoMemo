@@ -1818,9 +1818,9 @@ i tylko w jednym miejscu.
 | Klucze odpowiedzi | wydaje je **wyłącznie** `get_offline_pack`, na życzenie, dla kursu z zapisem | w telefonie dziecka zagrożeniem jest samo dziecko zaglądające do pliku, nie obcy; web i zwykłe wejście na telefonie dalej dostają zadania bez kluczy | klucze w `get_lesson_exercises` (dostałaby je też przeglądarka); szyfrowanie paczki (klucz leżałby obok) |
 | Kto ocenia | telefon **wstępnie** (`packages/core/src/grade.ts`), baza **ostatecznie** | dziecko musi od razu zobaczyć poprawną odpowiedź; punkty, gwiazdki i powtórki zostają w jednym miejscu. Werdykt z telefonu nie jest nawet przesyłany | przyjmowanie wyniku z telefonu (klient decydowałby o punktach); lekcja bez oceny do czasu połączenia |
 | Rozjazd dwóch ocen | `scripts/grade-fixtures.mjs` i test pgTAP: 688 znaków i zwrotów, 162 odpowiedzi | ten sam sposób, co przy FSRS. Już przy pierwszym uruchomieniu wyłapał, że dla Postgresa „+” i „€” nie są interpunkcją | pilnowanie zgodności na oko |
-| Co da się pobrać | zwykłe lekcje **otwartego działu**, także te czekające na poprzednią | z samą otwartą lekcją podróż kończyłaby się po piętnastu zadaniach; kolejności pilnuje wtedy telefon | tylko otwarta lekcja; cały kurs (omijałby testy działów) |
-| Czego offline nie ma | poziom średni i trudny, testy, powtórki, podpowiedzi, odblokowania | zestaw albo pulę układa baza w chwili wejścia, ze stanu powtórek | przenoszenie tych reguł do telefonu |
-| Bramka powtórek | gdy stała w ostatniej kopii kursu, zamyka lekcje także bez sieci | inaczej wyłączenie Wi-Fi byłoby sposobem na ominięcie powtórek. Jeśli urośnie dopiero w podróży, telefon o niej nie wie i uczyć się wolno | przeliczanie zaległych w telefonie |
+| Co da się pobrać | zwykłe lekcje **otwartego działu**, także te czekające na poprzednią (**zmienione tego samego dnia**, wpis „Cały kurs bez internetu”) | z samą otwartą lekcją podróż kończyłaby się po piętnastu zadaniach; kolejności pilnuje wtedy telefon | tylko otwarta lekcja; cały kurs (omijałby testy działów) |
+| Czego offline nie ma | poziom średni i trudny, testy, powtórki, podpowiedzi, odblokowania (**zmienione tego samego dnia**, wpis „Cały kurs bez internetu”) | zestaw albo pulę układa baza w chwili wejścia, ze stanu powtórek | przenoszenie tych reguł do telefonu |
+| Bramka powtórek | gdy stała w ostatniej kopii kursu, zamyka lekcje także bez sieci (**zmienione tego samego dnia**, wpis „Cały kurs bez internetu”) | inaczej wyłączenie Wi-Fi byłoby sposobem na ominięcie powtórek. Jeśli urośnie dopiero w podróży, telefon o niej nie wie i uczyć się wolno | przeliczanie zaległych w telefonie |
 | Zamki przy wysyłce | **nie sprawdzamy** — upoważnia wydana paczka (`offline_packs`) | między pobraniem a wysyłką mogła stanąć bramka; wyrzucenie zrobionej nauki jest gorsze niż jej przyjęcie | ponowne sprawdzenie i odmowa |
 | Zadania etapu | migawka w paczce | zestaw zależy od ziarna dnia, więc tydzień później baza ułożyłaby etap inaczej | składanie etapu od nowa przy wysyłce |
 | Zadanie wyłączone po pobraniu | pomijane, reszta się zapisuje | edycja treści nie może zablokować całej lekcji | odrzucenie sesji |
@@ -1838,3 +1838,20 @@ i „nie masz żadnego kursu” nadpisałoby dobrą kopię.
 
 Przy okazji `bump_streak` przestała być wołalna przez ucznia. Przyjmuje identyfikator konta
 z argumentu, więc każdy zalogowany mógł zmienić serię dni komukolwiek.
+
+## Cały kurs bez internetu (2026-12-16)
+
+Decyzja właściciela: bez internetu ma być otwarte wszystko — każdy poziom, testy i zamknięte działy
+— a pobiera się cały kurs naraz. Zastępuje trzy wiersze wpisu „Lekcje bez internetu na telefonie”.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Co da się pobrać | każda opublikowana lekcja kursu, na który dziecko jest zapisane | w podróży nie ma kto otworzyć następnego działu | tylko otwarte działy (poprzednia wersja) |
+| Zamki bez sieci | **nie ma żadnych**: otwarte jest to, co leży w telefonie. Bramka powtórek też nie zamyka | świadoma cena: tryb samolotowy omija kolejność, testy działów i bramkę. Nauka i tak się liczy, a ocenia ją baza | odtwarzanie zamków w telefonie |
+| Zamki po powrocie sieci | działają jak dotąd, z tym co przyszło z telefonu: zdany test otwiera następny dział, a lekcja zrobiona „na zapas” ma gwiazdki, choć jej dział może być jeszcze zamknięty | reguły mieszkają w bazie i nie znają pojęcia „zrobione offline” | trwałe odblokowanie wszystkiego, co pobrane |
+| Poziom średni i trudny | w paczce jedzie **cała pula**, a osiem zadań losuje telefon (`pickLevelRun`) | z siecią baza losuje zestaw przy każdym wejściu; stała ósemka byłaby za drugim razem do wyklepania na pamięć | osiem zadań wylosowanych przy pobraniu |
+| Testy i powtórki działu | jeden zestaw, wylosowany przy pobraniu | zadania pochodzą z całego działu, więc pula powtarzałaby w telefonie wszystkie jego lekcje | pula jak przy poziomach |
+| Test powtórkowy kursu | zaległe słówka z chwili pobrania; bez sieci do zrobienia raz | kolejkę zaległych zna tylko baza | liczenie terminów w telefonie |
+| Pobieranie | jeden przycisk na kurs; przerwane bierze potem tylko brakujące lekcje | skoro otwarte jest wszystko, wybieranie działów niczego nie daje | przycisk przy każdym dziale |
+
+Bez sieci nadal nie ma podpowiedzi i punktów odblokowania: pulę na dziś liczy baza.

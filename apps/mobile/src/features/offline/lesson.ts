@@ -1,4 +1,4 @@
-import { gradeAnswer, mergeStageStars, passedStages, stageResult } from '@lingomemo/core';
+import { gradeAnswer, mergeStageStars, passedStages, pickLevelRun, shuffled, stageResult } from '@lingomemo/core';
 import type { Json } from '@lingomemo/db';
 
 import { type LessonEngine, type Verdict } from '@/features/lesson/api';
@@ -19,15 +19,6 @@ import { sendPending, setCurrentSession } from './sync';
 
 type Result<T> = { ok: true; value: T } | { ok: false; error: string };
 
-function shuffled<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
 /** Listy, których kolejność z siecią losuje baza przy każdym wydaniu zadania. */
 const MIXED = ['options', 'tokens', 'pairsLeft', 'pairsRight', 'audio', 'words'];
 
@@ -44,10 +35,12 @@ function mixed(exercise: PackExercise): PackExercise {
  * Silnik etapu bez sieci. Werdykt jest wstępny — pokazuje dziecku „Brawo” albo poprawną odpowiedź.
  * Do bazy pójdą same odpowiedzi i tam zostaną ocenione od nowa.
  */
-function offlineEngine(userId: string, pack: Pack, stage: number): LessonEngine {
-  const exercises = new Map(
-    pack.stages.find((row) => row.nr === stage)?.exercises.map((row) => [row.id, row] as const) ?? [],
-  );
+function offlineEngine(
+  userId: string,
+  pack: Pack,
+  { stage, level, run }: { stage: number; level: number; run: PackExercise[] },
+): LessonEngine {
+  const exercises = new Map(run.map((row) => [row.id, row] as const));
   const retried = new Set<string>();
   const results: boolean[] = [];
   let session: PendingSession | null = null;
@@ -60,6 +53,7 @@ function offlineEngine(userId: string, pack: Pack, stage: number): LessonEngine 
         lessonId: pack.lessonId,
         courseSlug: pack.courseSlug,
         stage,
+        level,
         startedAt: new Date().toISOString(),
         finishedAt: null,
         answers: [],
@@ -105,14 +99,20 @@ function offlineEngine(userId: string, pack: Pack, stage: number): LessonEngine 
       writePending(userId, session);
 
       const { total, correct, score, stars } = stageResult(results);
-      const local = mergeStageStars(readProgress(userId, pack.courseSlug), {
-        [pack.lessonId]: { [stage]: stars },
-      });
-      writeProgress(userId, pack.courseSlug, local);
+      const before = readProgress(userId, pack.courseSlug);
+      const won = { [pack.lessonId]: { [level > 1 ? level : stage]: stars } };
+      writeProgress(
+        userId,
+        pack.courseSlug,
+        level > 1
+          ? { ...before, levels: mergeStageStars(before.levels, won) }
+          : { ...before, stages: mergeStageStars(before.stages, won) },
+      );
 
-      const known = localCourse(userId, pack.courseSlug)?.stageStars ?? local;
-      const stages = pack.stages.length;
-      const stagesDone = passedStages(known[pack.lessonId], stages).length;
+      // Poziom średni i trudny to jedno wejście bez etapów — tak samo liczy je baza.
+      const stages = level > 1 ? 1 : pack.stages.length;
+      const known = localCourse(userId, pack.courseSlug)?.stageStars ?? won;
+      const stagesDone = level > 1 ? Number(stars > 0) : passedStages(known[pack.lessonId], stages).length;
 
       setCurrentSession(null);
       // Sieć mogła wrócić w trakcie etapu. Nie czekamy na to — podsumowanie ma stanąć od razu.
@@ -136,7 +136,7 @@ function offlineEngine(userId: string, pack: Pack, stage: number): LessonEngine 
             stage,
             stages,
             stagesDone,
-            level: 1,
+            level,
             lessonPassed: stagesDone >= stages,
             offline: true,
           },
@@ -148,16 +148,25 @@ function offlineEngine(userId: string, pack: Pack, stage: number): LessonEngine 
   };
 }
 
-function fromPack(userId: string, pack: Pack, wanted: number | undefined): Result<LessonData> {
-  const course = localCourse(userId, pack.courseSlug);
-  if (course?.lessons.find((lesson) => lesson.id === pack.lessonId)?.is_unlocked !== true) {
-    return { ok: false, error: 'Ta lekcja jest jeszcze zamknięta. Najpierw skończ poprzednią.' };
+function fromPack(userId: string, pack: Pack, wanted: { stage?: number; level?: number }): Result<LessonData> {
+  const level = wanted.level === 2 || wanted.level === 3 ? wanted.level : 1;
+  const pool = pack.levels.find((row) => row.level === level)?.exercises;
+  if (level > 1 && pool === undefined) {
+    return { ok: false, error: 'Tego poziomu nie ma w telefonie. Pobierz kurs jeszcze raz, gdy będzie internet.' };
   }
 
-  const stages = pack.stages.length;
-  const done = new Set(passedStages(course.stageStars[pack.lessonId], stages));
+  const stages = level > 1 ? 1 : pack.stages.length;
+  const done = new Set(
+    passedStages(localCourse(userId, pack.courseSlug)?.stageStars[pack.lessonId], pack.stages.length),
+  );
   const firstOpen = pack.stages.map((row) => row.nr).find((nr) => !done.has(nr)) ?? 1;
-  const stage = wanted !== undefined && wanted >= 1 && wanted <= stages ? wanted : firstOpen;
+  const asked = wanted.stage;
+  const stage =
+    level > 1 ? 1 : asked !== undefined && asked >= 1 && asked <= stages ? asked : firstOpen;
+  const run =
+    pool !== undefined
+      ? pickLevelRun(pool, pack.levelRunSize)
+      : (pack.stages.find((row) => row.nr === stage)?.exercises ?? []);
 
   return {
     ok: true,
@@ -166,15 +175,15 @@ function fromPack(userId: string, pack: Pack, wanted: number | undefined): Resul
       courseSlug: pack.courseSlug,
       sourceLang: pack.sourceLang,
       targetLang: pack.targetLang,
-      exercises: (pack.stages.find((row) => row.nr === stage)?.exercises ?? []).map(mixed),
+      exercises: run.map(mixed),
       stage,
       stages,
-      level: 1,
+      level,
       hintsLeft: 0,
       unlockLeft: 0,
       autoNextMs: pack.autoNextSeconds * 1000,
       badgeNames: {},
-      engine: offlineEngine(userId, pack, stage),
+      engine: offlineEngine(userId, pack, { stage, level, run }),
     },
   };
 }
@@ -191,9 +200,5 @@ export async function openLesson(
 
   const result = await withinPatience(fresh);
   if (result !== null) return result;
-  if ((wanted.level ?? 1) > 1) {
-    return { ok: false, error: 'Poziom średni i trudny potrzebuje internetu. Bez niego zrobisz poziom łatwy.' };
-  }
-  return fromPack(userId, pack, wanted.stage);
+  return fromPack(userId, pack, wanted);
 }
-

@@ -1296,7 +1296,7 @@ isOneToOne: false
 { Args: { "p_answer": Json,"p_exercise": string,"p_hint_used"?: boolean,"p_response_ms"?: number,"p_session": string }; Returns: Json
                            },
 "sync_offline_session":
-{ Args: { "p_answers": Json,"p_finished_at": string,"p_key": string,"p_pack": string,"p_sent_at": string,"p_stage": number,"p_started_at": string }; Returns: Json
+{ Args: { "p_answers": Json,"p_finished_at": string,"p_key": string,"p_level"?: number,"p_pack": string,"p_sent_at": string,"p_stage": number,"p_started_at": string }; Returns: Json
                            },
 "test_limit":
 { Args: Record<PropertyKey, never>; Returns: number

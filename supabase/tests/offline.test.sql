@@ -4,7 +4,7 @@
 -- powtórek. Wczorajsza nauka zapisana jako dzisiejsza psuje je po cichu.
 
 begin;
-select plan(31);
+select plan(44);
 
 create or replace function pg_temp.make_user(p_email text) returns uuid
 language plpgsql as $$
@@ -27,7 +27,7 @@ $$;
 create temporary table t_user as
   select pg_temp.make_user('zosia-offline@test.local') as id,
          pg_temp.make_user('obcy-offline@test.local') as stranger;
-create temporary table t_lesson (first uuid, second uuid, later uuid, concept uuid);
+create temporary table t_lesson (first uuid, second uuid, later uuid, concept uuid, test uuid, review uuid, hard uuid);
 
 do $setup$
 declare
@@ -37,6 +37,8 @@ declare
   v_second  uuid;
   v_later   uuid;
   v_concept uuid;
+  v_test    uuid;
+  v_hard    uuid;
 begin
   perform set_config('lingomemo.skip_variants', 'on', true);
   select c.id into v_course from public.courses c where c.slug = 'pl-en-starter';
@@ -53,7 +55,7 @@ begin
   insert into public.lessons (unit_id, slug, title, kind, sort_order, is_published, xp_reward, prerequisite_lesson_id)
   values (v_unit, 'druga', 'Druga', 'standard', 2, true, 50, v_first) returning id into v_second;
   insert into public.lessons (unit_id, slug, title, kind, sort_order, is_published, review_scope_unit_id)
-  values (v_unit, 'sprawdzian', 'Test działu', 'test', 3, true, v_unit);
+  values (v_unit, 'sprawdzian', 'Test działu', 'test', 3, true, v_unit) returning id into v_test;
 
   insert into public.concepts (course_id, key) values (v_course, 'offline-slowo') returning id into v_concept;
 
@@ -68,7 +70,17 @@ begin
          case when g = 1 then v_concept end
     from generate_series(1, 4) g;
 
-  insert into t_lesson values (v_first, v_second, v_later, v_concept);
+  -- Lekcja z poziomem trudnym: dwanaście zadań, czyli więcej niż jedno wejście. Osobna, bo słówko
+  -- bez łatwego zadania pożycza na poziom łatwy trudniejsze i zmieniłoby liczbę etapów pierwszej.
+  insert into public.lessons (unit_id, slug, title, kind, sort_order, is_published, xp_reward, prerequisite_lesson_id)
+  values (v_unit, 'trzecia', 'Trzecia', 'standard', 4, true, 50, v_second) returning id into v_hard;
+  insert into public.exercises (lesson_id, type, sort_order, payload, points, level)
+  select v_hard, 'translate_ba', g,
+         jsonb_build_object('prompt', 'hard' || g, 'accepted', jsonb_build_array('trudne' || g)), 10, 3
+    from generate_series(1, 12) g;
+  insert into public.lesson_items (lesson_id, concept_id, sort_order) values (v_second, v_concept, 1);
+
+  insert into t_lesson values (v_first, v_second, v_later, v_concept, v_test, public.review_gate_lesson(v_course), v_hard);
   insert into public.enrollments (user_id, course_id) select id, v_course from t_user on conflict do nothing;
 end;
 $setup$;
@@ -127,9 +139,37 @@ select ok(
   (select pack ->> 'packId' is not null from t_pack where name = 'second'),
   'lekcję czekającą na poprzednią też da się zabrać w podróż'
 );
+select ok(
+  not public.is_lesson_unlocked((select later from t_lesson), (select id from t_user)),
+  'dział dalej jest zamknięty, dopóki jest sieć'
+);
+insert into t_pack select 'later', public.get_offline_pack(later) from t_lesson;
+insert into t_pack select 'hard', public.get_offline_pack(hard) from t_lesson;
+insert into t_pack select 'test', public.get_offline_pack(test) from t_lesson;
+select ok(
+  (select pack ->> 'packId' is not null from t_pack where name = 'later'),
+  'a jego lekcję i tak da się zabrać w podróż'
+);
+select is(
+  (select jsonb_array_length(l -> 'exercises') from t_pack, jsonb_array_elements(pack -> 'levels') l
+    where name = 'hard' and l ->> 'level' = '3'), 12,
+  'poziom trudny jedzie całą pulą, nie wylosowaną ósemką'
+);
+select is_empty(
+  $$ select e from t_pack, jsonb_array_elements(pack -> 'levels') s, jsonb_array_elements(s -> 'exercises') e
+      where (e -> 'payload') ?| array['accepted', 'answer', 'solution'] or e -> 'key' -> 'shown' = 'null' $$,
+  'też z kluczem osobno od treści'
+);
+select is(
+  (select pack #>> '{stages,0,exercises,0,key,expected,0}' from t_pack where name = 'test'), 'nastepne1',
+  'test działu ma zadania ze swojego działu'
+);
+select is(
+  (select pack -> 'levels' from t_pack where name = 'test'), '[]'::jsonb, 'i nie ma poziomów'
+);
 select throws_ok(
-  $$ select public.get_offline_pack(later) from t_lesson $$, '42501', 'Tej lekcji nie można teraz pobrać',
-  'lekcji z zamkniętego działu nie'
+  $$ select public.get_offline_pack(review) from t_lesson $$, '22023', 'Ta lekcja nie ma jeszcze żadnych zadań',
+  'powtórki bez zaległych słówek nie ma z czego złożyć'
 );
 select throws_ok(
   $$ insert into public.offline_packs (user_id, lesson_id, stage_exercises) select u.id, l.first, '{}' from t_user u, t_lesson l $$,
@@ -197,13 +237,51 @@ select is(
 );
 select is(public.learning_now(), now(), 'po synchronizacji zegar wraca do teraz');
 
+-- --- poziom trudny i test działu, których z siecią jeszcze by nie otworzył ---
+select ok(
+  not public.is_level_unlocked((select hard from t_lesson), (select id from t_user), 3::smallint)
+    and not public.is_lesson_unlocked((select test from t_lesson), (select id from t_user)),
+  'poziom trudny i test są z siecią zamknięte'
+);
+insert into t_sync
+select 'hard', public.sync_offline_session(
+  (pack ->> 'packId')::uuid, 'klucz-trudny', 1, now() - interval '40 hours', now() - interval '39 hours', now(),
+  (select jsonb_agg(jsonb_build_object(
+            'exerciseId', e.value ->> 'id', 'answer', jsonb_build_object('text', e.value -> 'key' -> 'expected' ->> 0),
+            'at', now() - interval '40 hours', 'retry', false))
+     from jsonb_array_elements(pack -> 'levels') l, jsonb_array_elements(l -> 'exercises') with ordinality e(value, nr)
+    where l ->> 'level' = '3' and e.nr <= 8),
+  3::smallint)
+from t_pack where name = 'hard';
+select is(
+  (select array[result #>> '{summary,level}', result #>> '{summary,total}', result #>> '{summary,stars}'] from t_sync where name = 'hard'),
+  array['3', '8', '3'], 'osiem zadań z puli zalicza poziom trudny'
+);
+select is(
+  (select status::text from public.lesson_level_progress where lesson_id = (select hard from t_lesson) and level = 3), 'completed',
+  'i zapisuje się jako poziom, nie jako etap'
+);
+select throws_ok(
+  $$ select public.sync_offline_session((pack ->> 'packId')::uuid, 'klucz-zly', 1, now(), now(), now(), '[]', 3::smallint)
+       from t_pack where name = 'test' $$, '22023', null, 'poziomu, którego w paczce nie ma, nie przyjmie'
+);
+insert into t_sync
+select 'test', public.sync_offline_session(
+  (pack ->> 'packId')::uuid, 'klucz-test', 1, now() - interval '38 hours', now() - interval '37 hours', now(),
+  pg_temp.answers('test', 1, now() - interval '38 hours'))
+from t_pack where name = 'test';
+select is(
+  (select status::text from public.lesson_progress where lesson_id = (select test from t_lesson)), 'completed',
+  'test zdany w podróży jest zdany'
+);
 -- --- druga wysyłka tej samej sesji ---
 insert into t_sync
 select 'first-1b', public.sync_offline_session(
   (pack ->> 'packId')::uuid, 'klucz-1', 1, now() - interval '2 days', now(), now(), pg_temp.answers('first', 1, now()))
 from t_pack where name = 'first';
 select is(
-  (select count(*)::integer from public.attempts), 10,
+  (select count(*)::integer from public.attempts a join public.lesson_sessions s on s.id = a.session_id
+    where s.idempotency_key = 'klucz-1'), 10,
   'ponowna wysyłka nie dopisuje odpowiedzi'
 );
 select is(
@@ -293,6 +371,23 @@ select is(
   (select reps from public.srs_state where concept_id = (select concept from t_lesson)),
   (select reps + 1 from t_before),
   'ale odpowiedź się liczy'
+);
+
+-- --- test powtórkowy kursu: słówka zaległe w chwili pobrania ---
+select set_config('role', 'postgres', true);
+update public.srs_state set due_on = current_date where concept_id = (select concept from t_lesson);
+select set_config('role', 'authenticated', true);
+insert into t_pack select 'review', public.get_offline_pack(review) from t_lesson;
+select is(
+  (select pack #>> '{stages,0,exercises,0,concept_id}' from t_pack where name = 'review'), (select concept::text from t_lesson),
+  'test powtórkowy jedzie z zaległym słówkiem'
+);
+insert into t_sync
+select 'review', public.sync_offline_session(
+  (pack ->> 'packId')::uuid, 'klucz-powtorka', 1, now(), now(), now(), pg_temp.answers('review', 1, now()))
+from t_pack where name = 'review';
+select is(
+  (select result ->> 'status' from t_sync where name = 'review'), 'saved', 'i zrobiony bez sieci się zapisuje'
 );
 
 -- --- paczka upoważnia także wtedy, gdy zamek zdążył się zmienić ---

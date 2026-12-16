@@ -34,8 +34,6 @@ export type Lesson = {
   stages_done: number | null;
   /** Czy TĘ kłódkę da się otworzyć punktem odblokowania. Liczy to baza (`can_unlock_lesson`). */
   is_unlockable: boolean | null;
-  /** Lekcja, po której ta się otwiera. Potrzebna tylko bez internetu (`features/offline/course.ts`). */
-  prerequisite_lesson_id: string | null;
 };
 
 export type Unit = { id: string; title: string; icon: string | null };
