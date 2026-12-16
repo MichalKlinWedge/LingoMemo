@@ -32,7 +32,10 @@ npm run typecheck && npm run lint   # przed uznaniem zadania za zrobione
 - Nawigacja przez **expo-router**: każdy plik w `src/app/` to ekran. Kod niebędący ekranem
   trzymamy poza `src/app/`.
 - **Ocenia baza.** Telefon wysyła surową odpowiedź do `submit_attempt` i dostaje werdykt.
-  Nigdy nie liczy wyniku, punktów ani terminu powtórki — tak samo jak web.
+  Nigdy nie liczy wyniku, punktów ani terminu powtórki — tak samo jak web. Bez internetu pobraną
+  lekcję ocenia wstępnie `gradeAnswer` z `core`, a baza liczy ją od nowa po wysłaniu
+  (`src/features/offline/`).
+- **Ekran, który ma działać bez internetu, czyta przez `withCopy`**, nie wprost z `load…`.
 - **Tylko tryb ucznia.** Nie ma tu panelu administratora ani widoku rodzica; nie dokładamy ich
   nawet „na chwilę”.
 - Klient Supabase **musi mieć limit czasu** (`src/lib/supabase.ts`): przy jednej kresce zasięgu

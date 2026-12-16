@@ -20,6 +20,7 @@ npm run gen              # typy TypeScript z lokalnej bazy -> packages/db
 npm run gen:icons        # warianty ikony z apps/web/public/ikony/ikona.svg (PNG, favicon.ico)
 npm run gen:og           # miniatura linku do komunikatora (wymaga internetu — font)
 npm run gen:flags        # flagi dla telefonu z apps/web/public/flagi/*.svg (PNG)
+npm run gen:grade        # przypadki zgodności oceny w telefonie z oceną w bazie
 npm run test:db          # testy uprawnień pgTAP na lokalnej bazie
 npm run db:reset         # odtworzenie lokalnej bazy z migracji + seed
 npm run db:push          # wypchnięcie migracji do projektu w chmurze
@@ -34,6 +35,11 @@ Pojedynczy test: `npx vitest run src/__tests__/x.test.ts` wewnątrz pakietu.
   odpowiedź do `submit_attempt` i dostaje werdykt. Nigdy nie wysyła wyniku ani liczby punktów.
 - **Klucze odpowiedzi nie opuszczają bazy.** `exercises` nie ma polityki SELECT dla ucznia;
   treść zadania wydaje `get_lesson_exercises`, które wycina `accepted` / `answer` / `solution`.
+  Jedyny wyjątek to `get_offline_pack` — lekcja pobrana na telefon na czas bez internetu.
+- **Bez internetu telefon ocenia tylko wstępnie** (`packages/core/src/grade.ts`), żeby pokazać
+  werdykt. Do `sync_offline_session` idą surowe odpowiedzi i baza ocenia je od nowa. Po zmianie
+  `submit_attempt` albo `normalize_answer`: popraw `grade.ts`, potem `npm run gen:grade`
+  i `npm run test:db`. Datę odpowiedzi w bazie bierz z `learning_now()`, nie z `now()`.
 - **Tabele postępu są dla ucznia tylko do odczytu.** Zapis wyłącznie przez funkcje
   `security definer`. Brak polityki INSERT/UPDATE to celowa decyzja, nie przeoczenie.
 - **RLS na każdej tabeli od pierwszej migracji**, z testem pgTAP. Plik RLS kończy się asercją,
@@ -46,7 +52,8 @@ Pojedynczy test: `npx vitest run src/__tests__/x.test.ts` wewnątrz pakietu.
   `revoke execute ... from anon, public`.
 - **W politykach RLS `(select auth.uid())`**, nigdy gołe `auth.uid()` — podzapytanie liczy się raz.
 - **Logika wspólna w `packages/core`** — czysty TypeScript, bez importów z Node, Next ani
-  przeglądarki. Tam żyją typy zadań, etykiety i formatowanie; ocena odpowiedzi nie (jest w SQL).
+  przeglądarki. Tam żyją typy zadań, etykiety i formatowanie; ocena odpowiedzi jest w SQL (w `core`
+  tylko jej wstępna kopia dla telefonu bez internetu).
 - **Zod jest źródłem prawdy** dla danych formularzy i dla zawartości kolumn `jsonb`. Zawartość
   `jsonb` w camelCase, kolumny tabel w snake_case.
 - **Import lekcji przez jedno RPC.** Server Action z trzydziestoma `insert()` nie jest transakcją

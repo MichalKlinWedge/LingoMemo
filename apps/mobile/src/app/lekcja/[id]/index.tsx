@@ -2,8 +2,9 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import { Body, Message, Screen } from '@/components/ui';
-import { type LessonData, loadLesson } from '@/features/lesson/load';
+import type { LessonData } from '@/features/lesson/load';
 import { LessonRunner } from '@/features/lesson/runner';
+import { openLesson } from '@/features/offline/lesson';
 import { useSession } from '@/lib/session';
 
 /** Liczba z adresu albo `undefined` — parametr może być tablicą albo śmieciem. */
@@ -34,7 +35,7 @@ export default function LessonScreen() {
   useEffect(() => {
     if (userId === null) return;
     let alive = true;
-    void loadLesson(id, userId, { stage: num(etap), level: num(poziom) }).then((result) => {
+    void openLesson(id, userId, { stage: num(etap), level: num(poziom) }).then((result) => {
       if (!alive) return;
       setLoaded(result.ok ? { key, data: result.value } : { key, error: result.error });
     });
@@ -80,6 +81,7 @@ export default function LessonScreen() {
       hintsLeft={data.hintsLeft}
       unlockLeft={data.unlockLeft}
       autoNextMs={data.autoNextMs}
+      engine={data.engine}
     />
   );
 }

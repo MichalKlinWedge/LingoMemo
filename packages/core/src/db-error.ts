@@ -8,6 +8,9 @@
  */
 export type DbError = { message: string; code?: string | undefined };
 
+/** Komunikat o braku sieci. Stała, bo telefon rozpoznaje po nim, że ma sięgnąć po pobraną kopię. */
+export const NO_CONNECTION = 'Brak połączenia z serwerem. Sprawdź internet.';
+
 /** Kody, których komunikat piszemy sami w funkcjach bazy — wtedy pokazujemy go wprost. */
 const OWN_ERROR_CODES = new Set(['22023', 'P0001']);
 
@@ -21,7 +24,7 @@ export function dbErrorMessage(
   if (error.code !== undefined && OWN_ERROR_CODES.has(error.code)) return error.message;
   // „Aborted" dochodzi z limitu czasu w kliencie telefonu — dla dziecka to ten sam brak internetu.
   if (/fetch failed|failed to fetch|network request failed|aborted/i.test(error.message)) {
-    return 'Brak połączenia z serwerem. Sprawdź internet.';
+    return NO_CONNECTION;
   }
   // `console` przez `globalThis`, bo `core` nie ma typów ani przeglądarki, ani Node — a log
   // z nieznanego błędu chcemy mieć i w przeglądarce, i w telefonie.

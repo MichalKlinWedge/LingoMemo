@@ -505,6 +505,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"offline_packs": {
+                  Row: {
+                    "id": string,"issued_at": string,"lesson_id": string,"stage_exercises": NonNullable<Json>,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"issued_at"?: string,"lesson_id": string,"stage_exercises": NonNullable<Json>,"user_id": string
+                  }
+                  Update: {
+                    "id"?: string,"issued_at"?: string,"lesson_id"?: string,"stage_exercises"?: NonNullable<Json>,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "offline_packs_lesson_id_fkey"
+      columns: ["lesson_id"]
+isOneToOne: false
+      referencedRelation: "lessons"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "offline_packs_lesson_id_fkey"
+      columns: ["lesson_id"]
+isOneToOne: false
+      referencedRelation: "v_my_lesson_levels"
+      referencedColumns: ["lesson_id"]
+    },{
+      foreignKeyName: "offline_packs_lesson_id_fkey"
+      columns: ["lesson_id"]
+isOneToOne: false
+      referencedRelation: "v_my_lessons"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"points_ledger": {
                   Row: {
                     "created_at": string,"delta": number,"id": number,"reason": Database["public"]['Enums']["point_reason"],"ref_id": string | null,"ref_type": string | null,"user_id": string
@@ -953,6 +985,9 @@ isOneToOne: false
 "bump_streak":
 { Args: { "p_lesson_done": boolean,"p_today": string,"p_user": string }; Returns: number
                            },
+"can_download_lesson":
+{ Args: { "p_lesson": string,"p_user": string }; Returns: boolean
+                           },
 "can_unlock_lesson":
 { Args: { "p_lesson": string,"p_user": string }; Returns: boolean
                            },
@@ -1052,6 +1087,9 @@ isOneToOne: false
               "concept_id": string,"id": string,"payload": Json,"points": number,"sort_order": number,"type": Database["public"]['Enums']["exercise_type"]
             }[]
                            },
+"get_offline_pack":
+{ Args: { "p_lesson": string }; Returns: Json
+                           },
 "get_review_set":
 { Args: { "p_limit"?: number,"p_unit": string }; Returns: {
               "concept_id": string,"due_on": string,"lapses": number,"stability": number
@@ -1092,6 +1130,9 @@ isOneToOne: false
                            },
 "learner_today":
 { Args: { "p_user": string }; Returns: string
+                           },
+"learning_now":
+{ Args: Record<PropertyKey, never>; Returns: string
                            },
 "lesson_exercise_count":
 { Args: { "p_lesson": string,"p_user": string }; Returns: number
@@ -1253,6 +1294,9 @@ isOneToOne: false
                            },
 "submit_attempt":
 { Args: { "p_answer": Json,"p_exercise": string,"p_hint_used"?: boolean,"p_response_ms"?: number,"p_session": string }; Returns: Json
+                           },
+"sync_offline_session":
+{ Args: { "p_answers": Json,"p_finished_at": string,"p_key": string,"p_pack": string,"p_sent_at": string,"p_stage": number,"p_started_at": string }; Returns: Json
                            },
 "test_limit":
 { Args: Record<PropertyKey, never>; Returns: number

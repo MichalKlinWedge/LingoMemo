@@ -11,9 +11,13 @@ import {
 } from 'react-native';
 
 import { Flag } from '@/components/flag';
+import { OfflineNote } from '@/components/offline-note';
 import { Body, Button, Card, Chip, Message, Screen, Title } from '@/components/ui';
 import { color, level as levelColor, size } from '@/constants/theme';
-import { type CourseData, type Lesson, loadCourse, unlockLesson } from '@/features/courses/load';
+import { type CourseData, type Lesson, unlockLesson } from '@/features/courses/load';
+import { openCourse } from '@/features/offline/course';
+import { downloadLessons } from '@/features/offline/download';
+import { downloadedLessons, pendingSessions } from '@/features/offline/store';
 import { useSession } from '@/lib/session';
 
 /**
@@ -27,6 +31,10 @@ export default function CourseScreen() {
   const userId = session?.user.id ?? null;
   const [data, setData] = useState<CourseData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** Ile podejść czeka na wysłanie; `null`, gdy jest internet. */
+  const [waiting, setWaiting] = useState<number | null>(null);
+  /** Lekcje leżące w telefonie — do znacznika pod nazwą działu. */
+  const [saved, setSaved] = useState<ReadonlySet<string>>(new Set());
   const scroll = useRef<ScrollViewInstance>(null);
   /** Zmierzone położenie każdego działu w treści przewijanej: identyfikator działu -> `y`. */
   const yDzialu = useRef(new Map<string, number>());
@@ -41,10 +49,12 @@ export default function CourseScreen() {
     if (userId === null) return;
     yDzialu.current.clear();
     let alive = true;
-    void loadCourse(slug, userId).then((result) => {
+    void openCourse(slug, userId).then((result) => {
       if (!alive) return;
       if (result.ok) {
         setData(result.value);
+        setWaiting(result.offline ? pendingSessions(userId).length : null);
+        setSaved(downloadedLessons(userId));
         setError(null);
       } else {
         setError(result.error);
@@ -149,12 +159,13 @@ export default function CourseScreen() {
         <Title>{data.course.title}</Title>
       </View>
       <Body muted>Ukończone: {plural(data.done, LESSONS)}</Body>
+      {waiting !== null && <OfflineNote pending={waiting} onRetry={load} />}
 
       {/* Zaległe powtórki tego kursu, póki bramka jeszcze nie stoi. Pasek na ekranie kursów
           sumuje wszystkie kursy, a blokada liczy każdy kurs osobno — stąd własny licznik.
           Wejście jest tu dobrowolne: dziecko z długą kolejką zbija ją od razu, zamiast czekać,
           aż jutro zamknie mu lekcje. Przy stojącej bramce mówi to już karta bramki. */}
-      {data.gate !== null && !data.gate.active && data.gate.testOpen && data.gate.lessonId !== null && (
+      {waiting === null && data.gate !== null && !data.gate.active && data.gate.testOpen && data.gate.lessonId !== null && (
         <ReviewCard gate={data.gate} />
       )}
 
@@ -179,7 +190,10 @@ export default function CourseScreen() {
         const lessons = byUnit(unit.id);
         // Dział zamknięty w całości, czyli czekający na test poprzedniego działu. Poznajemy go
         // po tym, że ani jedna jego lekcja nie jest otwarta — reguła siedzi w bazie.
-        const unitLocked = lessons.length > 0 && lessons.every((lesson) => lesson.is_unlocked !== true);
+        const closed = lessons.length > 0 && lessons.every((lesson) => lesson.is_unlocked !== true);
+        // Bez internetu zamknięte jest też wszystko, czego nie ma w telefonie — a to inny powód.
+        const absent = waiting !== null && !lessons.some((lesson) => saved.has(lesson.id));
+        const unitLocked = closed && !absent;
 
         return (
           <View
@@ -203,6 +217,15 @@ export default function CourseScreen() {
                   : 'Ten dział otworzy się po zdanym teście poprzedniego działu.'}
               </Body>
             )}
+            {userId !== null && waiting === null && !unitLocked && (
+              <DownloadUnit
+                userId={userId}
+                lessonIds={lessons.filter((lesson) => lesson.kind === 'standard').map((lesson) => lesson.id)}
+                saved={saved}
+                onSaved={() => setSaved(downloadedLessons(userId))}
+              />
+            )}
+            {absent && <Body muted>Tego działu nie ma w telefonie — poczeka na internet.</Body>}
             <View style={styles.tiles}>
               {lessons.map((lesson) => (
                 <LessonTile
@@ -210,6 +233,7 @@ export default function CourseScreen() {
                   lesson={lesson}
                   data={data}
                   unitLocked={unitLocked}
+                  missing={waiting !== null && !saved.has(lesson.id)}
                   onUnlocked={load}
                 />
               ))}
@@ -218,6 +242,49 @@ export default function CourseScreen() {
         );
       })}
     </Screen>
+  );
+}
+
+/**
+ * Pobranie działu na czas bez internetu. Działami, a nie lekcjami: w podróży potrzebna jest też
+ * następna lekcja, a znacznik przy każdym kafelku to kolejny rząd przycisków na ciasnym ekranie.
+ */
+function DownloadUnit({
+  userId,
+  lessonIds,
+  saved,
+  onSaved,
+}: {
+  userId: string;
+  lessonIds: string[];
+  saved: ReadonlySet<string>;
+  onSaved: () => void;
+}) {
+  const [done, setDone] = useState<number | null>(null);
+  const [failure, setFailure] = useState<string | null>(null);
+  if (lessonIds.length === 0) return null;
+
+  if (done !== null) return <Chip>⏳ Pobieram {done} z {lessonIds.length}</Chip>;
+
+  const ready = lessonIds.every((id) => saved.has(id));
+  return (
+    <>
+      <Chip
+        label={ready ? 'Dział jest w telefonie — pobierz jeszcze raz' : 'Pobierz dział na czas bez internetu'}
+        onPress={() => {
+          setFailure(null);
+          setDone(0);
+          void downloadLessons(userId, lessonIds, setDone).then((error) => {
+            setDone(null);
+            setFailure(error);
+            onSaved();
+          });
+        }}
+      >
+        {ready ? '✅ W telefonie' : '📥 Pobierz na drogę'}
+      </Chip>
+      {failure !== null && <Message kind="error" text={failure} />}
+    </>
   );
 }
 
@@ -264,12 +331,15 @@ function LessonTile({
   lesson,
   data,
   unitLocked,
+  missing,
   onUnlocked,
 }: {
   lesson: Lesson;
   data: CourseData;
   /** Dział czekający na test poprzedniego — wtedy powodem zamka nie jest poprzednia lekcja. */
   unitLocked: boolean;
+  /** Nie ma internetu, a tej lekcji nie ma w telefonie. */
+  missing: boolean;
   onUnlocked: () => void;
 }) {
   const router = useRouter();
@@ -327,7 +397,9 @@ function LessonTile({
   // i kafelki rozjeżdżały się na różną wysokość. Pod kafelkiem zostaje kółko „i”, a zdanie
   // pokazuje okno po dotknięciu.
   const why =
-    data.gate?.active === true
+    missing
+      ? 'Nie ma internetu, a tej lekcji nie ma w telefonie'
+      : data.gate?.active === true
       ? 'Najpierw zdaj test powtórkowy'
       : unitLocked
         ? 'Najpierw zdaj test poprzedniego działu'

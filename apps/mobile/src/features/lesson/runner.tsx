@@ -7,13 +7,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Body, Button, Card, Chip, Message, Title } from '@/components/ui';
 import { color, level as levelTones, size } from '@/constants/theme';
 import {
-  askHint,
   type Answer,
   type Exercise,
-  finishLesson,
+  type LessonEngine,
   sessionKey,
-  startLesson,
-  submitAnswer,
   type Summary,
   type Verdict,
 } from '@/features/lesson/api';
@@ -80,6 +77,7 @@ export function LessonRunner({
   hintsLeft,
   unlockLeft,
   autoNextMs,
+  engine,
 }: {
   lessonId: string;
   courseSlug: string;
@@ -96,6 +94,8 @@ export function LessonRunner({
   /** Punkty odblokowania sprzed lekcji — po zamknięciu poznajemy po różnicy, czy przybył nowy. */
   unlockLeft: number;
   autoNextMs: number;
+  /** Kto sprawdza odpowiedzi: baza albo, bez internetu, paczka w telefonie. */
+  engine: LessonEngine;
 }) {
   const [index, setIndex] = useState(0);
   // Zadania, które wracają w tym podejściu: numery tych, na które odpowiedź była zła. Kolejka
@@ -139,6 +139,9 @@ export function LessonRunner({
     tookRef.current = stopwatch();
   }, [index]);
 
+  // Wyjście z lekcji: bez sieci dopiero od tej chwili wolno wysłać odpowiedzi z tego podejścia.
+  useEffect(() => () => engine.leave?.(), [engine]);
+
   // Po sprawdzeniu odpowiedzi zjeżdżamy na dół: informacja zwrotna i „Dalej" są w treści, więc
   // przy dłuższym zadaniu (pary, rozsypanka) mogłyby wypaść poza ekran.
   useEffect(() => {
@@ -149,14 +152,14 @@ export function LessonRunner({
   const ensureSession = useCallback(async (): Promise<string | null> => {
     if (sessionRef.current !== null) return sessionRef.current;
     keyRef.current ??= sessionKey();
-    const started = await startLesson(lessonId, keyRef.current, stage, level);
+    const started = await engine.start(lessonId, keyRef.current, stage, level);
     if (!started.ok) {
       setError(started.error);
       return null;
     }
     sessionRef.current = started.value;
     return started.value;
-  }, [lessonId, level, stage]);
+  }, [engine, lessonId, level, stage]);
 
   const handleAnswer = useCallback(
     async (answer: Answer) => {
@@ -170,7 +173,7 @@ export function LessonRunner({
         return;
       }
 
-      const result = await submitAnswer(
+      const result = await engine.submit(
         session,
         exercise.id,
         answer,
@@ -207,7 +210,7 @@ export function LessonRunner({
       setVerdict(result.value);
       setPhase('feedback');
     },
-    [ensureSession, exercise, hinted, index, phase, repeat],
+    [engine, ensureSession, exercise, hinted, index, phase, repeat],
   );
 
   const takeHint = useCallback(async () => {
@@ -216,7 +219,7 @@ export function LessonRunner({
     const session = await ensureSession();
     if (session === null) return;
 
-    const result = await askHint(session, exercise.id);
+    const result = await engine.hint(session, exercise.id);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -228,7 +231,7 @@ export function LessonRunner({
     barChanged();
     setDraftOf(null);
     tookRef.current = stopwatch();
-  }, [ensureSession, exercise, index, phase]);
+  }, [engine, ensureSession, exercise, index, phase]);
 
   const next = useCallback(async () => {
     setVerdict(null);
@@ -247,7 +250,7 @@ export function LessonRunner({
       setPhase('done');
       return;
     }
-    const finished = await finishLesson(sessionRef.current);
+    const finished = await engine.finish(sessionRef.current);
     if (!finished.ok) {
       setError(finished.error);
       setPhase('feedback');
@@ -259,7 +262,7 @@ export function LessonRunner({
     setUnlocksWon(Math.max(finished.value.unlockLeft - unlocks, 0));
     setUnlocks(finished.value.unlockLeft);
     setPhase('done');
-  }, [hints, index, total, unlocks]);
+  }, [engine, hints, index, total, unlocks]);
 
   if (phase === 'done' && summary !== null) {
     return (
@@ -634,6 +637,9 @@ function SummaryScreen({
         <Chip>
           Etapy za tobą: {summary.stagesDone} z {summary.stages}
         </Chip>
+      )}
+      {summary.offline === true && (
+        <Body muted>📴 Zapisane w telefonie. Punkty doliczymy, gdy wróci internet.</Body>
       )}
       {summary.xp > 0 && <Chip>+{summary.xp} punktów za {split ? 'etap' : 'lekcję'}</Chip>}
       {hintsWon > 0 && <Chip>💡 +{plural(hintsWon, HINTS)} na dziś</Chip>}

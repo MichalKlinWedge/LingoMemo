@@ -1,5 +1,6 @@
 import { dbErrorMessage } from '@lingomemo/core';
 
+import { readCopy, writeCopy } from '@/features/offline/store';
 import { supabase } from '@/lib/supabase';
 
 /**
@@ -181,15 +182,22 @@ export function barChanged(): void {
   for (const listener of sluchacze) listener();
 }
 
+/** Pasek z ostatniego udanego odczytu: bez internetu zera wyglądałyby jak skasowane punkty. */
+export const barCopy = (userId: string) => readCopy<BarData>(userId, 'pasek');
+
 export async function loadBar(userId: string): Promise<BarData> {
-  const [{ data: profile }, { data: stats }, { data: unlock }, { data: hints }] = await Promise.all([
+  const { data: auth } = await supabase.auth.getSession();
+  const [{ data: profile }, { data: stats, error }, { data: unlock }, { data: hints }] = await Promise.all([
     supabase.from('profiles').select('display_name').eq('id', userId).maybeSingle(),
     supabase.from('v_my_stats').select('total_points, streak_days, words_due').eq('user_id', userId).maybeSingle(),
     supabase.rpc('unlock_status', { p_user: userId }),
     supabase.rpc('hints_left'),
   ]);
 
-  return {
+  const copy = barCopy(userId);
+  if ((auth.session === null || error) && copy !== null) return copy;
+
+  const bar = {
     name: profile?.display_name ?? 'uczniu',
     points: stats?.total_points ?? 0,
     streak: stats?.streak_days ?? 0,
@@ -197,4 +205,6 @@ export async function loadBar(userId: string): Promise<BarData> {
     unlocks: (unlock as { left?: number } | null)?.left ?? 0,
     hints: hints ?? 0,
   };
+  if (auth.session !== null && !error) writeCopy(userId, 'pasek', bar);
+  return bar;
 }

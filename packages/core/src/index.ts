@@ -7,6 +7,8 @@ export * from './db-error.ts';
 export * from './exercises.ts';
 export * from './import-schema.ts';
 export * from './format.ts';
+export * from './grade.ts';
+export * from './offline.ts';
 export * from './order.ts';
 export * from './scoring.ts';
 export * from './srs.ts';

@@ -33,6 +33,9 @@ export type Board = {
 
 type Result<T> = { ok: true; value: T } | { ok: false; error: string };
 
+/** Nazwa kopii planszy na czas bez internetu. */
+export const boardCopy = (lessonId: string) => `slowka/${lessonId}`;
+
 export async function loadBoard(lessonId: string): Promise<Result<Board>> {
   const { data: lesson, error: lessonError } = await supabase
     .from('lessons')

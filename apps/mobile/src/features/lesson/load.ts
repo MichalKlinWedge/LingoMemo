@@ -1,6 +1,6 @@
 import { dbErrorMessage } from '@lingomemo/core';
 
-import type { Exercise } from '@/features/lesson/api';
+import { type Exercise, type LessonEngine, onlineEngine } from '@/features/lesson/api';
 import { supabase } from '@/lib/supabase';
 
 /**
@@ -25,6 +25,8 @@ export type LessonData = {
   unlockLeft: number;
   autoNextMs: number;
   badgeNames: Record<string, string>;
+  /** Kto sprawdza odpowiedzi: baza albo, bez internetu, pobrana paczka. */
+  engine: LessonEngine;
 };
 
 type Result<T> = { ok: true; value: T } | { ok: false; error: string };
@@ -114,6 +116,7 @@ export async function loadLesson(
       hintsLeft: hintsLeft ?? 0,
       unlockLeft: (unlock as { left?: number } | null)?.left ?? 0,
       autoNextMs: (autoNextSeconds ?? 6) * 1000,
+      engine: onlineEngine,
       badgeNames: Object.fromEntries(
         (badges ?? []).map((badge) => [badge.code, `${badge.icon ?? '🏅'} ${badge.title}`]),
       ),

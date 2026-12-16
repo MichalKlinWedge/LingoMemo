@@ -24,6 +24,12 @@ try {
 /** Czy ta wersja aplikacji umie pokazać obrazki (czyli ma w sobie `expo-image`). */
 export const canShowPictures = ExpoImage !== null;
 
+/** Obrazki do pamięci telefonu, na czas bez internetu. `false`, gdy któryś się nie pobrał. */
+export async function prefetchPictures(urls: string[]): Promise<boolean> {
+  if (ExpoImage === null || urls.length === 0) return true;
+  return ExpoImage.prefetch(urls, 'disk').catch(() => false);
+}
+
 export function Picture({
   uri,
   style,

@@ -26,6 +26,7 @@
     "test:db": "npx --yes supabase@2.122.0 test db",
     "gen": "npm run gen --workspace packages/db",
     "gen:fsrs": "node scripts/fsrs-fixtures.mjs",
+    "gen:grade": "node scripts/grade-fixtures.mjs",
     "gen:icons": "node scripts/icons.mjs",
     "gen:flags": "node scripts/flags.mjs",
     "gen:og": "node scripts/og-image.mjs",

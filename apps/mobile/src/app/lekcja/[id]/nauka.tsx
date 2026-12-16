@@ -6,8 +6,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { canShowPictures, Picture } from '@/components/picture';
 import { Body, Button, Message, Screen, Title } from '@/components/ui';
 import { color, size } from '@/constants/theme';
-import { type Board, type BoardWord, loadBoard } from '@/features/words/load';
+import { withCopy } from '@/features/offline/copy';
+import { isOpenOffline } from '@/features/offline/course';
+import { type Board, boardCopy, type BoardWord, loadBoard } from '@/features/words/load';
 import { mediaUrl } from '@/lib/media';
+import { useSession } from '@/lib/session';
 import { useSpeak } from '@/lib/speak';
 
 /**
@@ -17,18 +20,28 @@ import { useSpeak } from '@/lib/speak';
 export default function BoardScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const userId = useSession()?.user.id ?? null;
   const [loaded, setLoaded] = useState<{ board?: Board; error?: string } | null>(null);
 
   useEffect(() => {
+    if (userId === null) return;
     let alive = true;
-    void loadBoard(id).then((result) => {
+    void withCopy(userId, boardCopy(id), () => loadBoard(id)).then((result) => {
       if (!alive) return;
-      setLoaded(result.ok ? { board: result.value } : { error: result.error });
+      if (!result.ok) {
+        setLoaded({ error: result.error });
+        return;
+      }
+      // Zamek w kopii jest z dnia pobrania, a w podróży lekcja mogła się już otworzyć.
+      const board = result.offline
+        ? { ...result.value, isUnlocked: isOpenOffline(userId, result.value.courseSlug, id) }
+        : result.value;
+      setLoaded({ board });
     });
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, userId]);
 
   if (loaded?.error !== undefined) {
     return (

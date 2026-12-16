@@ -40,7 +40,8 @@ export type Verdict = {
   reason?: 'typo' | 'order';
   /** Dziecko wybrało „Nie wiem”. Dla bazy to błąd, dla ekranu inny napis. */
   skipped?: boolean;
-  grade: number;
+  /** Ocena dla harmonogramu powtórek. Bez internetu jej nie ma — wystawi ją baza po wysłaniu. */
+  grade?: number;
   points: number;
   correctAnswer: Json;
   /**
@@ -65,9 +66,30 @@ export type Summary = {
   stagesDone: number;
   level: number;
   lessonPassed: boolean;
+  /** Etap zrobiony bez internetu: punkty, seria i odznaki przyjdą dopiero po wysłaniu. */
+  offline?: boolean;
 };
 
 type Result<T> = { ok: true; value: T } | { ok: false; error: string };
+
+/**
+ * Co przebieg lekcji umie zrobić z odpowiedzią. Z siecią robi to baza (`onlineEngine`), bez sieci
+ * pobrana paczka (`features/offline/lesson.ts`) — ekran nie wie, z którym rozmawia.
+ */
+export type LessonEngine = {
+  start: (lessonId: string, idempotencyKey: string, stage: number, level: number) => Promise<Result<string>>;
+  submit: (
+    sessionId: string,
+    exerciseId: string,
+    answer: Answer,
+    responseMs: number | null,
+    hintUsed: boolean,
+  ) => Promise<Result<Verdict>>;
+  hint: (sessionId: string, exerciseId: string) => Promise<Result<{ exercise: Exercise; hintsLeft: number }>>;
+  finish: (sessionId: string) => Promise<Result<{ summary: Summary; hintsLeft: number; unlockLeft: number }>>;
+  /** Dziecko wyszło z lekcji, także w połowie. */
+  leave?: () => void;
+};
 
 /** Klucz idempotencji sesji: po zerwanym połączeniu ponowne wysłanie wraca do tej samej sesji. */
 export const sessionKey = (): string => Crypto.randomUUID();
@@ -178,3 +200,10 @@ export async function finishLesson(
     value: { summary: data as unknown as Summary, hintsLeft: hintsLeft ?? 0, unlockLeft: unlocks },
   };
 }
+
+export const onlineEngine: LessonEngine = {
+  start: startLesson,
+  submit: submitAnswer,
+  hint: askHint,
+  finish: finishLesson,
+};

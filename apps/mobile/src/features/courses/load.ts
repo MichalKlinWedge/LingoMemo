@@ -34,6 +34,8 @@ export type Lesson = {
   stages_done: number | null;
   /** Czy TĘ kłódkę da się otworzyć punktem odblokowania. Liczy to baza (`can_unlock_lesson`). */
   is_unlockable: boolean | null;
+  /** Lekcja, po której ta się otwiera. Potrzebna tylko bez internetu (`features/offline/course.ts`). */
+  prerequisite_lesson_id: string | null;
 };
 
 export type Unit = { id: string; title: string; icon: string | null };
@@ -79,13 +81,16 @@ export type MyCourse = Course & { gate: Gate | null };
 
 /** Kursy, na które uczeń jest zapisany. Kurs bez zapisu jest w bazie zamknięty, więc go nie ma. */
 export async function loadMyCourses(userId: string): Promise<Result<MyCourse[]>> {
-  const [{ data: courses, error }, { data: enrolled }] = await Promise.all([
+  const [{ data: courses, error: coursesError }, { data: enrolled, error: enrolledError }] = await Promise.all([
     supabase.from('courses').select('id, slug, title, description, icon, target_lang').order('sort_order'),
     // Filtr po użytkowniku mimo RLS: uczeń widzi tu tylko swoje zapisy, ale rodzic widzi też
     // zapisy dzieci — bez filtru miałby u siebie kursy, których sam się nie uczy.
     supabase.from('enrollments').select('course_id').eq('user_id', userId),
   ]);
 
+  // Błąd zapisów też zatrzymuje: bez nich lista wyszłaby pusta, a pusta trafiłaby do kopii na czas
+  // bez internetu.
+  const error = coursesError ?? enrolledError;
   if (error) return { ok: false, error: dbErrorMessage(error, 'Nie udało się wczytać kursów.') };
 
   const mine = new Set((enrolled ?? []).map((row) => row.course_id));

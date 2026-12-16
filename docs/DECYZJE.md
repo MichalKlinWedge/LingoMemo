@@ -1047,7 +1047,7 @@ planuje, a telefon działa w trasie.
 | Zakładanie konta | zostaje na webie (link z zaproszeniem, hook `before_user_created`) | druga ścieżka rejestracji w aplikacji to drugie miejsce, w którym można się pomylić co do tokenu | rejestracja w aplikacji, logowanie magic linkiem |
 | Magazyn sesji | `localStorage` z expo-sqlite | SecureStore ma limit 2 KB na wartość, a token sesji Supabase bywa dłuższy — sesja ginęłaby po restarcie | `expo-secure-store` (tak było w pierwszej wersji planu), AsyncStorage (dodatkowa zależność bez zysku) |
 | Limit czasu zapytań | 15 s w `fetch` klienta Supabase | klient Supabase nie ma własnego limitu; przy jednej kresce zasięgu zapytanie wisi minutami, a dziecko patrzy w „Sprawdzam…”. Lekcja P1.1 z ExpeditionPlan | bez limitu (domyślnie), 30 s jak w ExpeditionPlan — tam chodzi o góry, tu o odpowiedź w lekcji |
-| Nauka offline | w MVP jej nie ma | zadania offline wymagają kluczy odpowiedzi na telefonie, a lokalna ocena w `core` to odrzucona „ocena podwójna”; obsługa braku sieci to czytelny komunikat, nie biała strona | outbox z lokalną oceną (jak `packages/sync` w ExpeditionPlan) |
+| Nauka offline | w MVP jej nie ma (**zmienione 2026-12-16**, wpis „Lekcje bez internetu na telefonie”) | zadania offline wymagają kluczy odpowiedzi na telefonie, a lokalna ocena w `core` to odrzucona „ocena podwójna”; obsługa braku sieci to czytelny komunikat, nie biała strona | outbox z lokalną oceną (jak `packages/sync` w ExpeditionPlan) |
 
 `dbErrorMessage` przeniesiony z `apps/web/src/lib/db-error.ts` do `packages/core` — tych samych
 funkcji bazy woła przeglądarka i telefon, a komunikat o odmowie RLS nie ma brzmieć w nich inaczej.
@@ -1805,3 +1805,36 @@ kwadracik pusty, test działu zamknięty.
 | Kiedy etap albo poziom jest zaliczony | **od jednej gwiazdki**, bez względu na `pass_threshold` | gwiazdka to jedyna ocena, jaką dziecko widzi; każdy osobny próg kłóci się z ekranem | poprawienie progu tylko w dwóch plikach treści (następny import albo formularz odtworzyłby usterkę); chowanie gwiazdki poniżej progu (zabiera to, co dziecko już dostało) |
 | Pole „Próg zaliczenia” w panelu | usunięte | niczego by nie zmieniało | pole bez skutku |
 | Zapisane postępy | migracja zalicza etapy i poziomy z gwiazdką oraz lekcje z kompletem etapów | dziecko nie powtarza tego, co według ekranu już zdało | poprawa dopiero przy następnym podejściu |
+
+## Lekcje bez internetu na telefonie (2026-12-16)
+
+Plan telefonu odkładał naukę offline, bo wymaga kluczy odpowiedzi w telefonie i drugiej
+implementacji oceny (wpis z 2026-11-16). Teraz wchodzi: dziecko pobiera dział przed podróżą, robi
+lekcje bez sieci, a odpowiedzi dojeżdżają do bazy później. Regułę o kluczach zmieniamy świadomie
+i tylko w jednym miejscu.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Klucze odpowiedzi | wydaje je **wyłącznie** `get_offline_pack`, na życzenie, dla kursu z zapisem | w telefonie dziecka zagrożeniem jest samo dziecko zaglądające do pliku, nie obcy; web i zwykłe wejście na telefonie dalej dostają zadania bez kluczy | klucze w `get_lesson_exercises` (dostałaby je też przeglądarka); szyfrowanie paczki (klucz leżałby obok) |
+| Kto ocenia | telefon **wstępnie** (`packages/core/src/grade.ts`), baza **ostatecznie** | dziecko musi od razu zobaczyć poprawną odpowiedź; punkty, gwiazdki i powtórki zostają w jednym miejscu. Werdykt z telefonu nie jest nawet przesyłany | przyjmowanie wyniku z telefonu (klient decydowałby o punktach); lekcja bez oceny do czasu połączenia |
+| Rozjazd dwóch ocen | `scripts/grade-fixtures.mjs` i test pgTAP: 688 znaków i zwrotów, 162 odpowiedzi | ten sam sposób, co przy FSRS. Już przy pierwszym uruchomieniu wyłapał, że dla Postgresa „+” i „€” nie są interpunkcją | pilnowanie zgodności na oko |
+| Co da się pobrać | zwykłe lekcje **otwartego działu**, także te czekające na poprzednią | z samą otwartą lekcją podróż kończyłaby się po piętnastu zadaniach; kolejności pilnuje wtedy telefon | tylko otwarta lekcja; cały kurs (omijałby testy działów) |
+| Czego offline nie ma | poziom średni i trudny, testy, powtórki, podpowiedzi, odblokowania | zestaw albo pulę układa baza w chwili wejścia, ze stanu powtórek | przenoszenie tych reguł do telefonu |
+| Bramka powtórek | gdy stała w ostatniej kopii kursu, zamyka lekcje także bez sieci | inaczej wyłączenie Wi-Fi byłoby sposobem na ominięcie powtórek. Jeśli urośnie dopiero w podróży, telefon o niej nie wie i uczyć się wolno | przeliczanie zaległych w telefonie |
+| Zamki przy wysyłce | **nie sprawdzamy** — upoważnia wydana paczka (`offline_packs`) | między pobraniem a wysyłką mogła stanąć bramka; wyrzucenie zrobionej nauki jest gorsze niż jej przyjęcie | ponowne sprawdzenie i odmowa |
+| Zadania etapu | migawka w paczce | zestaw zależy od ziarna dnia, więc tydzień później baza ułożyłaby etap inaczej | składanie etapu od nowa przy wysyłce |
+| Zadanie wyłączone po pobraniu | pomijane, reszta się zapisuje | edycja treści nie może zablokować całej lekcji | odrzucenie sesji |
+| Czas odpowiedzi | z telefonu, poprawiony o przesunięcie jego zegara i przycięty do „od pobrania do teraz” | od daty zależą terminy powtórek, seria i wykres tygodnia. Baza czyta go przez `learning_now()` | czas wysyłki (tydzień nauki zapisałby się jednego dnia) |
+| Odpowiedź starsza niż stan w bazie | powtórki liczą ją razem z ostatnią, seria dni przelicza się z dni sesji | `srs_apply` i `bump_streak` zakładały, że czas płynie do przodu: spóźniona lekcja zerowałaby serię do jedynki | odrzucanie spóźnionych odpowiedzi |
+| Podejście przerwane w połowie | wysyłane bez zamykania etapu | tak samo zachowuje się lekcja z siecią: odpowiedzi się liczą, etap nie | porzucanie odpowiedzi |
+| Kiedy telefon przechodzi na kopię | po 4 s bez odpowiedzi bazy, potem przez minutę po 0,3 s | przy jednej kresce zasięgu 15 s na każdy ekran to za długo | tryb włączany ręcznie (dziecko nie wie, czy ma internet) |
+| Wykrywanie sieci | próba co minutę i przy powrocie do aplikacji | moduł zgłaszający zmianę sieci jest natywny, czyli wymagałby nowego APK; tak wystarcza OTA | `expo-network` |
+| Punkty za lekcję offline | pokazujemy dopiero po wysłaniu | telefon musiałby zgadywać premię za etap i odznaki | liczba „na oko”, która potem się zmienia |
+
+Logowanie wymagało osobnej poprawki: token żyje godzinę, a `getSession()` bez sieci oddaje `null`,
+czyli to samo, co po wylogowaniu. `useSession` sięga wtedy do sesji w magazynie. Z tego samego powodu
+przed odczytem sprawdzamy, czy token jest żywy — zapytanie bez niego wraca puste, a nie z błędem,
+i „nie masz żadnego kursu” nadpisałoby dobrą kopię.
+
+Przy okazji `bump_streak` przestała być wołalna przez ucznia. Przyjmuje identyfikator konta
+z argumentu, więc każdy zalogowany mógł zmienić serię dni komukolwiek.

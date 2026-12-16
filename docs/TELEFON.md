@@ -113,5 +113,14 @@ npx eas-cli@latest env:list --environment preview
 Panelu administratora, widoku rodzica (postępy dzieci, prośby o dostęp), zakładania konta
 i zmiany hasła. Wszystko to jest na stronie: https://lingo-memo.vercel.app
 
-Nauka **wymaga internetu** — ocena odpowiedzi, punkty i terminy powtórek liczą się w bazie, nie
-w aplikacji. Bez sieci aplikacja mówi to wprost, zamiast udawać, że coś się zapisało.
+## Nauka bez internetu
+
+Przed wyjazdem, jeszcze z internetem, dotknij **„📥 Pobierz na drogę”** pod nazwą działu. Gdy zamieni
+się w „✅ W telefonie”, zwykłe lekcje tego działu (poziom łatwy) i plansze ze słówkami działają bez
+sieci, a po skończonej lekcji otwiera się następna.
+
+- Odpowiedzi czekają w telefonie i wysyłają się same, gdy wróci internet i aplikacja jest otwarta.
+  Dopiero wtedy przybywa punktów, serii i odznak — z datą dnia, w którym dziecko się uczyło.
+- **Nie odinstalowuj aplikacji i nie czyść jej danych**, zanim odpowiedzi się wyślą — przepadną.
+- Internetu dalej wymagają: poziom średni i trudny, testy działów, powtórki i podpowiedzi.
+- Do wymowy bez sieci potrzebny jest głos pobrany w ustawieniach telefonu.

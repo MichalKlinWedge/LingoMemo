@@ -7,7 +7,10 @@ import { Body, Button, Card, Message, Screen, Title } from '@/components/ui';
 import { Flag } from '@/components/flag';
 import { UpdateBanner } from '@/components/update';
 import { color, size } from '@/constants/theme';
-import { loadMyCourses, type MyCourse } from '@/features/courses/load';
+import { OfflineNote } from '@/components/offline-note';
+import type { MyCourse } from '@/features/courses/load';
+import { openMyCourses } from '@/features/offline/course';
+import { pendingSessions } from '@/features/offline/store';
 import { refreshReminder } from '@/features/reminders/reminders';
 import { useSession } from '@/lib/session';
 import { isConfigured } from '@/lib/supabase';
@@ -18,6 +21,9 @@ export default function Home() {
   const userId = session?.user.id ?? null;
   const [courses, setCourses] = useState<MyCourse[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** Ile podejść czeka na wysłanie; `null`, gdy jest internet. */
+  const [waiting, setWaiting] = useState<number | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   // Przy powrocie z lekcji lista wczytuje się na nowo — kurs mógł właśnie przybyć gwiazdek.
   // Przy okazji odświeżamy treść przypomnienia: liczba zaległych słówek mogła się zmienić.
@@ -25,10 +31,11 @@ export default function Home() {
     useCallback(() => {
       if (userId === null) return;
       let alive = true;
-      void loadMyCourses(userId).then((result) => {
+      void openMyCourses(userId).then((result) => {
         if (!alive) return;
         if (result.ok) {
           setCourses(result.value);
+          setWaiting(result.offline ? pendingSessions(userId).length : null);
           setError(null);
         } else {
           setError(result.error);
@@ -38,7 +45,9 @@ export default function Home() {
       return () => {
         alive = false;
       };
-    }, [userId]),
+      // `attempt` w zależnościach: „Spróbuj połączyć” ma wczytać to samo jeszcze raz.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [userId, attempt]),
   );
 
   if (!isConfigured) {
@@ -65,6 +74,9 @@ export default function Home() {
   return (
     <Screen>
       <UpdateBanner />
+      {waiting !== null && (
+        <OfflineNote pending={waiting} onRetry={() => setAttempt((value) => value + 1)} />
+      )}
       {error !== null && <Message kind="error" text={error} />}
       {courses === null && <Body muted>Wczytuję kursy…</Body>}
       {courses?.length === 0 && (

@@ -93,6 +93,9 @@ PWA wystarcza.
 
 ### 3.2. Offline: czego telefon **nie** będzie umiał w MVP
 
+> **Nieaktualne od 2026-12-16.** Lekcje bez internetu weszły; zasady i odrzucone warianty są
+> w `docs/DECYZJE.md`, wpis „Lekcje bez internetu na telefonie”. Poniżej stan z planowania MVP.
+
 Nauka offline wymaga kluczy odpowiedzi na telefonie, a to łamie regułę „`exercises` nie ma polityki
 SELECT dla ucznia; `get_lesson_exercises` wycina `accepted`/`answer`/`solution`”. Lokalna ocena
 w `packages/core` byłaby drugą implementacją normalizacji — dokładnie tym, co `DECYZJE.md` odrzuciło
@@ -332,6 +335,6 @@ kryterium odbioru etapu.
 ## 6. Czego ten plan nie rozstrzyga
 
 - Kolejność etapów po M4 ustala pierwszy tydzień używania, nie ten dokument.
-- Nauka offline — osobna decyzja, razem z regułą o kluczach odpowiedzi (3.2).
+- ~~Nauka offline~~ — zrobiona 2026-12-16 (3.2).
 - iOS — poza planem, dopóki nie ma konta dewelopera Apple.
 - Tablet: dziś działa jako PWA i tak zostaje; aplikacja natywna jest dla telefonu.

@@ -4,7 +4,7 @@ import 'react-native-url-polyfill/auto';
 import 'expo-sqlite/localStorage/install';
 
 import type { Database } from '@lingomemo/db';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type Session } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
 
 /**
@@ -36,6 +36,27 @@ const timedFetch: typeof fetch = (input, init) => {
   }
   return fetch(input, { ...init, signal: controller.signal }).finally(() => clearTimeout(timer));
 };
+
+/**
+ * Sesja prosto z magazynu, bez pytania o jej ważność. Token żyje godzinę, a bez sieci nie ma jak go
+ * odświeżyć — `getSession()` oddaje wtedy `null`, czyli to samo, co po wylogowaniu, i aplikacja
+ * w podróży kazałaby się zalogować. W magazynie sesja dalej leży: kasuje ją dopiero prawdziwe
+ * wylogowanie albo odmowa serwera. Do danych w bazie ta sesja nie wpuszcza, mówi tylko, kto się uczy.
+ *
+ * Nazwa klucza jest taka, jaką nadaje `createClient`. Własnej nie ustawiamy: zmiana wylogowałaby
+ * wszystkie telefony.
+ */
+export function storedSession(): Session | null {
+  if (!isConfigured) return null;
+  const raw = localStorage.getItem(`sb-${new URL(url).hostname.split('.')[0]}-auth-token`);
+  if (raw === null) return null;
+  try {
+    const session = JSON.parse(raw) as Partial<Session> | null;
+    return typeof session?.user?.id === 'string' ? (session as Session) : null;
+  } catch {
+    return null;
+  }
+}
 
 export const supabase = createClient<Database>(isConfigured ? url : 'http://localhost', isConfigured ? key : 'brak', {
   auth: {

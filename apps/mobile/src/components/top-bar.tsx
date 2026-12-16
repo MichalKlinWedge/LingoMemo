@@ -3,11 +3,12 @@ import { usePathname, useRouter } from 'expo-router';
 import * as Updates from 'expo-updates';
 import { type ImageSourcePropType, AppState, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 import { Chip } from '@/components/ui';
 import { color, size } from '@/constants/theme';
-import { type BarData, barVersion, loadBar, subscribeBar } from '@/features/stats/load';
+import { usePendingSync } from '@/features/offline/sync';
+import { type BarData, barCopy, barVersion, loadBar, subscribeBar } from '@/features/stats/load';
 import { type NewVersion, applyNewVersion, checkRelease } from '@/features/update/check';
 import { useSession } from '@/lib/session';
 
@@ -34,7 +35,11 @@ export function TopBar() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const userId = session?.user.id ?? null;
-  const [bar, setBar] = useState<BarData | null>(null);
+  const [fresh, setBar] = useState<BarData | null>(null);
+  // Zanim przyjdzie odczyt z bazy (a bez internetu nie przyjdzie wcale), stoi ostatni znany stan.
+  const saved = useMemo(() => (userId === null ? null : barCopy(userId)), [userId]);
+  const bar = fresh ?? saved;
+  usePendingSync(userId);
   // Numer wersji danych paska. Rośnie, gdy lekcja wyda podpowiedź albo zamknie etap — wtedy
   // liczby są już inne, a ekran się nie zmienił, więc sam adres by tego nie wychwycił.
   const wersja = useSyncExternalStore(subscribeBar, barVersion, barVersion);
