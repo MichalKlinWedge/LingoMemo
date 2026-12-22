@@ -1855,3 +1855,16 @@ Decyzja właściciela: bez internetu ma być otwarte wszystko — każdy poziom,
 | Pobieranie | jeden przycisk na kurs; przerwane bierze potem tylko brakujące lekcje | skoro otwarte jest wszystko, wybieranie działów niczego nie daje | przycisk przy każdym dziale |
 
 Bez sieci nadal nie ma podpowiedzi i punktów odblokowania: pulę na dziś liczy baza.
+
+## Dowolna kolejność lekcji w dziale (2026-12-22)
+
+Lekcje działu otwierają się po kolei. Administrator może wybranemu uczniowi nadać prawo do
+wybierania dowolnej lekcji w otwartym dziale — przełącznik „Kolejność lekcji” w karcie ucznia.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Co prawo zmienia | pomija **wyłącznie** warunek wstępny zwykłej lekcji | zasada otwierania działów ma zostać: następny otwiera zdany test, a test czeka na komplet lekcji. Bramka powtórek i kolejność poziomów też bez zmian | pominięcie zamka działu; otwarcie testu przed lekcjami (przeskakiwałby cały dział) |
+| Gdzie stoi reguła | jedna gałąź w `is_lesson_unlocked`, po wszystkich zamkach | pytają o nią i strona, i telefon, i `start_lesson_session` — nie trzeba nowego wydania telefonu | sprawdzanie w ekranie kursu (serwer dalej by odmawiał) |
+| Gdzie leży prawo | `profiles.free_lesson_order`, dla ucznia, na wszystkie kursy | jeden przełącznik na dziecko; kolumny nie ma w `grant update`, więc uczeń jej nie zapisze | kolumna w `enrollments` (ginęłaby przy wypisaniu z kursu, a przełącznik trzeba by klikać przy każdym kursie); wpisy w `lesson_unlocks` dla wszystkich lekcji (ta tabela liczy wydane punkty) |
+| Kto nadaje | tylko administrator, `set_free_lesson_order` | tak samo jak inne ustawienia konta dziecka | rodzic |
+| Po odebraniu | wraca zwykła kolejność, postęp i gwiazdki zostają | lekcja zrobiona „na zapas” otworzy się znowu, gdy dziecko dojdzie do niej po kolei | zostawianie otwartych lekcji już zrobionych (drugi wyjątek w regule) |

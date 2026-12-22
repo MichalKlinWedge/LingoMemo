@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/page-header";
 import { Loading, Shell } from "@/components/shell";
 import { accuracy, Tile, WeekChart } from "@/components/stats-widgets";
 import { HintsPanel } from "../hints-panel";
+import { LessonOrderPanel } from "../lesson-order-panel";
 import { ProfilePanel } from "../profile-panel";
 import { requireAdmin } from "@/lib/auth";
 import { dbLoadError } from "@/lib/db-error";
@@ -53,7 +54,7 @@ async function Student({ params }: { params: PageProps<"/admin/uczniowie/[id]">[
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, display_name, time_zone")
+    .select("id, display_name, time_zone, free_lesson_order")
     .eq("id", id)
     .maybeSingle();
   if (!profile) notFound();
@@ -159,6 +160,8 @@ async function Student({ params }: { params: PageProps<"/admin/uczniowie/[id]">[
       />
 
       <ProfilePanel userId={profile.id} displayName={profile.display_name} timeZone={profile.time_zone} />
+
+      <LessonOrderPanel userId={profile.id} enabled={profile.free_lesson_order} />
 
       <HintsPanel
         userId={profile.id}

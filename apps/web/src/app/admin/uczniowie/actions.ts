@@ -52,3 +52,25 @@ export async function resetHintsAction(_prev: FormState, form: FormData): Promis
   const oddane = typeof data === "number" ? data : 0;
   return { ok: oddane === 0 ? "Pula była pełna — nic nie trzeba było oddawać." : "Pula na dziś znowu pełna." };
 }
+
+/**
+ * Prawo do dowolnej kolejności lekcji w otwartym dziale. Przez funkcję, nie `update`: kolumny
+ * celowo nie ma w `grant update`, inaczej dziecko nadałoby je sobie samo.
+ */
+export async function setLessonOrderAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await requireAdmin("/admin/uczniowie");
+
+  const user = String(form.get("user_id") ?? "");
+  if (!user) return { error: "Brakuje ucznia." };
+
+  const enabled = form.get("free_lesson_order") === "on";
+  const { error } = await supabase.rpc("set_free_lesson_order", { p_user: user, p_enabled: enabled });
+  if (error) return { error: dbErrorMessage(error, "Nie udało się zapisać kolejności lekcji.") };
+
+  refresh();
+  return {
+    ok: enabled
+      ? "Zapisane — dziecko wybiera lekcje w dowolnej kolejności."
+      : "Zapisane — lekcje otwierają się po kolei.",
+  };
+}

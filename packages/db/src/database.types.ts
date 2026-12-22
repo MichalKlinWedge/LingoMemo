@@ -553,14 +553,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_key": string | null,"created_at": string,"display_name": string,"id": string,"level": number,"time_zone": string,"ui_lang": string,"updated_at": string
+                    "avatar_key": string | null,"created_at": string,"display_name": string,"free_lesson_order": boolean,"id": string,"level": number,"time_zone": string,"ui_lang": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_key"?: string | null,"created_at"?: string,"display_name": string,"id": string,"level"?: number,"time_zone"?: string,"ui_lang"?: string,"updated_at"?: string
+                    "avatar_key"?: string | null,"created_at"?: string,"display_name": string,"free_lesson_order"?: boolean,"id": string,"level"?: number,"time_zone"?: string,"ui_lang"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "avatar_key"?: string | null,"created_at"?: string,"display_name"?: string,"id"?: string,"level"?: number,"time_zone"?: string,"ui_lang"?: string,"updated_at"?: string
+                    "avatar_key"?: string | null,"created_at"?: string,"display_name"?: string,"free_lesson_order"?: boolean,"id"?: string,"level"?: number,"time_zone"?: string,"ui_lang"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1264,6 +1264,9 @@ isOneToOne: false
                            },
 "session_seconds":
 { Args: { "p_finished": string,"p_started": string }; Returns: number
+                           },
+"set_free_lesson_order":
+{ Args: { "p_enabled": boolean,"p_user": string }; Returns: undefined
                            },
 "set_learner_level":
 { Args: { "p_level": number,"p_user": string }; Returns: undefined
