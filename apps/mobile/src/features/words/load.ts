@@ -1,4 +1,4 @@
-import { dbErrorMessage } from '@lingomemo/core';
+import { dbErrorMessage, formatIpa } from '@lingomemo/core';
 
 import { supabase } from '@/lib/supabase';
 
@@ -81,7 +81,7 @@ export async function loadBoard(lessonId: string): Promise<Result<Board>> {
         imagePath: concept?.image_path ?? null,
         source: source.text,
         target: target.text,
-        ipa: target.ipa,
+        ipa: formatIpa(target.ipa),
       },
     ];
   });

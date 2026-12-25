@@ -188,7 +188,7 @@ function WordBoard({ words, targetLang }: { words: BoardWord[]; targetLang: stri
                 <Text style={styles.emoji}>{word.emoji !== '' ? word.emoji : '🔈'}</Text>
               )}
               <Text style={styles.target}>{word.target}</Text>
-              {word.ipa !== null && word.ipa !== '' && <Text style={styles.ipa}>[{word.ipa}]</Text>}
+              {word.ipa !== null && <Text style={styles.ipa}>{word.ipa}</Text>}
               <Text style={styles.source}>{word.source}</Text>
             </Pressable>
           );

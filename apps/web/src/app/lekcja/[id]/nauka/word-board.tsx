@@ -165,7 +165,7 @@ export function WordBoard({ words, targetLang }: { words: BoardWord[]; targetLan
                   </span>
                 )}
                 <span className="word-target">{word.target}</span>
-                {word.ipa !== null && word.ipa !== "" && <span className="word-ipa">[{word.ipa}]</span>}
+                {word.ipa !== null && <span className="word-ipa">{word.ipa}</span>}
                 <span className="word-source">{word.source}</span>
               </button>
             </li>

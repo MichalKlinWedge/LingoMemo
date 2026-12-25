@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { plural, WORDS } from "@lingomemo/core";
+import { formatIpa, plural, WORDS } from "@lingomemo/core";
 
 import { CRUMB_HOME } from "@/components/breadcrumbs";
 import { PageHeader } from "@/components/page-header";
@@ -66,7 +66,7 @@ async function Board({ params }: { params: PageProps<"/lekcja/[id]/nauka">["para
         imagePath: concept?.image_path ?? null,
         source: source.text,
         target: target.text,
-        ipa: target.ipa,
+        ipa: formatIpa(target.ipa),
         audioPath: target.audio_path,
       },
     ];

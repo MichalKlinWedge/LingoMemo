@@ -26,6 +26,15 @@ export const HINTS: PluralForms = ['podpowiedź', 'podpowiedzi', 'podpowiedzi'];
 export const UNLOCKS: PluralForms = ['punkt odblokowania', 'punkty odblokowania', 'punktów odblokowania'];
 export const ENTRIES: PluralForms = ['zapis', 'zapisy', 'zapisów'];
 
+/**
+ * Wymowa w jednym zapisie: `/ɪn/`. W treści lekcji stoi raz z ukośnikami, raz bez, a słówko
+ * dodane w panelu może mieć nawiasy — ekran ma pokazać zawsze to samo. Bez wymowy: `null`.
+ */
+export function formatIpa(ipa: string | null | undefined): string | null {
+  const bare = (ipa ?? '').replace(/^[\s/[]+|[\s/\]]+$/g, '');
+  return bare === '' ? null : `/${bare}/`;
+}
+
 export const MINUTES: PluralForms = ['minuta', 'minuty', 'minut'];
 export const HOURS: PluralForms = ['godzina', 'godziny', 'godzin'];
 

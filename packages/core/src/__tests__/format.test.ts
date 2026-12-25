@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDuration, LESSONS, plural, pluralForm, spellDuration, WORDS } from '../format.ts';
+import { formatDuration, formatIpa, LESSONS, plural, pluralForm, spellDuration, WORDS } from '../format.ts';
 
 describe('pluralForm', () => {
   it('dla jedynki daje formę pojedynczą', () => {
@@ -50,6 +50,20 @@ describe('formatDuration', () => {
 
   it('ujemnego czasu nie pokazuje jako ujemnego', () => {
     expect(formatDuration(-10)).toBe('< 1 min');
+  });
+});
+
+describe('formatIpa', () => {
+  it('daje jeden zapis niezależnie od tego, co stoi w treści', () => {
+    expect(formatIpa('/ɪn/')).toBe('/ɪn/');
+    expect(formatIpa('ˈæp.əl')).toBe('/ˈæp.əl/');
+    expect(formatIpa('[ɪn]')).toBe('/ɪn/');
+  });
+
+  it('bez wymowy nie pokazuje pustych ukośników', () => {
+    expect(formatIpa(null)).toBeNull();
+    expect(formatIpa('')).toBeNull();
+    expect(formatIpa('//')).toBeNull();
   });
 });
 
