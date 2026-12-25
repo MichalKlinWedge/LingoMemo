@@ -16,7 +16,7 @@ import { Body, Button, Card, Chip, Message, Screen, Title } from '@/components/u
 import { color, level as levelColor, size } from '@/constants/theme';
 import { type CourseData, type Lesson, unlockLesson } from '@/features/courses/load';
 import { openCourse } from '@/features/offline/course';
-import { downloadCourse, useDownload } from '@/features/offline/download';
+import { downloadCourse, updateStaleLessons, useDownload, useStaleLessons } from '@/features/offline/download';
 import { downloadedLessons, pendingSessions } from '@/features/offline/store';
 import { useSession } from '@/lib/session';
 
@@ -60,6 +60,8 @@ export default function CourseScreen() {
         setWaiting(result.offline ? pendingSessions(userId).length : null);
         setSaved(downloadedLessons(userId));
         setError(null);
+        // Drugie miejsce sprawdzenia obok startu aplikacji: sieć mogła wrócić dopiero teraz.
+        if (!result.offline) void updateStaleLessons(userId);
       } else {
         setError(result.error);
       }
@@ -261,6 +263,7 @@ function DownloadCourse({
   onSaved: () => void;
 }) {
   const last = useDownload();
+  const stale = useStaleLessons(userId);
   const mine = last?.userId === userId && last.courseSlug === data.course.slug ? last : null;
   const busy = mine?.busy === true;
 
@@ -270,13 +273,26 @@ function DownloadCourse({
   }, [busy, onSaved]);
 
   if (data.lessons.length === 0) return null;
-  if (busy) return <Chip>⏳ Pobieram {mine.done} z {mine.total}</Chip>;
+  if (busy) {
+    return (
+      <Chip>
+        ⏳ {mine.kind === 'update' ? 'Aktualizuję' : 'Pobieram'} {mine.done} z {mine.total}
+      </Chip>
+    );
+  }
 
   const ready = data.lessons.every((lesson) => saved.has(lesson.id));
+  const outdated = data.lessons.filter((lesson) => stale.has(lesson.id)).length;
+  // Brakująca lekcja przed nieaktualną: jedno dotknięcie i tak bierze obie.
+  const [text, label] = !ready
+    ? ['📥 Pobierz kurs na drogę', 'Pobierz cały kurs na czas bez internetu']
+    : outdated > 0
+      ? [`🔄 Zaktualizuj ${plural(outdated, ['lekcję', 'lekcje', 'lekcji'])}`, 'Lekcje w telefonie są nieaktualne — pobierz nowe']
+      : ['✅ Kurs w telefonie', 'Kurs jest w telefonie — pobierz jeszcze raz'];
   return (
     <>
       <Chip
-        label={ready ? 'Kurs jest w telefonie — pobierz jeszcze raz' : 'Pobierz cały kurs na czas bez internetu'}
+        label={label}
         onPress={() =>
           void downloadCourse(
             userId,
@@ -286,7 +302,7 @@ function DownloadCourse({
           )
         }
       >
-        {ready ? '✅ Kurs w telefonie' : '📥 Pobierz kurs na drogę'}
+        {text}
       </Chip>
       {mine !== null && mine.failure !== null && <Message kind="error" text={mine.failure} />}
     </>

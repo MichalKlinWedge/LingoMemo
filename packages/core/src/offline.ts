@@ -87,6 +87,19 @@ export function offlineCourse<L extends OfflineLesson, V extends OfflineLevel>(
   };
 }
 
+/**
+ * Co pobrać po dotknięciu przycisku kursu: lekcje, których w telefonie nie ma, i te, które się
+ * zestarzały. Gdy jest komplet i wszystko aktualne — cały kurs od nowa.
+ */
+export function lessonsToDownload(
+  course: readonly string[],
+  downloaded: ReadonlySet<string>,
+  stale: ReadonlySet<string>,
+): string[] {
+  const needed = course.filter((id) => !downloaded.has(id) || stale.has(id));
+  return needed.length > 0 ? needed : [...course];
+}
+
 /** Kopia listy w losowej kolejności. */
 export function shuffled<T>(items: readonly T[], random: () => number = Math.random): T[] {
   const copy = [...items];

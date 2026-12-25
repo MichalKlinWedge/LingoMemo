@@ -80,7 +80,14 @@ export const writeCopy = (userId: string, name: string, value: unknown) =>
 
 export const readPack = (userId: string, lessonId: string) => read<Pack>(path(userId, 'paczka', lessonId));
 export const writePack = (userId: string, pack: Pack) => write(path(userId, 'paczka', pack.lessonId), pack);
+export const removePack = (userId: string, lessonId: string) =>
+  void Storage.removeItemSync(path(userId, 'paczka', lessonId));
 export const downloadedLessons = (userId: string): Set<string> => new Set(list(path(userId, 'paczka')));
+
+export const savedPacks = (userId: string): Pack[] =>
+  [...downloadedLessons(userId)]
+    .map((lessonId) => readPack(userId, lessonId))
+    .filter((pack): pack is Pack => pack !== null);
 
 // --- odpowiedzi do wysłania ---
 

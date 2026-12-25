@@ -4,7 +4,7 @@
 -- powtórek. Wczorajsza nauka zapisana jako dzisiejsza psuje je po cichu.
 
 begin;
-select plan(44);
+select plan(53);
 
 create or replace function pg_temp.make_user(p_email text) returns uuid
 language plpgsql as $$
@@ -404,6 +404,69 @@ select is(
    ) #>> '{summary,lessonPassed}' from t_pack where name = 'second'), 'true',
   'a zrobiona w podróży i tak się zapisuje'
 );
+
+-- --- nieaktualne paczki ---
+--
+-- Cały test to jedna transakcja, więc `now()` stoi w miejscu: „po pobraniu” robimy, cofając chwilę
+-- wydania paczki.
+select set_config('role', 'postgres', true);
+update public.exercises set is_active = true;
+-- Generatory zadań są odroczone do końca transakcji, a z nimi w kolejce tabeli nie da się zmienić.
+set constraints all immediate;
+alter table public.exercises disable trigger exercises_z_touch;
+update public.exercises set changed_at = '-infinity';
+alter table public.exercises enable trigger exercises_z_touch;
+update public.offline_packs set issued_at = now() - interval '1 hour';
+select set_config('role', 'authenticated', true);
+
+create or replace function pg_temp.stale() returns text[] language sql as $$
+  select coalesce(array_agg(p.name order by p.name), '{}')
+    from t_pack p
+   where p.name in ('first', 'second', 'hard', 'test')
+     and (p.pack ->> 'lessonId')::uuid in (
+       select public.stale_offline_packs((select array_agg((pack ->> 'packId')::uuid) from t_pack)));
+$$;
+
+select is(pg_temp.stale(), '{}'::text[], 'bez zmian w treści nie ma czego odświeżać');
+
+select set_config('role', 'postgres', true);
+update public.exercises set payload = payload where lesson_id = (select first from t_lesson);
+select set_config('role', 'authenticated', true);
+select is(pg_temp.stale(), '{}'::text[], 'zapis bez zmiany treści to nie zmiana');
+
+select set_config('role', 'postgres', true);
+update public.exercises set payload = jsonb_set(payload, '{prompt}', '"poprawione"')
+ where lesson_id = (select first from t_lesson) and sort_order = 1;
+select set_config('role', 'authenticated', true);
+select ok('first' = any (pg_temp.stale()), 'poprawka zadania z panelu, z tym samym identyfikatorem');
+select ok(not 'second' = any (pg_temp.stale()), 'nie rusza sąsiedniej lekcji');
+
+select set_config('role', 'postgres', true);
+insert into public.exercises (lesson_id, type, sort_order, payload, points, level)
+select hard, 'translate_ba', 99, '{"prompt": "nowe", "accepted": ["nowe"]}', 10, 3 from t_lesson;
+select set_config('role', 'authenticated', true);
+select ok('hard' = any (pg_temp.stale()), 'zadanie dołożone po pobraniu');
+
+-- Tak działa import: kasuje zadania i wstawia nowe. Test działu brał je z drugiej lekcji.
+select set_config('role', 'postgres', true);
+delete from public.exercises where lesson_id = (select second from t_lesson);
+select set_config('role', 'authenticated', true);
+select ok(pg_temp.stale() @> array['second', 'test'], 'zadania wymienione importem, razem z testem działu');
+
+insert into t_pack select 'first-new', public.get_offline_pack(first) from t_lesson;
+select is_empty(
+  $$ select public.stale_offline_packs(array[(pack ->> 'packId')::uuid]) from t_pack where name = 'first-new' $$,
+  'lekcja pobrana od nowa jest aktualna'
+);
+
+select set_config('request.jwt.claims',
+  (select json_build_object('sub', stranger, 'role', 'authenticated', 'app_metadata', '{}'::jsonb)::text from t_user), true);
+select is(pg_temp.stale(), '{}'::text[], 'o cudzych paczkach nic nie mówi');
+select set_config('role', 'anon', true);
+select throws_ok(
+  $$ select public.stale_offline_packs('{}') $$, '42501', null, 'a niezalogowanemu nie odpowiada'
+);
+select set_config('role', 'postgres', true);
 
 select * from finish();
 rollback;

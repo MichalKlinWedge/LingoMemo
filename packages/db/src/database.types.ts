@@ -157,14 +157,14 @@ isOneToOne: false
                   ]
                 },"exercises": {
                   Row: {
-                    "concept_id": string | null,"easy_for": string | null,"id": string,"is_active": boolean,"lesson_id": string,"level": number | null,"payload": NonNullable<Json>,"points": number,"sort_order": number,"type": Database["public"]['Enums']["exercise_type"]
+                    "changed_at": string,"concept_id": string | null,"easy_for": string | null,"id": string,"is_active": boolean,"lesson_id": string,"level": number | null,"payload": NonNullable<Json>,"points": number,"sort_order": number,"type": Database["public"]['Enums']["exercise_type"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "concept_id"?: string | null,"easy_for"?: string | null,"id"?: string,"is_active"?: boolean,"lesson_id": string,"level"?: number | null,"payload": NonNullable<Json>,"points"?: number,"sort_order": number,"type": Database["public"]['Enums']["exercise_type"]
+                    "changed_at"?: string,"concept_id"?: string | null,"easy_for"?: string | null,"id"?: string,"is_active"?: boolean,"lesson_id": string,"level"?: number | null,"payload": NonNullable<Json>,"points"?: number,"sort_order": number,"type": Database["public"]['Enums']["exercise_type"]
                   }
                   Update: {
-                    "concept_id"?: string | null,"easy_for"?: string | null,"id"?: string,"is_active"?: boolean,"lesson_id"?: string,"level"?: number | null,"payload"?: NonNullable<Json>,"points"?: number,"sort_order"?: number,"type"?: Database["public"]['Enums']["exercise_type"]
+                    "changed_at"?: string,"concept_id"?: string | null,"easy_for"?: string | null,"id"?: string,"is_active"?: boolean,"lesson_id"?: string,"level"?: number | null,"payload"?: NonNullable<Json>,"points"?: number,"sort_order"?: number,"type"?: Database["public"]['Enums']["exercise_type"]
                   }
                   Relationships: [
                     {
@@ -1291,6 +1291,9 @@ isOneToOne: false
                            },
 "stage_size":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"stale_offline_packs":
+{ Args: { "p_packs": (string)[] }; Returns: string[]
                            },
 "start_lesson_session":
 { Args: { "p_idempotency_key": string,"p_lesson": string,"p_level"?: number,"p_preview"?: boolean,"p_stage"?: number }; Returns: string

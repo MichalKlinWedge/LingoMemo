@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { offlineCourse, type OfflineLesson, type OfflineLevel, type OfflineProgress, pickLevelRun, stageResult } from '../offline.ts';
+import { lessonsToDownload, offlineCourse, type OfflineLesson, type OfflineLevel, type OfflineProgress, pickLevelRun, stageResult } from '../offline.ts';
 
 const lesson = (id: string, extra: Partial<OfflineLesson> = {}): OfflineLesson => ({
   id,
@@ -15,6 +15,22 @@ const lesson = (id: string, extra: Partial<OfflineLesson> = {}): OfflineLesson =
 const hard: OfflineLevel = { lesson_id: 'a', level: 3, status: 'new', stars: 0, is_unlocked: false };
 const course = { lessons: [lesson('a'), lesson('b')], levels: [hard], stageStars: {} };
 const progress = (extra: Partial<OfflineProgress> = {}): OfflineProgress => ({ stages: {}, levels: {}, ...extra });
+
+describe('lessonsToDownload', () => {
+  const all = ['a', 'b', 'c'];
+
+  it('bierze brakujące razem z nieaktualnymi', () => {
+    expect(lessonsToDownload(all, new Set(['a', 'b']), new Set(['b']))).toEqual(['b', 'c']);
+  });
+
+  it('nie rusza lekcji innego kursu', () => {
+    expect(lessonsToDownload(all, new Set(['a', 'b', 'x']), new Set(['x']))).toEqual(['c']);
+  });
+
+  it('komplet bez zmian pobiera od nowa', () => {
+    expect(lessonsToDownload(all, new Set(all), new Set())).toEqual(all);
+  });
+});
 
 describe('offlineCourse', () => {
   it('otwiera wszystko, co jest w telefonie, i nic ponadto', () => {

@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 import { Chip } from '@/components/ui';
 import { color, size } from '@/constants/theme';
+import { useLessonUpdates } from '@/features/offline/download';
 import { usePendingSync } from '@/features/offline/sync';
 import { type BarData, barCopy, barVersion, loadBar, subscribeBar } from '@/features/stats/load';
 import { type NewVersion, applyNewVersion, checkRelease } from '@/features/update/check';
@@ -40,6 +41,7 @@ export function TopBar() {
   const saved = useMemo(() => (userId === null ? null : barCopy(userId)), [userId]);
   const bar = fresh ?? saved;
   usePendingSync(userId);
+  useLessonUpdates(userId);
   // Numer wersji danych paska. Rośnie, gdy lekcja wyda podpowiedź albo zamknie etap — wtedy
   // liczby są już inne, a ekran się nie zmienił, więc sam adres by tego nie wychwycił.
   const wersja = useSyncExternalStore(subscribeBar, barVersion, barVersion);

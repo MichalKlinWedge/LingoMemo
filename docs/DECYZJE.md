@@ -1868,3 +1868,20 @@ wybierania dowolnej lekcji w otwartym dziale — przełącznik „Kolejność le
 | Gdzie leży prawo | `profiles.free_lesson_order`, dla ucznia, na wszystkie kursy | jeden przełącznik na dziecko; kolumny nie ma w `grant update`, więc uczeń jej nie zapisze | kolumna w `enrollments` (ginęłaby przy wypisaniu z kursu, a przełącznik trzeba by klikać przy każdym kursie); wpisy w `lesson_unlocks` dla wszystkich lekcji (ta tabela liczy wydane punkty) |
 | Kto nadaje | tylko administrator, `set_free_lesson_order` | tak samo jak inne ustawienia konta dziecka | rodzic |
 | Po odebraniu | wraca zwykła kolejność, postęp i gwiazdki zostają | lekcja zrobiona „na zapas” otworzy się znowu, gdy dziecko dojdzie do niej po kolei | zostawianie otwartych lekcji już zrobionych (drugi wyjątek w regule) |
+
+## Nieaktualne lekcje w telefonie (2026-12-25)
+
+Import wymienia zadania lekcji w całości. Telefon z wcześniej pobraną lekcją pokazywał starą treść,
+a odpowiedzi z niej przepadały: baza nie miała już zadań, którymi mogłaby je ocenić. Nic o tym nie
+mówiło, a odświeżenie wymagało dotknięcia „✅ Kurs w telefonie”.
+
+| Decyzja | Wybór | Dlaczego | Odrzucone |
+|---|---|---|---|
+| Skąd wiadomo, że lekcja się zestarzała | `stale_offline_packs` porównuje zadania wydane z paczką z tym, co jest w bazie | paczka i tak pamięta swoje zadania, więc działa też dla lekcji pobranych przed tą zmianą. Test działu bierze zadania z innych lekcji i starzeje się razem z nimi | numer wersji przy lekcji (podbijany w każdym miejscu, które zmienia treść, i nieznany starym paczkom) |
+| Poprawka z panelu | `exercises.changed_at` z wyzwalacza | treść się zmienia, a identyfikator zadania zostaje | wymiana zadania na nowe przy każdej poprawce |
+| Kto odświeża | telefon sam: przy starcie, po powrocie do aplikacji i na ekranie kursu, najwyżej co 5 minut | dziecko nie wie, że treść się zmieniła, a rodzic przypomni sobie o tym w samolocie | samo oznaczenie do dotknięcia |
+| Co widać | „⏳ Aktualizuję 3 z 5”, a gdy sieć padnie w połowie — „🔄 Zaktualizuj 2 lekcje” | zerwanego odświeżania nikt nie zlecał, więc nie jest błędem do pokazania | komunikat o braku internetu |
+| Przycisk pobierania | bierze brakujące **i** nieaktualne lekcje naraz | dotąd nowy dział w kursie sprawiał, że stare lekcje odświeżało dopiero drugie dotknięcie | dwa przyciski |
+| Test powtórkowy bez zaległych słówek | znika z telefonu | baza nie ma z czego ułożyć nowego, a ze starego nie przyjmie odpowiedzi | trzymanie starego zestawu |
+
+Odpowiedzi udzielone na starej wersji, zanim telefon zdążył się odświeżyć, dalej przepadają.
