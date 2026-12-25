@@ -14,97 +14,83 @@
     "isPublished": true
   },
   "concepts": [
-    { "key": "say.how-about", "tags": ["🤷"], "terms": { "pl": [{ "text": "Co powiesz na zielony T-shirt?", "pos": "phrase" }], "en": [{ "text": "How about a green T-shirt?", "pos": "phrase" }] } },
-    { "key": "say.great-idea", "tags": ["💡"], "terms": { "pl": [{ "text": "To świetny pomysł!", "pos": "phrase" }], "en": [{ "text": "That's a great idea!", "pos": "phrase" }] } },
-    { "key": "say.awful-idea", "tags": ["🙅"], "terms": { "pl": [{ "text": "To okropny pomysł!", "pos": "phrase" }], "en": [{ "text": "That's an awful idea!", "pos": "phrase" }] } },
+    { "key": "word.idea", "tags": ["💡"], "terms": { "pl": [{ "text": "pomysł", "pos": "noun" }], "en": [{ "text": "idea", "pos": "noun", "ipa": "/aɪˈdɪə/" }] } },
+    { "key": "adj.great", "tags": ["🤩"], "terms": { "pl": [{ "text": "świetny", "pos": "adjective" }, { "text": "wspaniały", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "great", "pos": "adjective", "ipa": "/greɪt/" }] } },
+    { "key": "adj.awful", "tags": ["🤮"], "terms": { "pl": [{ "text": "okropny", "pos": "adjective" }], "en": [{ "text": "awful", "pos": "adjective", "ipa": "/ˈɔːfl/" }] } },
+    { "key": "adj.sure", "tags": ["✅"], "terms": { "pl": [{ "text": "pewny", "pos": "adjective" }, { "text": "pewien", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "sure", "pos": "adjective", "ipa": "/ʃɔː/" }] } },
+    { "key": "verb.like", "tags": ["👍"], "terms": { "pl": [{ "text": "lubić", "pos": "verb" }], "en": [{ "text": "like", "pos": "verb", "ipa": "/laɪk/" }] } },
+    { "key": "verb.hate", "tags": ["👎"], "terms": { "pl": [{ "text": "nienawidzić", "pos": "verb" }], "en": [{ "text": "hate", "pos": "verb", "ipa": "/heɪt/" }] } },
+    { "key": "word.type", "tags": ["🗂️"], "terms": { "pl": [{ "text": "rodzaj", "pos": "noun" }, { "text": "typ", "pos": "noun", "isPrimary": false }], "en": [{ "text": "type", "pos": "noun", "ipa": "/taɪp/" }] } },
+    { "key": "music.concert", "tags": ["🎫"], "terms": { "pl": [{ "text": "koncert", "pos": "noun" }], "en": [{ "text": "concert", "pos": "noun", "ipa": "/ˈkɒnsət/" }] } },
+    { "key": "say.great-idea", "tags": ["👏"], "terms": { "pl": [{ "text": "Świetny pomysł!", "pos": "phrase" }], "en": [{ "text": "Great idea!", "pos": "phrase" }] } },
     { "key": "say.i-like-it", "tags": ["😀"], "terms": { "pl": [{ "text": "Podoba mi się!", "pos": "phrase" }], "en": [{ "text": "I like it!", "pos": "phrase" }] } },
     { "key": "say.i-hate-it", "tags": ["😖"], "terms": { "pl": [{ "text": "Nie znoszę tego!", "pos": "phrase" }], "en": [{ "text": "I hate it!", "pos": "phrase" }] } },
-    { "key": "say.im-not-sure", "tags": ["😕"], "terms": { "pl": [{ "text": "Nie jestem pewien.", "pos": "phrase" }], "en": [{ "text": "I'm not sure.", "pos": "phrase" }] } },
-    { "key": "say.well-ok-then", "tags": ["🙂"], "terms": { "pl": [{ "text": "No dobrze, niech będzie.", "pos": "phrase" }], "en": [{ "text": "Well, OK, then.", "pos": "phrase" }] } },
-    { "key": "say.we-all-like", "tags": ["👫"], "terms": { "pl": [{ "text": "Wszyscy lubimy tych aktorów.", "pos": "phrase" }], "en": [{ "text": "We all like the actors.", "pos": "phrase" }] } },
-    { "key": "say.not-my-favourite", "tags": ["⭐"], "terms": { "pl": [{ "text": "Ona nie jest moją ulubioną piosenkarką.", "pos": "phrase" }], "en": [{ "text": "She isn't my favourite singer.", "pos": "phrase" }] } },
-    { "key": "say.favourite-music-type", "tags": ["🎶"], "terms": { "pl": [{ "text": "To nasz ulubiony rodzaj muzyki.", "pos": "phrase" }], "en": [{ "text": "It's our favourite type of music.", "pos": "phrase" }] } }
+    { "key": "say.im-not-sure", "tags": ["😕"], "terms": { "pl": [{ "text": "Nie jestem pewien.", "pos": "phrase" }], "en": [{ "text": "I'm not sure.", "pos": "phrase" }] } }
   ],
   "exercises": [
+    { "type": "translate_ab", "conceptKey": "word.idea", "payload": { "prompt": "pomysł", "accepted": ["idea"] } },
+    { "type": "translate_ab", "conceptKey": "adj.great", "payload": { "prompt": "świetny", "accepted": ["great"] } },
+    { "type": "translate_ab", "conceptKey": "adj.awful", "payload": { "prompt": "okropny", "accepted": ["awful"] } },
+    { "type": "translate_ab", "conceptKey": "adj.sure", "payload": { "prompt": "pewny", "accepted": ["sure"] } },
+    { "type": "translate_ab", "conceptKey": "verb.like", "payload": { "prompt": "lubić", "accepted": ["like"] } },
+    { "type": "translate_ab", "conceptKey": "verb.hate", "payload": { "prompt": "nienawidzić", "accepted": ["hate"] } },
+    { "type": "translate_ab", "conceptKey": "word.type", "payload": { "prompt": "rodzaj", "accepted": ["type"] } },
+    { "type": "translate_ab", "conceptKey": "music.concert", "payload": { "prompt": "koncert", "accepted": ["concert"] } },
+    { "type": "translate_ab", "conceptKey": "say.great-idea", "payload": { "prompt": "Świetny pomysł!", "accepted": ["Great idea!", "Great idea"], "options": ["Great idea!", "I like it!", "I hate it!", "I'm not sure."] } },
+    { "type": "translate_ab", "conceptKey": "say.i-like-it", "payload": { "prompt": "Podoba mi się!", "accepted": ["I like it!", "I like it"], "options": ["I like it!", "I hate it!", "I'm not sure.", "Great idea!"] } },
+    { "type": "translate_ab", "conceptKey": "say.i-hate-it", "payload": { "prompt": "Nie znoszę tego!", "accepted": ["I hate it!", "I hate it"], "options": ["I hate it!", "I like it!", "I'm not sure.", "Great idea!"] } },
+    { "type": "translate_ab", "conceptKey": "say.im-not-sure", "payload": { "prompt": "Nie jestem pewien.", "accepted": ["I'm not sure.", "I'm not sure"], "options": ["I'm not sure.", "I like it!", "I hate it!", "Great idea!"] } },
+    { "type": "translate_ba", "conceptKey": "word.idea", "payload": { "prompt": "idea", "accepted": ["pomysł"] } },
+    { "type": "translate_ba", "conceptKey": "adj.great", "payload": { "prompt": "great", "accepted": ["świetny", "wspaniały"] } },
+    { "type": "translate_ba", "conceptKey": "adj.awful", "payload": { "prompt": "awful", "accepted": ["okropny"] } },
+    { "type": "translate_ba", "conceptKey": "adj.sure", "payload": { "prompt": "sure", "accepted": ["pewny", "pewien"] } },
+    { "type": "translate_ba", "conceptKey": "verb.like", "payload": { "prompt": "like", "accepted": ["lubić"] } },
+    { "type": "translate_ba", "conceptKey": "verb.hate", "payload": { "prompt": "hate", "accepted": ["nienawidzić"] } },
+    { "type": "translate_ba", "conceptKey": "word.type", "payload": { "prompt": "type", "accepted": ["rodzaj", "typ"] } },
+    { "type": "translate_ba", "conceptKey": "music.concert", "payload": { "prompt": "concert", "accepted": ["koncert"] } },
+    { "type": "translate_ba", "conceptKey": "say.great-idea", "payload": { "prompt": "Great idea!", "accepted": ["Świetny pomysł!"] } },
+    { "type": "translate_ba", "conceptKey": "say.i-like-it", "payload": { "prompt": "I like it!", "accepted": ["Podoba mi się!"] } },
+    { "type": "translate_ba", "conceptKey": "say.i-hate-it", "payload": { "prompt": "I hate it!", "accepted": ["Nie znoszę tego!"] } },
+    { "type": "translate_ba", "conceptKey": "say.im-not-sure", "payload": { "prompt": "I'm not sure.", "accepted": ["Nie jestem pewien."] } },
     {
-      "type": "translate_ab",
-      "conceptKey": "say.great-idea",
-      "payload": { "prompt": "To świetny pomysł!", "accepted": ["That's a great idea!", "That's a great idea"], "options": ["That's a great idea!", "That's an awful idea!", "I'm not sure.", "Well, OK, then."] }
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — słówka.",
+        "pairs": [
+          { "a": "pomysł", "b": "idea" },
+          { "a": "świetny", "b": "great" },
+          { "a": "okropny", "b": "awful" },
+          { "a": "rodzaj", "b": "type" },
+          { "a": "koncert", "b": "concert" }
+        ]
+      }
     },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.awful-idea",
-      "payload": { "prompt": "To okropny pomysł!", "accepted": ["That's an awful idea!", "That's an awful idea"], "options": ["That's an awful idea!", "That's a great idea!", "I like it!", "I'm not sure."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.i-like-it",
-      "payload": { "prompt": "Podoba mi się!", "accepted": ["I like it!", "I like it"], "options": ["I like it!", "I hate it!", "I'm not sure.", "Well, OK, then."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.i-hate-it",
-      "payload": { "prompt": "Nie znoszę tego!", "accepted": ["I hate it!", "I hate it"], "options": ["I hate it!", "I like it!", "That's a great idea!", "I'm not sure."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.im-not-sure",
-      "payload": { "prompt": "Nie jestem pewien.", "accepted": ["I'm not sure.", "I'm not sure"], "options": ["I'm not sure.", "Well, OK, then.", "I like it!", "That's an awful idea!"] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.well-ok-then",
-      "payload": { "prompt": "No dobrze, niech będzie.", "accepted": ["Well, OK, then.", "Well, OK, then", "Well OK then."], "options": ["Well, OK, then.", "I'm not sure.", "I hate it!", "That's a great idea!"] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.how-about",
-      "payload": { "prompt": "Co powiesz na zielony T-shirt?", "accepted": ["How about a green T-shirt?", "How about a green T-shirt"], "options": ["How about a green T-shirt?", "We all like the actors.", "It's our favourite type of music.", "She isn't my favourite singer."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.we-all-like",
-      "payload": { "prompt": "Wszyscy lubimy tych aktorów.", "accepted": ["We all like the actors.", "We all like the actors"], "options": ["We all like the actors.", "How about a green T-shirt?", "She isn't my favourite singer.", "It's our favourite type of music."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.not-my-favourite",
-      "payload": { "prompt": "Ona nie jest moją ulubioną piosenkarką.", "accepted": ["She isn't my favourite singer.", "She isn't my favourite singer"], "options": ["She isn't my favourite singer.", "We all like the actors.", "It's our favourite type of music.", "How about a green T-shirt?"] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.favourite-music-type",
-      "payload": { "prompt": "To nasz ulubiony rodzaj muzyki.", "accepted": ["It's our favourite type of music.", "It's our favourite type of music"], "options": ["It's our favourite type of music.", "She isn't my favourite singer.", "We all like the actors.", "That's a great idea!"] }
-    },
-    { "type": "translate_ba", "conceptKey": "say.great-idea", "payload": { "prompt": "That's a great idea!", "accepted": ["To świetny pomysł!", "To świetny pomysł"] } },
-    { "type": "translate_ba", "conceptKey": "say.awful-idea", "payload": { "prompt": "That's an awful idea!", "accepted": ["To okropny pomysł!", "To okropny pomysł"] } },
-    { "type": "translate_ba", "conceptKey": "say.i-like-it", "payload": { "prompt": "I like it!", "accepted": ["Podoba mi się!", "Podoba mi się"] } },
-    { "type": "translate_ba", "conceptKey": "say.i-hate-it", "payload": { "prompt": "I hate it!", "accepted": ["Nie znoszę tego!", "Nie znoszę tego"] } },
-    { "type": "translate_ba", "conceptKey": "say.im-not-sure", "payload": { "prompt": "I'm not sure.", "accepted": ["Nie jestem pewien.", "Nie jestem pewien"] } },
-    { "type": "translate_ba", "conceptKey": "say.well-ok-then", "payload": { "prompt": "Well, OK, then.", "accepted": ["No dobrze, niech będzie.", "No dobrze, niech będzie"] } },
     {
       "type": "match_pairs",
       "points": 20,
       "payload": {
         "instruction": "Połącz w pary — podoba się czy nie.",
         "pairs": [
-          { "a": "To świetny pomysł!", "b": "That's a great idea!" },
-          { "a": "To okropny pomysł!", "b": "That's an awful idea!" },
+          { "a": "Świetny pomysł!", "b": "Great idea!" },
           { "a": "Podoba mi się!", "b": "I like it!" },
-          { "a": "Nie znoszę tego!", "b": "I hate it!" }
+          { "a": "Nie znoszę tego!", "b": "I hate it!" },
+          { "a": "Nie jestem pewien.", "b": "I'm not sure." }
         ]
       }
     },
     {
-      "type": "match_pairs",
+      "type": "listen_match",
       "points": 20,
       "payload": {
-        "instruction": "Połącz w pary — wspólna decyzja.",
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
         "pairs": [
-          { "a": "Nie jestem pewien.", "b": "I'm not sure." },
-          { "a": "No dobrze, niech będzie.", "b": "Well, OK, then." },
-          { "a": "Wszyscy lubimy tych aktorów.", "b": "We all like the actors." },
-          { "a": "To nasz ulubiony rodzaj muzyki.", "b": "It's our favourite type of music." }
+          { "a": "pomysł", "b": "idea" },
+          { "a": "świetny", "b": "great" },
+          { "a": "okropny", "b": "awful" },
+          { "a": "lubić", "b": "like" },
+          { "a": "nienawidzić", "b": "hate" }
         ]
       }
     },
@@ -115,69 +101,84 @@
         "instruction": "Posłuchaj i dopasuj zwrot.",
         "lang": "en-GB",
         "pairs": [
-          { "a": "To świetny pomysł!", "b": "That's a great idea!" },
-          { "a": "To okropny pomysł!", "b": "That's an awful idea!" },
+          { "a": "Świetny pomysł!", "b": "Great idea!" },
           { "a": "Podoba mi się!", "b": "I like it!" },
-          { "a": "Nie znoszę tego!", "b": "I hate it!" }
+          { "a": "Nie znoszę tego!", "b": "I hate it!" },
+          { "a": "Nie jestem pewien.", "b": "I'm not sure." }
         ]
       }
     },
-    {
-      "type": "listen_match",
-      "points": 20,
-      "payload": {
-        "instruction": "Posłuchaj i dopasuj zwrot.",
-        "lang": "en-GB",
-        "pairs": [
-          { "a": "Nie jestem pewien.", "b": "I'm not sure." },
-          { "a": "No dobrze, niech będzie.", "b": "Well, OK, then." },
-          { "a": "Co powiesz na zielony T-shirt?", "b": "How about a green T-shirt?" }
-        ]
-      }
-    },
-    { "type": "listening", "conceptKey": "say.great-idea", "points": 15, "payload": { "speak": "That's a great idea!", "lang": "en-GB", "accepted": ["That's a great idea!", "That's a great idea"] } },
-    { "type": "listening", "conceptKey": "say.i-like-it", "points": 15, "payload": { "speak": "I like it!", "lang": "en-GB", "accepted": ["I like it!", "I like it"] } },
-    { "type": "listening", "conceptKey": "say.im-not-sure", "points": 15, "payload": { "speak": "I'm not sure.", "lang": "en-GB", "accepted": ["I'm not sure.", "I'm not sure"] } },
-    { "type": "listening", "conceptKey": "say.well-ok-then", "points": 15, "payload": { "speak": "Well, OK, then.", "lang": "en-GB", "accepted": ["Well, OK, then.", "Well, OK, then", "Well OK then."] } },
+    { "type": "listening", "conceptKey": "word.idea", "points": 15, "payload": { "speak": "idea", "lang": "en-GB", "accepted": ["idea"] } },
+    { "type": "listening", "conceptKey": "adj.great", "points": 15, "payload": { "speak": "great", "lang": "en-GB", "accepted": ["great"] } },
+    { "type": "listening", "conceptKey": "adj.awful", "points": 15, "payload": { "speak": "awful", "lang": "en-GB", "accepted": ["awful"] } },
+    { "type": "listening", "conceptKey": "adj.sure", "points": 15, "payload": { "speak": "sure", "lang": "en-GB", "accepted": ["sure"] } },
+    { "type": "listening", "conceptKey": "verb.like", "points": 15, "payload": { "speak": "like", "lang": "en-GB", "accepted": ["like"] } },
+    { "type": "listening", "conceptKey": "verb.hate", "points": 15, "payload": { "speak": "hate", "lang": "en-GB", "accepted": ["hate"] } },
+    { "type": "listening", "conceptKey": "word.type", "points": 15, "payload": { "speak": "type", "lang": "en-GB", "accepted": ["type"] } },
+    { "type": "listening", "conceptKey": "music.concert", "points": 15, "payload": { "speak": "concert", "lang": "en-GB", "accepted": ["concert"] } },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "say.how-about",
-      "payload": { "sentence": "A: {{blank}} B: That's a great idea! I like it!", "options": ["How about a green T-shirt?", "I hate it!", "Well, OK, then.", "I'm not sure."], "answer": "How about a green T-shirt?", "translation": "A: Co powiesz na zielony T-shirt? B: To świetny pomysł! Podoba mi się!" }
+      "conceptKey": "word.idea",
+      "payload": { "sentence": "Pizza? That's a great {{blank}}!", "options": ["idea", "concert", "type", "film"], "answer": "idea", "translation": "Pizza? To świetny pomysł!" }
     },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "say.im-not-sure",
-      "payload": { "sentence": "A: How about pizza? B: {{blank}} How about Chinese?", "options": ["I'm not sure.", "That's a great idea!", "I like it!", "Well, OK, then."], "answer": "I'm not sure.", "translation": "A: Co powiesz na pizzę? B: Nie jestem pewien. Może chińszczyzna?" }
+      "conceptKey": "adj.great",
+      "payload": { "sentence": "I like it! It's a {{blank}} film.", "options": ["great", "awful", "sure", "wet"], "answer": "great", "translation": "Podoba mi się! To świetny film." }
     },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "say.well-ok-then",
-      "payload": { "sentence": "A: It's Lucy's day, and you all like pizza. B: {{blank}}", "options": ["Well, OK, then.", "I hate it!", "That's an awful idea!", "I'm not sure."], "answer": "Well, OK, then.", "translation": "A: To dzień Lucy, a wy wszyscy lubicie pizzę. B: No dobrze, niech będzie." }
+      "conceptKey": "adj.awful",
+      "payload": { "sentence": "Ugh! That's an {{blank}} idea!", "options": ["awful", "great", "sure", "cool"], "answer": "awful", "translation": "Fuj! To okropny pomysł!" }
     },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "say.we-all-like",
-      "payload": { "sentence": "A: How about My Fantastic Friend? B: I'm not sure. C: But {{blank}}", "options": ["we all like the actors.", "I hate it!", "Well, OK, then.", "That's an awful idea!"], "answer": "we all like the actors.", "translation": "A: Co powiecie na „My Fantastic Friend”? B: Nie jestem pewien. C: Ale wszyscy lubimy tych aktorów." }
+      "conceptKey": "adj.sure",
+      "payload": { "sentence": "Are you {{blank}}? This T-shirt is very small.", "options": ["sure", "awful", "great", "type"], "answer": "sure", "translation": "Jesteś pewny? Ten T-shirt jest bardzo mały." }
     },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "say.not-my-favourite",
-      "payload": { "sentence": "I'm not sure. {{blank}} How about the Ed Sheeran concert?", "options": ["She isn't my favourite singer.", "I like it!", "Well, OK, then.", "We all like the actors."], "answer": "She isn't my favourite singer.", "translation": "Nie jestem pewien. Ona nie jest moją ulubioną piosenkarką. Może koncert Eda Sheerana?" }
+      "conceptKey": "verb.like",
+      "payload": { "sentence": "We all {{blank}} pizza. Yummy!", "options": ["like", "hate", "are", "sure"], "answer": "like", "translation": "Wszyscy lubimy pizzę. Pycha!" }
     },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "say.favourite-music-type",
-      "payload": { "sentence": "And {{blank}}", "options": ["it's our favourite type of music.", "I hate it!", "I'm not sure.", "That's an awful idea!"], "answer": "it's our favourite type of music.", "translation": "A to nasz ulubiony rodzaj muzyki." }
+      "conceptKey": "verb.hate",
+      "payload": { "sentence": "Yuk! I {{blank}} this music.", "options": ["hate", "like", "am", "type"], "answer": "hate", "translation": "Fuj! Nienawidzę tej muzyki." }
     },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "say.awful-idea",
-      "payload": { "sentence": "Ugh! {{blank}}", "options": ["That's an awful idea!", "That's a great idea!", "I like it!", "Well, OK, then."], "answer": "That's an awful idea!", "translation": "Fuj! To okropny pomysł!" }
+      "conceptKey": "word.type",
+      "payload": { "sentence": "Rock is our favourite {{blank}} of music.", "options": ["type", "idea", "concert", "singer"], "answer": "type", "translation": "Rock to nasz ulubiony rodzaj muzyki." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "music.concert",
+      "payload": { "sentence": "My favourite singer is at the {{blank}}.", "options": ["concert", "idea", "type", "size"], "answer": "concert", "translation": "Mój ulubiony piosenkarz jest na koncercie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.great-idea",
+      "payload": { "sentence": "A: How about a pizza? B: Great {{blank}}! I like pizza.", "options": ["idea", "type", "concert", "question"], "answer": "idea", "translation": "A: Co powiesz na pizzę? B: Świetny pomysł! Lubię pizzę." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.i-like-it",
+      "payload": { "sentence": "This hoodie is cool. I {{blank}} it!", "options": ["like", "hate", "am", "is"], "answer": "like", "translation": "Ta bluza jest fajna. Podoba mi się!" }
     },
     {
       "type": "fill_blank_choice",
       "conceptKey": "say.i-hate-it",
-      "payload": { "sentence": "No, {{blank}} I want Chinese!", "options": ["I hate pizza!", "I like pizza!", "I'm not sure pizza.", "Well, OK, pizza."], "answer": "I hate pizza!", "translation": "Nie, nie znoszę pizzy! Chcę chińszczyznę!" }
+      "payload": { "sentence": "This film is awful. I {{blank}} it!", "options": ["hate", "like", "am", "is"], "answer": "hate", "translation": "Ten film jest okropny. Nie znoszę go!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.im-not-sure",
+      "payload": { "sentence": "A: Is it a good film? B: I'm not {{blank}}.", "options": ["sure", "great", "awful", "idea"], "answer": "sure", "translation": "A: Czy to dobry film? B: Nie jestem pewien." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "How {{blank}} a green T-shirt?", "options": ["about", "are", "from", "old"], "answer": "about", "translation": "Co powiesz na zielony T-shirt?" }
     },
     {
       "type": "fill_blank_choice",
@@ -185,23 +186,20 @@
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "A: Is that your favourite singer? B: No, {{blank}}.", "options": ["she isn't", "she is", "they aren't", "isn't she"], "answer": "she isn't", "translation": "A: Czy to twoja ulubiona piosenkarka? B: Nie, nie jest." }
+      "payload": { "sentence": "A: Is that your favourite singer? B: No, she {{blank}}.", "options": ["isn't", "is", "aren't", "am"], "answer": "isn't", "translation": "A: Czy to twoja ulubiona piosenkarka? B: Nie, nie jest." }
     },
     {
       "type": "sentence_order",
-      "conceptKey": "say.great-idea",
       "points": 15,
       "payload": { "prompt": "To świetny pomysł!", "tokens": ["That's", "a", "great", "idea", "!"], "solution": ["That's", "a", "great", "idea", "!"] }
     },
     {
       "type": "sentence_order",
-      "conceptKey": "say.how-about",
       "points": 15,
       "payload": { "prompt": "Co powiesz na zielony T-shirt?", "tokens": ["How", "about", "a", "green", "T-shirt", "?"], "solution": ["How", "about", "a", "green", "T-shirt", "?"] }
     },
     {
       "type": "sentence_order",
-      "conceptKey": "say.im-not-sure",
       "points": 15,
       "payload": { "prompt": "Nie jestem pewien.", "tokens": ["I'm", "not", "sure", "."], "solution": ["I'm", "not", "sure", "."] }
     }

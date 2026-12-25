@@ -15,7 +15,7 @@
   },
   "concepts": [
     { "key": "clothes.boots", "image": "2026/ubranie-boots.svg", "tags": ["👢"], "terms": { "pl": [{ "text": "kozaki", "pos": "noun" }, { "text": "buty zimowe", "pos": "noun", "isPrimary": false }], "en": [{ "text": "boots", "pos": "noun", "ipa": "/buːts/" }] } },
-    { "key": "clothes.hoodie", "image": "2026/ubranie-hoodie.svg", "tags": ["🥼"], "terms": { "pl": [{ "text": "bluza z kapturem", "pos": "noun" }], "en": [{ "text": "hoodie", "pos": "noun", "ipa": "/ˈhʊdi/" }] } },
+    { "key": "clothes.hoodie", "image": "2026/ubranie-hoodie.svg", "tags": ["🥼"], "terms": { "pl": [{ "text": "bluza z kapturem", "pos": "noun" }, { "text": "bluza", "pos": "noun", "isPrimary": false }], "en": [{ "text": "hoodie", "pos": "noun", "ipa": "/ˈhʊdi/" }] } },
     { "key": "clothes.jumper", "image": "2026/ubranie-jumper.svg", "tags": ["🧶"], "terms": { "pl": [{ "text": "sweter", "pos": "noun" }], "en": [{ "text": "jumper", "pos": "noun", "ipa": "/ˈdʒʌmpə/" }] } },
     { "key": "clothes.trainers", "image": "2026/ubranie-trainers.svg", "tags": ["👟"], "terms": { "pl": [{ "text": "buty sportowe", "pos": "noun" }, { "text": "trampki", "pos": "noun", "isPrimary": false }], "en": [{ "text": "trainers", "pos": "noun", "ipa": "/ˈtreɪnəz/" }] } },
     { "key": "clothes.trousers", "image": "2026/ubranie-trousers.svg", "tags": ["🩳"], "terms": { "pl": [{ "text": "spodnie", "pos": "noun" }], "en": [{ "text": "trousers", "pos": "noun", "ipa": "/ˈtraʊzəz/" }] } },
@@ -28,15 +28,15 @@
     { "key": "adj.cool", "tags": ["😎"], "terms": { "pl": [{ "text": "fajny", "pos": "adjective" }], "en": [{ "text": "cool", "pos": "adjective", "ipa": "/kuːl/" }] } }
   ],
   "exercises": [
-    { "type": "translate_ab", "conceptKey": "clothes.hoodie", "payload": { "prompt": "bluza z kapturem", "accepted": ["hoodie", "a hoodie"] } },
-    { "type": "translate_ab", "conceptKey": "clothes.jumper", "payload": { "prompt": "sweter", "accepted": ["jumper", "a jumper"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.hoodie", "payload": { "prompt": "bluza z kapturem", "accepted": ["hoodie"] } },
+    { "type": "translate_ab", "conceptKey": "clothes.jumper", "payload": { "prompt": "sweter", "accepted": ["jumper"] } },
     { "type": "translate_ab", "conceptKey": "clothes.trainers", "payload": { "prompt": "buty sportowe", "accepted": ["trainers"] } },
     { "type": "translate_ab", "conceptKey": "clothes.trousers", "payload": { "prompt": "spodnie", "accepted": ["trousers"] } },
     { "type": "translate_ab", "conceptKey": "clothes.boots", "payload": { "prompt": "kozaki", "accepted": ["boots"] } },
-    { "type": "translate_ab", "conceptKey": "thing.backpack", "payload": { "prompt": "plecak", "accepted": ["backpack", "a backpack"] } },
+    { "type": "translate_ab", "conceptKey": "thing.backpack", "payload": { "prompt": "plecak", "accepted": ["backpack"] } },
     { "type": "translate_ab", "conceptKey": "thing.headphones", "payload": { "prompt": "słuchawki", "accepted": ["headphones"] } },
-    { "type": "translate_ab", "conceptKey": "thing.smartphone", "payload": { "prompt": "smartfon", "accepted": ["smartphone", "a smartphone"] } },
-    { "type": "translate_ab", "conceptKey": "thing.mountain-bike", "payload": { "prompt": "rower górski", "accepted": ["mountain bike", "a mountain bike"] } },
+    { "type": "translate_ab", "conceptKey": "thing.smartphone", "payload": { "prompt": "smartfon", "accepted": ["smartphone"] } },
+    { "type": "translate_ab", "conceptKey": "thing.mountain-bike", "payload": { "prompt": "rower górski", "accepted": ["mountain bike"] } },
     { "type": "translate_ab", "conceptKey": "adj.boring", "payload": { "prompt": "nudny", "accepted": ["boring"] } },
     { "type": "translate_ab", "conceptKey": "adj.cool", "payload": { "prompt": "fajny", "accepted": ["cool"] } },
     {
@@ -70,7 +70,7 @@
     {
       "type": "fill_blank_choice",
       "conceptKey": "thing.games-console",
-      "payload": { "sentence": "Not clothes: {{blank}}.", "options": ["games console", "jumper", "skirt", "hoodie"], "answer": "games console", "translation": "Nie jest ubraniem: konsola do gier." }
+      "payload": { "sentence": "I play computer games on my games {{blank}}.", "options": ["console", "jumper", "skirt", "hoodie"], "answer": "console", "translation": "Gram w gry komputerowe na konsoli." }
     },
     {
       "type": "fill_blank_choice",
@@ -78,7 +78,7 @@
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "Not a gadget: {{blank}}.", "options": ["mountain bike", "smartphone", "tablet", "games console"], "answer": "mountain bike", "translation": "Nie jest gadżetem elektronicznym: rower górski." }
+      "payload": { "sentence": "Not a gadget: {{blank}}.", "options": ["backpack", "smartphone", "tablet", "headphones"], "answer": "backpack", "translation": "Nie jest gadżetem elektronicznym: plecak." }
     },
     {
       "type": "fill_blank_choice",
@@ -130,15 +130,15 @@
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "A: What's your name? B: {{blank}}", "options": ["I'm Chris.", "His name is Chris.", "Nice to meet you.", "From the USA."], "answer": "I'm Chris.", "translation": "A: Jak masz na imię? B: Jestem Chris." }
+      "payload": { "sentence": "A: What's your name? B: {{blank}} Chris.", "options": ["I'm", "You're", "Am", "Me"], "answer": "I'm", "translation": "A: Jak masz na imię? B: Jestem Chris." }
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "A: Dad, this is my friend, Tina. B: Hi, Tina. {{blank}}", "options": ["Nice to meet you.", "You're right.", "I'm Chris.", "From the USA."], "answer": "Nice to meet you.", "translation": "A: Tato, to moja przyjaciółka Tina. B: Cześć, Tina. Miło cię poznać." }
+      "payload": { "sentence": "A: Dad, this is my friend, Tina. B: Hi, Tina. Nice to {{blank}} you.", "options": ["meet", "be", "open", "wear"], "answer": "meet", "translation": "A: Tato, to moja przyjaciółka Tina. B: Cześć, Tina. Miło cię poznać." }
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "A: What's your favourite sport? B: {{blank}}", "options": ["Football.", "It's my skateboard.", "I'm Chris.", "From the USA."], "answer": "Football.", "translation": "A: Jaki jest twój ulubiony sport? B: Piłka nożna." }
+      "payload": { "sentence": "A: What's your favourite sport? B: {{blank}}.", "options": ["Football", "Rock", "Pizza", "Red"], "answer": "Football", "translation": "A: Jaki jest twój ulubiony sport? B: Piłka nożna." }
     },
     {
       "type": "fill_blank_choice",
@@ -147,7 +147,7 @@
     {
       "type": "fill_blank_choice",
       "conceptKey": "thing.mountain-bike",
-      "payload": { "sentence": "Harper's favourite things are her {{blank}} and her yellow backpack.", "options": ["mountain bike", "games console", "headphones", "comic book"], "answer": "mountain bike", "translation": "Ulubione rzeczy Harper to jej rower górski i żółty plecak." }
+      "payload": { "sentence": "Harper's favourite things are her mountain {{blank}} and her yellow backpack.", "options": ["bike", "console", "headphones", "book"], "answer": "bike", "translation": "Ulubione rzeczy Harper to jej rower górski i żółty plecak." }
     },
     {
       "type": "fill_blank_choice",

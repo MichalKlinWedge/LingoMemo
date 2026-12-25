@@ -29,15 +29,15 @@
     { "key": "adj.wet", "tags": ["💧"], "terms": { "pl": [{ "text": "mokry", "pos": "adjective" }], "en": [{ "text": "wet", "pos": "adjective", "ipa": "/wet/" }] } }
   ],
   "exercises": [
-    { "type": "translate_ab", "conceptKey": "thing.backpack", "payload": { "prompt": "plecak", "accepted": ["backpack", "a backpack"] } },
+    { "type": "translate_ab", "conceptKey": "thing.backpack", "payload": { "prompt": "plecak", "accepted": ["backpack"] } },
     { "type": "translate_ab", "conceptKey": "thing.headphones", "payload": { "prompt": "słuchawki", "accepted": ["headphones"] } },
     { "type": "translate_ab", "conceptKey": "thing.keys", "payload": { "prompt": "klucze", "accepted": ["keys"] } },
-    { "type": "translate_ab", "conceptKey": "thing.mountain-bike", "payload": { "prompt": "rower górski", "accepted": ["mountain bike", "a mountain bike"] } },
-    { "type": "translate_ab", "conceptKey": "thing.smartphone", "payload": { "prompt": "smartfon", "accepted": ["smartphone", "a smartphone"] } },
-    { "type": "translate_ab", "conceptKey": "thing.tablet", "payload": { "prompt": "tablet", "accepted": ["tablet", "a tablet"] } },
-    { "type": "translate_ab", "conceptKey": "thing.button", "payload": { "prompt": "guzik", "accepted": ["button", "a button"] } },
-    { "type": "translate_ab", "conceptKey": "thing.pocket", "payload": { "prompt": "kieszeń", "accepted": ["pocket", "a pocket"] } },
-    { "type": "translate_ab", "conceptKey": "thing.gadget", "payload": { "prompt": "gadżet", "accepted": ["gadget", "a gadget"] } },
+    { "type": "translate_ab", "conceptKey": "thing.mountain-bike", "payload": { "prompt": "rower górski", "accepted": ["mountain bike"] } },
+    { "type": "translate_ab", "conceptKey": "thing.smartphone", "payload": { "prompt": "smartfon", "accepted": ["smartphone"] } },
+    { "type": "translate_ab", "conceptKey": "thing.tablet", "payload": { "prompt": "tablet", "accepted": ["tablet"] } },
+    { "type": "translate_ab", "conceptKey": "thing.button", "payload": { "prompt": "guzik", "accepted": ["button"] } },
+    { "type": "translate_ab", "conceptKey": "thing.pocket", "payload": { "prompt": "kieszeń", "accepted": ["pocket"] } },
+    { "type": "translate_ab", "conceptKey": "thing.gadget", "payload": { "prompt": "gadżet", "accepted": ["gadget"] } },
     { "type": "translate_ab", "conceptKey": "adj.cold", "payload": { "prompt": "zimny", "accepted": ["cold"] } },
     { "type": "translate_ab", "conceptKey": "adj.warm", "payload": { "prompt": "ciepły", "accepted": ["warm"] } },
     { "type": "translate_ab", "conceptKey": "adj.dry", "payload": { "prompt": "suchy", "accepted": ["dry"] } },
@@ -141,7 +141,7 @@
     {
       "type": "fill_blank_choice",
       "conceptKey": "thing.mountain-bike",
-      "payload": { "sentence": "Harper's favourite things are her {{blank}} and her yellow backpack.", "options": ["mountain bike", "mountain bikes", "bike mountain", "mountains bike"], "answer": "mountain bike", "translation": "Ulubione rzeczy Harper to jej rower górski i żółty plecak." }
+      "payload": { "sentence": "Harper's favourite things are her mountain {{blank}} and her yellow backpack.", "options": ["bike", "pocket", "button", "keys"], "answer": "bike", "translation": "Ulubione rzeczy Harper to jej rower górski i żółty plecak." }
     },
     {
       "type": "fill_blank_choice",
