@@ -14,51 +14,55 @@
     "isPublished": true
   },
   "concepts": [
-    { "key": "place.at-home", "tags": ["🏠"], "terms": { "pl": [{ "text": "w domu", "pos": "phrase" }], "en": [{ "text": "at home", "pos": "phrase", "ipa": "/ət ˈhəʊm/" }] } },
-    { "key": "place.at-school", "tags": ["🏫"], "terms": { "pl": [{ "text": "w szkole", "pos": "phrase" }], "en": [{ "text": "at school", "pos": "phrase", "ipa": "/ət ˈskuːl/" }] } },
-    { "key": "place.at-a-party", "tags": ["🎈"], "terms": { "pl": [{ "text": "na przyjęciu", "pos": "phrase" }], "en": [{ "text": "at a party", "pos": "phrase", "ipa": "/ət ə ˈpɑːti/" }] } },
-    { "key": "place.in-the-garden", "tags": ["🌳"], "terms": { "pl": [{ "text": "w ogrodzie", "pos": "phrase" }], "en": [{ "text": "in the garden", "pos": "phrase", "ipa": "/ɪn ðə ˈgɑːdn/" }] } },
-    { "key": "place.in-the-park", "tags": ["🌲"], "terms": { "pl": [{ "text": "w parku", "pos": "phrase" }], "en": [{ "text": "in the park", "pos": "phrase", "ipa": "/ɪn ðə ˈpɑːk/" }] } },
-    { "key": "place.on-holiday", "tags": ["🏖️"], "terms": { "pl": [{ "text": "na wakacjach", "pos": "phrase" }], "en": [{ "text": "on holiday", "pos": "phrase", "ipa": "/ɒn ˈhɒlədeɪ/" }] } },
+    { "key": "place.at-home", "tags": ["🏠"], "terms": { "pl": [{ "text": "dom", "pos": "noun" }], "en": [{ "text": "home", "pos": "noun", "ipa": "/həʊm/" }] } },
+    { "key": "place.at-school", "tags": ["🏫"], "terms": { "pl": [{ "text": "szkoła", "pos": "noun" }], "en": [{ "text": "school", "pos": "noun", "ipa": "/skuːl/" }] } },
+    { "key": "place.at-a-party", "tags": ["🎈"], "terms": { "pl": [{ "text": "przyjęcie", "pos": "noun" }, { "text": "impreza", "pos": "noun", "isPrimary": false }], "en": [{ "text": "party", "pos": "noun", "ipa": "/ˈpɑːti/" }] } },
+    { "key": "home.garden", "image": "2026/dom-garden.svg", "tags": ["🌷"], "terms": { "pl": [{ "text": "ogród", "pos": "noun" }], "en": [{ "text": "garden", "pos": "noun", "ipa": "/ˈgɑːdn/" }] } },
+    { "key": "place.in-the-park", "tags": ["🌲"], "terms": { "pl": [{ "text": "park", "pos": "noun" }], "en": [{ "text": "park", "pos": "noun", "ipa": "/pɑːk/" }] } },
+    { "key": "place.on-holiday", "tags": ["🏖️"], "terms": { "pl": [{ "text": "wakacje", "pos": "noun" }], "en": [{ "text": "holiday", "pos": "noun", "ipa": "/ˈhɒlədeɪ/" }] } },
     { "key": "adj.favourite", "tags": ["⭐"], "terms": { "pl": [{ "text": "ulubiony", "pos": "adjective" }], "en": [{ "text": "favourite", "pos": "adjective", "ipa": "/ˈfeɪvərət/" }] } },
-    { "key": "family.great-grandmother", "tags": ["👵"], "terms": { "pl": [{ "text": "prababcia", "pos": "noun" }], "en": [{ "text": "great-grandmother", "pos": "noun", "ipa": "/ˈgreɪt ˈgrænmʌðə/" }] } },
     { "key": "adv.near", "tags": ["📍"], "terms": { "pl": [{ "text": "blisko", "pos": "adverb" }], "en": [{ "text": "near", "pos": "adverb", "ipa": "/nɪə/" }] } },
-    { "key": "adv.too", "tags": ["➕"], "terms": { "pl": [{ "text": "też", "pos": "adverb" }], "en": [{ "text": "too", "pos": "adverb", "ipa": "/tuː/" }] } },
-    { "key": "adj.interesting", "tags": ["🤔"], "terms": { "pl": [{ "text": "interesujący", "pos": "adjective" }], "en": [{ "text": "interesting", "pos": "adjective", "ipa": "/ˈɪntrəstɪŋ/" }] } },
+    { "key": "adv.too", "tags": ["➕"], "terms": { "pl": [{ "text": "też", "pos": "adverb" }, { "text": "także", "pos": "adverb", "isPrimary": false }], "en": [{ "text": "too", "pos": "adverb", "ipa": "/tuː/" }] } },
+    { "key": "adj.interesting", "tags": ["🤔"], "terms": { "pl": [{ "text": "interesujący", "pos": "adjective" }, { "text": "ciekawy", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "interesting", "pos": "adjective", "ipa": "/ˈɪntrəstɪŋ/" }] } },
     { "key": "verb.spell", "tags": ["🔤"], "terms": { "pl": [{ "text": "literować", "pos": "verb" }], "en": [{ "text": "spell", "pos": "verb", "ipa": "/spel/" }] } },
-    { "key": "event.friendship-day", "tags": ["🫶"], "terms": { "pl": [{ "text": "Międzynarodowy Dzień Przyjaźni", "pos": "noun" }], "en": [{ "text": "International Friendship Day", "pos": "noun" }] } }
+    { "key": "event.friendship-day", "tags": ["🫶"], "terms": { "pl": [{ "text": "przyjaźń", "pos": "noun" }], "en": [{ "text": "friendship", "pos": "noun", "ipa": "/ˈfrendʃɪp/" }] } }
   ],
   "exercises": [
-    { "type": "translate_ab", "conceptKey": "place.at-home", "payload": { "prompt": "w domu", "accepted": ["at home"] } },
-    { "type": "translate_ab", "conceptKey": "place.at-school", "payload": { "prompt": "w szkole", "accepted": ["at school"] } },
-    { "type": "translate_ab", "conceptKey": "place.at-a-party", "payload": { "prompt": "na przyjęciu", "accepted": ["at a party"] } },
-    { "type": "translate_ab", "conceptKey": "place.in-the-garden", "payload": { "prompt": "w ogrodzie", "accepted": ["in the garden"] } },
-    { "type": "translate_ab", "conceptKey": "place.in-the-park", "payload": { "prompt": "w parku", "accepted": ["in the park"] } },
-    { "type": "translate_ab", "conceptKey": "place.on-holiday", "payload": { "prompt": "na wakacjach", "accepted": ["on holiday"] } },
+    { "type": "translate_ab", "conceptKey": "place.at-home", "payload": { "prompt": "dom", "accepted": ["home"] } },
+    { "type": "translate_ab", "conceptKey": "place.at-school", "payload": { "prompt": "szkoła", "accepted": ["school"] } },
+    { "type": "translate_ab", "conceptKey": "place.at-a-party", "payload": { "prompt": "przyjęcie", "accepted": ["party"] } },
+    { "type": "translate_ab", "conceptKey": "home.garden", "payload": { "prompt": "ogród", "accepted": ["garden"] } },
+    { "type": "translate_ab", "conceptKey": "place.in-the-park", "payload": { "prompt": "park", "accepted": ["park"] } },
+    { "type": "translate_ab", "conceptKey": "place.on-holiday", "payload": { "prompt": "wakacje", "accepted": ["holiday"] } },
     { "type": "translate_ab", "conceptKey": "adj.favourite", "payload": { "prompt": "ulubiony", "accepted": ["favourite", "favorite"] } },
-    { "type": "translate_ab", "conceptKey": "family.great-grandmother", "payload": { "prompt": "prababcia", "accepted": ["great-grandmother", "great grandmother"] } },
     { "type": "translate_ab", "conceptKey": "adv.near", "payload": { "prompt": "blisko", "accepted": ["near"] } },
     { "type": "translate_ab", "conceptKey": "adv.too", "payload": { "prompt": "też", "accepted": ["too"] } },
     { "type": "translate_ab", "conceptKey": "adj.interesting", "payload": { "prompt": "interesujący", "accepted": ["interesting"] } },
-    { "type": "translate_ab", "conceptKey": "verb.spell", "payload": { "prompt": "literować", "accepted": ["spell", "to spell"] } },
-    { "type": "translate_ab", "conceptKey": "event.friendship-day", "payload": { "prompt": "Międzynarodowy Dzień Przyjaźni", "accepted": ["International Friendship Day"] } },
-    { "type": "translate_ba", "conceptKey": "place.on-holiday", "payload": { "prompt": "on holiday", "accepted": ["na wakacjach"] } },
-    { "type": "translate_ba", "conceptKey": "place.in-the-garden", "payload": { "prompt": "in the garden", "accepted": ["w ogrodzie"] } },
+    { "type": "translate_ab", "conceptKey": "verb.spell", "payload": { "prompt": "literować", "accepted": ["spell"] } },
+    { "type": "translate_ab", "conceptKey": "event.friendship-day", "payload": { "prompt": "przyjaźń", "accepted": ["friendship"] } },
+    { "type": "translate_ba", "conceptKey": "place.at-home", "payload": { "prompt": "home", "accepted": ["dom"] } },
+    { "type": "translate_ba", "conceptKey": "place.at-school", "payload": { "prompt": "school", "accepted": ["szkoła"] } },
+    { "type": "translate_ba", "conceptKey": "place.at-a-party", "payload": { "prompt": "party", "accepted": ["przyjęcie", "impreza"] } },
+    { "type": "translate_ba", "conceptKey": "home.garden", "payload": { "prompt": "garden", "accepted": ["ogród"] } },
+    { "type": "translate_ba", "conceptKey": "place.in-the-park", "payload": { "prompt": "park", "accepted": ["park"] } },
+    { "type": "translate_ba", "conceptKey": "place.on-holiday", "payload": { "prompt": "holiday", "accepted": ["wakacje"] } },
     { "type": "translate_ba", "conceptKey": "adj.favourite", "payload": { "prompt": "favourite", "accepted": ["ulubiony"] } },
-    { "type": "translate_ba", "conceptKey": "family.great-grandmother", "payload": { "prompt": "great-grandmother", "accepted": ["prababcia"] } },
-    { "type": "translate_ba", "conceptKey": "adj.interesting", "payload": { "prompt": "interesting", "accepted": ["interesujący"] } },
+    { "type": "translate_ba", "conceptKey": "adv.near", "payload": { "prompt": "near", "accepted": ["blisko"] } },
+    { "type": "translate_ba", "conceptKey": "adv.too", "payload": { "prompt": "too", "accepted": ["też", "także"] } },
+    { "type": "translate_ba", "conceptKey": "adj.interesting", "payload": { "prompt": "interesting", "accepted": ["interesujący", "ciekawy"] } },
+    { "type": "translate_ba", "conceptKey": "verb.spell", "payload": { "prompt": "spell", "accepted": ["literować"] } },
+    { "type": "translate_ba", "conceptKey": "event.friendship-day", "payload": { "prompt": "friendship", "accepted": ["przyjaźń"] } },
     {
       "type": "match_pairs",
       "points": 20,
       "payload": {
-        "instruction": "Połącz miejsca w pary.",
+        "instruction": "Połącz w pary — miejsca.",
         "pairs": [
-          { "a": "w domu", "b": "at home" },
-          { "a": "w szkole", "b": "at school" },
-          { "a": "na przyjęciu", "b": "at a party" },
-          { "a": "w ogrodzie", "b": "in the garden" },
-          { "a": "w parku", "b": "in the park" },
-          { "a": "na wakacjach", "b": "on holiday" }
+          { "a": "dom", "b": "home" },
+          { "a": "szkoła", "b": "school" },
+          { "a": "przyjęcie", "b": "party" },
+          { "a": "ogród", "b": "garden" },
+          { "a": "wakacje", "b": "holiday" }
         ]
       }
     },
@@ -66,10 +70,9 @@
       "type": "match_pairs",
       "points": 20,
       "payload": {
-        "instruction": "Połącz słówka w pary.",
+        "instruction": "Połącz w pary — słówka.",
         "pairs": [
           { "a": "ulubiony", "b": "favourite" },
-          { "a": "prababcia", "b": "great-grandmother" },
           { "a": "blisko", "b": "near" },
           { "a": "też", "b": "too" },
           { "a": "interesujący", "b": "interesting" },
@@ -84,11 +87,11 @@
         "instruction": "Posłuchaj i dopasuj miejsce.",
         "lang": "en-GB",
         "pairs": [
-          { "a": "w domu", "b": "at home" },
-          { "a": "w szkole", "b": "at school" },
-          { "a": "na przyjęciu", "b": "at a party" },
-          { "a": "w parku", "b": "in the park" },
-          { "a": "na wakacjach", "b": "on holiday" }
+          { "a": "dom", "b": "home" },
+          { "a": "szkoła", "b": "school" },
+          { "a": "przyjęcie", "b": "party" },
+          { "a": "ogród", "b": "garden" },
+          { "a": "wakacje", "b": "holiday" }
         ]
       }
     },
@@ -107,79 +110,110 @@
         ]
       }
     },
-    { "type": "listening", "conceptKey": "adj.favourite", "points": 15, "payload": { "speak": "favourite", "lang": "en-GB", "accepted": ["favourite", "favorite"] } },
-    { "type": "listening", "conceptKey": "adj.interesting", "points": 15, "payload": { "speak": "interesting", "lang": "en-GB", "accepted": ["interesting"] } },
-    { "type": "listening", "conceptKey": "place.on-holiday", "points": 15, "payload": { "speak": "on holiday", "lang": "en-GB", "accepted": ["on holiday"] } },
-    { "type": "listening", "conceptKey": "place.in-the-garden", "points": 15, "payload": { "speak": "in the garden", "lang": "en-GB", "accepted": ["in the garden"] } },
+    { "type": "listening", "conceptKey": "place.at-home", "points": 15, "payload": { "speak": "home", "lang": "en-GB", "accepted": ["home"] } },
+    { "type": "listening", "conceptKey": "place.at-school", "points": 15, "payload": { "speak": "school", "lang": "en-GB", "accepted": ["school"] } },
+    { "type": "listening", "conceptKey": "place.at-a-party", "points": 15, "payload": { "speak": "party", "lang": "en-GB", "accepted": ["party"] } },
+    { "type": "listening", "conceptKey": "home.garden", "points": 15, "payload": { "speak": "garden", "lang": "en-GB", "accepted": ["garden"] } },
+    { "type": "listening", "conceptKey": "place.in-the-park", "points": 15, "payload": { "speak": "park", "lang": "en-GB", "accepted": ["park"] } },
+    { "type": "listening", "conceptKey": "place.on-holiday", "points": 15, "payload": { "speak": "holiday", "lang": "en-GB", "accepted": ["holiday"] } },
+    { "type": "listening", "conceptKey": "adv.near", "points": 15, "payload": { "speak": "near", "lang": "en-GB", "accepted": ["near"] } },
+    { "type": "listening", "conceptKey": "verb.spell", "points": 15, "payload": { "speak": "spell", "lang": "en-GB", "accepted": ["spell"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "place.at-home",
+      "payload": { "sentence": "It's Sunday. We're at {{blank}} with Mum and Dad.", "options": ["home", "garden", "park", "holiday"], "answer": "home", "translation": "Jest niedziela. Jesteśmy w domu z mamą i tatą." }
+    },
     {
       "type": "fill_blank_choice",
       "conceptKey": "place.at-school",
-      "payload": { "sentence": "Desks, chairs and a board. We're {{blank}}.", "options": ["at school", "on holiday", "in the garden", "at a party"], "answer": "at school", "translation": "Ławki, krzesła i tablica. Jesteśmy w szkole." }
+      "payload": { "sentence": "Desks, chairs and a board. We're at {{blank}}.", "options": ["school", "home", "garden", "holiday"], "answer": "school", "translation": "Ławki, krzesła i tablica. Jesteśmy w szkole." }
     },
     {
       "type": "fill_blank_choice",
       "conceptKey": "place.at-a-party",
-      "payload": { "sentence": "Balloons and a big cake. We're {{blank}}.", "options": ["at a party", "at home", "in the park", "at school"], "answer": "at a party", "translation": "Balony i wielki tort. Jesteśmy na przyjęciu." }
+      "payload": { "sentence": "Balloons and a big cake. We're at a {{blank}}.", "options": ["party", "holiday", "garden", "home"], "answer": "party", "translation": "Balony i wielki tort. Jesteśmy na przyjęciu." }
     },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "place.on-holiday",
-      "payload": { "sentence": "The sea and the sand. We're {{blank}}.", "options": ["on holiday", "at home", "in the garden", "at school"], "answer": "on holiday", "translation": "Morze i piasek. Jesteśmy na wakacjach." }
+      "conceptKey": "home.garden",
+      "payload": { "sentence": "Flowers, a tree and our cat. We're in the {{blank}}.", "options": ["garden", "party", "holiday", "school"], "answer": "garden", "translation": "Kwiatki, drzewo i nasz kot. Jesteśmy w ogrodzie." }
     },
     {
       "type": "fill_blank_choice",
       "conceptKey": "place.in-the-park",
-      "payload": { "sentence": "Trees, a bench and a dog. We're {{blank}}.", "options": ["in the park", "at school", "at a party", "at home"], "answer": "in the park", "translation": "Drzewa, ławka i pies. Jesteśmy w parku." }
+      "payload": { "sentence": "Trees, a bench and a dog. We're in the {{blank}}.", "options": ["park", "party", "holiday", "school"], "answer": "park", "translation": "Drzewa, ławka i pies. Jesteśmy w parku." }
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "Jamie is from Manchester in the {{blank}}.", "options": ["UK", "USA", "Italy", "Poland"], "answer": "UK", "translation": "Jamie jest z Manchesteru w Wielkiej Brytanii." }
+      "conceptKey": "place.on-holiday",
+      "payload": { "sentence": "The sea and the sand. We're on {{blank}}.", "options": ["holiday", "school", "home", "garden"], "answer": "holiday", "translation": "Morze i piasek. Jesteśmy na wakacjach." }
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "Jamie's grandfather Antonio is {{blank}}.", "options": ["Italian", "British", "Polish", "Chinese"], "answer": "Italian", "translation": "Dziadek Jamiego, Antonio, jest Włochem." }
+      "conceptKey": "adj.favourite",
+      "payload": { "sentence": "Blue is my {{blank}} colour.", "options": ["favourite", "near", "too", "spell"], "answer": "favourite", "translation": "Niebieski to mój ulubiony kolor." }
     },
     {
       "type": "fill_blank_choice",
-      "conceptKey": "family.great-grandmother",
-      "payload": { "sentence": "Harriet is Jamie's {{blank}}.", "options": ["great-grandmother", "granny", "aunt", "cousin"], "answer": "great-grandmother", "translation": "Harriet jest prababcią Jamiego." }
+      "conceptKey": "adv.near",
+      "payload": { "sentence": "The park is {{blank}} my house.", "options": ["near", "too", "spell", "favourite"], "answer": "near", "translation": "Park jest blisko mojego domu." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adv.too",
+      "payload": { "sentence": "Tom is my friend. Ola is my friend, {{blank}}.", "options": ["too", "two", "near", "to"], "answer": "too", "translation": "Tom jest moim przyjacielem. Ola też jest moją przyjaciółką." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.interesting",
+      "payload": { "sentence": "This book about Australia is very {{blank}}.", "options": ["interesting", "near", "too", "spell"], "answer": "interesting", "translation": "Ta książka o Australii jest bardzo interesująca." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "verb.spell",
+      "payload": { "sentence": "How do you {{blank}} your name?", "options": ["spell", "near", "too", "favourite"], "answer": "spell", "translation": "Jak się literuje twoje imię?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "event.friendship-day",
+      "payload": { "sentence": "Today is International {{blank}} Day.", "options": ["Friendship", "Garden", "Home", "Party"], "answer": "Friendship", "translation": "Dziś jest Międzynarodowy Dzień Przyjaźni." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "We're {{blank}} holiday.", "options": ["on", "at", "in", "to"], "answer": "on", "translation": "Jesteśmy na wakacjach." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "We're {{blank}} home.", "options": ["at", "on", "in", "to"], "answer": "at", "translation": "Jesteśmy w domu." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Harriet is Jamie's great-{{blank}}.", "options": ["grandmother", "brother", "uncle", "cousin"], "answer": "grandmother", "translation": "Harriet jest prababcią Jamiego." }
     },
     {
       "type": "fill_blank_choice",
       "payload": { "sentence": "It's Harriet's birthday. She's {{blank}} years old.", "options": ["eighty", "eighteen", "eight", "ninety"], "answer": "eighty", "translation": "Harriet ma urodziny. Ma osiemdziesiąt lat." }
     },
     {
-      "type": "fill_blank_choice",
-      "conceptKey": "place.in-the-park",
-      "payload": { "sentence": "Yuki is Gina's dog. He's big and friendly. They're {{blank}} near Gina's house.", "options": ["in the park", "at school", "at a party", "on holiday"], "answer": "in the park", "translation": "Yuki to pies Giny. Jest duży i przyjazny. Są w parku blisko domu Giny." }
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Jesteśmy w domu.", "tokens": ["We're", "at", "home."], "solution": ["We're", "at", "home."] }
     },
     {
-      "type": "fill_blank_choice",
-      "payload": { "sentence": "My best friend is {{blank}}.", "options": ["Jack", "jack", "JACK", "jAck"], "answer": "Jack", "translation": "Imiona piszemy wielką literą." }
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Jesteśmy na wakacjach.", "tokens": ["We're", "on", "holiday."], "solution": ["We're", "on", "holiday."] }
     },
     {
-      "type": "fill_blank_choice",
-      "payload": { "sentence": "Giorgia and Toni are {{blank}}.", "options": ["Italian", "italian", "ITALIAN", "iTalian"], "answer": "Italian", "translation": "Narodowości piszemy wielką literą." }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "place.in-the-garden",
-      "payload": { "sentence": "Flowers, a tree and our cat. We're {{blank}}.", "options": ["in the garden", "at school", "on holiday", "at a party"], "answer": "in the garden", "translation": "Kwiatki, drzewo i nasz kot. Jesteśmy w ogrodzie." }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "place.at-home",
-      "payload": { "sentence": "It's Sunday. We're {{blank}} with Mum and Dad.", "options": ["at home", "at school", "in the park", "on holiday"], "answer": "at home", "translation": "Jest niedziela. Jesteśmy w domu z mamą i tatą." }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "verb.spell",
-      "payload": { "sentence": "How do you {{blank}} your name?", "options": ["spell", "speak", "say", "write"], "answer": "spell", "translation": "Jak się literuje twoje imię?" }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "adj.interesting",
-      "payload": { "sentence": "This book about Australia is very {{blank}}.", "options": ["interesting", "favourite", "near", "too"], "answer": "interesting", "translation": "Ta książka o Australii jest bardzo interesująca." }
+      "type": "image_choice",
+      "conceptKey": "home.garden",
+      "payload": {
+        "prompt": "garden",
+        "speak": "garden",
+        "lang": "en-GB",
+        "options": ["2026/dom-garden.svg", "2026/dom-garage.svg", "2026/dom-bedroom.svg", "2026/dom-window.svg"],
+        "answer": "2026/dom-garden.svg"
+      }
     }
   ]
 }

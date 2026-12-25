@@ -14,67 +14,48 @@
     "isPublished": true
   },
   "concepts": [
-    { "key": "intro.this-is-my-mum", "tags": ["👩"], "terms": { "pl": [{ "text": "Lucas, to jest moja mama.", "pos": "phrase" }], "en": [{ "text": "Lucas, this is my mum.", "pos": "phrase" }] } },
-    { "key": "intro.he-is-my-classmate", "tags": ["🧑‍🤝‍🧑"], "terms": { "pl": [{ "text": "To mój kolega z klasy.", "pos": "phrase" }], "en": [{ "text": "He is my classmate.", "pos": "phrase" }] } },
-    { "key": "intro.hello-lucas", "tags": ["👋"], "terms": { "pl": [{ "text": "Cześć, Lucas.", "pos": "phrase" }], "en": [{ "text": "Hello, Lucas.", "pos": "phrase" }] } },
-    { "key": "intro.nice-to-meet-you", "tags": ["🤝"], "terms": { "pl": [{ "text": "Miło cię poznać.", "pos": "phrase" }], "en": [{ "text": "Nice to meet you.", "pos": "phrase" }] } },
-    { "key": "intro.nice-to-meet-you-too", "tags": ["😊"], "terms": { "pl": [{ "text": "Ciebie także miło poznać.", "pos": "phrase" }], "en": [{ "text": "Nice to meet you too.", "pos": "phrase" }] } },
-    { "key": "thing.bag", "tags": ["🎒"], "terms": { "pl": [{ "text": "plecak", "pos": "noun" }], "en": [{ "text": "bag", "pos": "noun", "ipa": "/bæg/", "forms": [{ "label": "liczba mnoga", "text": "bags" }] }] } },
+    { "key": "greet.hello", "tags": ["👋"], "terms": { "pl": [{ "text": "cześć", "pos": "phrase" }], "en": [{ "text": "hello", "pos": "phrase" }, { "text": "hi", "pos": "phrase", "isPrimary": false }] } },
+    { "key": "adj.nice", "tags": ["😊"], "terms": { "pl": [{ "text": "miły", "pos": "adjective" }, { "text": "fajny", "pos": "adjective", "isPrimary": false }, { "text": "ładny", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "nice", "pos": "adjective", "ipa": "/naɪs/" }] } },
+    { "key": "verb.meet", "tags": ["🫱"], "terms": { "pl": [{ "text": "poznać", "pos": "verb" }, { "text": "spotkać", "pos": "verb", "isPrimary": false }], "en": [{ "text": "meet", "pos": "verb", "ipa": "/miːt/" }] } },
+    { "key": "thing.bag", "tags": ["🎒"], "terms": { "pl": [{ "text": "plecak", "pos": "noun" }, { "text": "torba", "pos": "noun", "isPrimary": false }], "en": [{ "text": "bag", "pos": "noun", "ipa": "/bæg/" }] } },
     { "key": "adj.famous", "tags": ["🌟"], "terms": { "pl": [{ "text": "sławny", "pos": "adjective" }], "en": [{ "text": "famous", "pos": "adjective", "ipa": "/ˈfeɪməs/" }] } },
-    { "key": "people.kids", "tags": ["🧒"], "terms": { "pl": [{ "text": "dzieciaki", "pos": "noun" }], "en": [{ "text": "kids", "pos": "noun", "ipa": "/kɪdz/" }] } },
-    { "key": "people.neighbour", "tags": ["🏘️"], "terms": { "pl": [{ "text": "sąsiad", "pos": "noun" }], "en": [{ "text": "neighbour", "pos": "noun", "ipa": "/ˈneɪbə/" }] } },
+    { "key": "people.kids", "tags": ["🧒"], "terms": { "pl": [{ "text": "dzieciaki", "pos": "noun" }, { "text": "dzieci", "pos": "noun", "isPrimary": false }], "en": [{ "text": "kids", "pos": "noun", "ipa": "/kɪdz/" }] } },
+    { "key": "people.neighbour", "tags": ["🏘️"], "terms": { "pl": [{ "text": "sąsiad", "pos": "noun" }, { "text": "sąsiadka", "pos": "noun", "isPrimary": false }], "en": [{ "text": "neighbour", "pos": "noun", "ipa": "/ˈneɪbə/" }] } },
+    { "key": "school.classmate", "tags": ["🧑‍🤝‍🧑"], "terms": { "pl": [{ "text": "kolega z klasy", "pos": "noun" }], "en": [{ "text": "classmate", "pos": "noun", "ipa": "/ˈklɑːsmeɪt/" }] } },
+    { "key": "intro.nice-to-meet-you", "tags": ["🤝"], "terms": { "pl": [{ "text": "Miło cię poznać.", "pos": "phrase" }], "en": [{ "text": "Nice to meet you.", "pos": "phrase" }] } },
     { "key": "say.lets-go", "tags": ["🚶"], "terms": { "pl": [{ "text": "Chodźmy.", "pos": "phrase" }], "en": [{ "text": "Let's go.", "pos": "phrase" }] } }
   ],
   "exercises": [
-    {
-      "type": "translate_ab",
-      "conceptKey": "intro.nice-to-meet-you",
-      "payload": { "prompt": "Miło cię poznać.", "accepted": ["Nice to meet you.", "Nice to meet you"], "options": ["Nice to meet you.", "Nice to meet you too.", "Hello, Lucas.", "Let's go."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "intro.nice-to-meet-you-too",
-      "payload": { "prompt": "Ciebie także miło poznać.", "accepted": ["Nice to meet you too.", "Nice to meet you too"], "options": ["Nice to meet you too.", "Nice to meet you.", "He is my classmate.", "Let's go."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "intro.this-is-my-mum",
-      "payload": { "prompt": "Lucas, to jest moja mama.", "accepted": ["Lucas, this is my mum.", "Lucas this is my mum"], "options": ["Lucas, this is my mum.", "Mum, this is Lucas.", "He is my classmate.", "Nice to meet you."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "intro.he-is-my-classmate",
-      "payload": { "prompt": "To mój kolega z klasy.", "accepted": ["He is my classmate.", "He's my classmate."], "options": ["He is my classmate.", "She is my sister.", "He is my neighbour.", "Nice to meet you too."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "intro.hello-lucas",
-      "payload": { "prompt": "Cześć, Lucas.", "accepted": ["Hello, Lucas.", "Hello Lucas", "Hi, Lucas."], "options": ["Hello, Lucas.", "Nice to meet you.", "Let's go.", "He is my classmate."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.lets-go",
-      "payload": { "prompt": "Chodźmy.", "accepted": ["Let's go.", "Lets go"], "options": ["Let's go.", "Let's have a break.", "Nice to meet you.", "Hold this, please."] }
-    },
-    { "type": "translate_ab", "conceptKey": "thing.bag", "payload": { "prompt": "plecak", "accepted": ["bag", "a bag"] } },
+    { "type": "translate_ab", "conceptKey": "greet.hello", "payload": { "prompt": "cześć", "accepted": ["hello", "hi"] } },
+    { "type": "translate_ab", "conceptKey": "adj.nice", "payload": { "prompt": "miły", "accepted": ["nice"] } },
+    { "type": "translate_ab", "conceptKey": "verb.meet", "payload": { "prompt": "poznać", "accepted": ["meet"] } },
+    { "type": "translate_ab", "conceptKey": "thing.bag", "payload": { "prompt": "plecak", "accepted": ["bag"] } },
     { "type": "translate_ab", "conceptKey": "adj.famous", "payload": { "prompt": "sławny", "accepted": ["famous"] } },
     { "type": "translate_ab", "conceptKey": "people.kids", "payload": { "prompt": "dzieciaki", "accepted": ["kids"] } },
-    { "type": "translate_ab", "conceptKey": "people.neighbour", "payload": { "prompt": "sąsiad", "accepted": ["neighbour", "a neighbour", "neighbor"] } },
-    { "type": "translate_ba", "conceptKey": "people.neighbour", "payload": { "prompt": "neighbour", "accepted": ["sąsiad", "sąsiadka"] } },
+    { "type": "translate_ab", "conceptKey": "people.neighbour", "payload": { "prompt": "sąsiad", "accepted": ["neighbour", "neighbor"] } },
+    { "type": "translate_ab", "conceptKey": "school.classmate", "payload": { "prompt": "kolega z klasy", "accepted": ["classmate"] } },
+    { "type": "translate_ab", "conceptKey": "intro.nice-to-meet-you", "payload": { "prompt": "Miło cię poznać.", "accepted": ["Nice to meet you.", "Nice to meet you"], "options": ["Nice to meet you.", "Let's go.", "No idea.", "Be careful!"] } },
+    { "type": "translate_ab", "conceptKey": "say.lets-go", "payload": { "prompt": "Chodźmy.", "accepted": ["Let's go.", "Lets go"], "options": ["Let's go.", "Nice to meet you.", "No idea.", "Be careful!"] } },
+    { "type": "translate_ba", "conceptKey": "greet.hello", "payload": { "prompt": "hello", "accepted": ["cześć"] } },
+    { "type": "translate_ba", "conceptKey": "adj.nice", "payload": { "prompt": "nice", "accepted": ["miły", "fajny", "ładny"] } },
+    { "type": "translate_ba", "conceptKey": "verb.meet", "payload": { "prompt": "meet", "accepted": ["poznać", "spotkać"] } },
+    { "type": "translate_ba", "conceptKey": "thing.bag", "payload": { "prompt": "bag", "accepted": ["plecak", "torba"] } },
     { "type": "translate_ba", "conceptKey": "adj.famous", "payload": { "prompt": "famous", "accepted": ["sławny"] } },
     { "type": "translate_ba", "conceptKey": "people.kids", "payload": { "prompt": "kids", "accepted": ["dzieciaki", "dzieci"] } },
-    { "type": "translate_ba", "conceptKey": "thing.bag", "payload": { "prompt": "bag", "accepted": ["plecak", "torba"] } },
+    { "type": "translate_ba", "conceptKey": "people.neighbour", "payload": { "prompt": "neighbour", "accepted": ["sąsiad", "sąsiadka"] } },
+    { "type": "translate_ba", "conceptKey": "intro.nice-to-meet-you", "payload": { "prompt": "Nice to meet you.", "accepted": ["Miło cię poznać."] } },
+    { "type": "translate_ba", "conceptKey": "say.lets-go", "payload": { "prompt": "Let's go.", "accepted": ["Chodźmy."] } },
     {
       "type": "match_pairs",
       "points": 20,
       "payload": {
-        "instruction": "Połącz zwroty z przedstawiania.",
+        "instruction": "Połącz w pary — poznajemy się.",
         "pairs": [
+          { "a": "cześć", "b": "hello" },
+          { "a": "miły", "b": "nice" },
+          { "a": "poznać", "b": "meet" },
           { "a": "Miło cię poznać.", "b": "Nice to meet you." },
-          { "a": "Ciebie także miło poznać.", "b": "Nice to meet you too." },
-          { "a": "Cześć, Lucas.", "b": "Hello, Lucas." },
-          { "a": "To mój kolega z klasy.", "b": "He is my classmate." },
-          { "a": "Lucas, to jest moja mama.", "b": "Lucas, this is my mum." }
+          { "a": "Chodźmy.", "b": "Let's go." }
         ]
       }
     },
@@ -82,13 +63,13 @@
       "type": "match_pairs",
       "points": 20,
       "payload": {
-        "instruction": "Połącz słówka w pary.",
+        "instruction": "Połącz w pary — słówka.",
         "pairs": [
           { "a": "plecak", "b": "bag" },
           { "a": "sławny", "b": "famous" },
           { "a": "dzieciaki", "b": "kids" },
           { "a": "sąsiad", "b": "neighbour" },
-          { "a": "Chodźmy.", "b": "Let's go." }
+          { "a": "kolega z klasy", "b": "classmate" }
         ]
       }
     },
@@ -96,73 +77,120 @@
       "type": "listen_match",
       "points": 20,
       "payload": {
-        "instruction": "Posłuchaj i dopasuj.",
+        "instruction": "Posłuchaj i dopasuj słowo.",
         "lang": "en-GB",
         "pairs": [
+          { "a": "cześć", "b": "hello" },
+          { "a": "miły", "b": "nice" },
+          { "a": "poznać", "b": "meet" },
           { "a": "plecak", "b": "bag" },
-          { "a": "sławny", "b": "famous" },
-          { "a": "dzieciaki", "b": "kids" },
-          { "a": "sąsiad", "b": "neighbour" },
-          { "a": "Chodźmy.", "b": "Let's go." }
+          { "a": "dzieciaki", "b": "kids" }
         ]
       }
     },
-    { "type": "listening", "conceptKey": "people.neighbour", "points": 15, "payload": { "speak": "neighbour", "lang": "en-GB", "accepted": ["neighbour", "neighbor"] } },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "sławny", "b": "famous" },
+          { "a": "sąsiad", "b": "neighbour" },
+          { "a": "kolega z klasy", "b": "classmate" },
+          { "a": "plecak", "b": "bag" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "greet.hello", "points": 15, "payload": { "speak": "hello", "lang": "en-GB", "accepted": ["hello", "hi"] } },
+    { "type": "listening", "conceptKey": "adj.nice", "points": 15, "payload": { "speak": "nice", "lang": "en-GB", "accepted": ["nice"] } },
+    { "type": "listening", "conceptKey": "verb.meet", "points": 15, "payload": { "speak": "meet", "lang": "en-GB", "accepted": ["meet"] } },
+    { "type": "listening", "conceptKey": "thing.bag", "points": 15, "payload": { "speak": "bag", "lang": "en-GB", "accepted": ["bag"] } },
     { "type": "listening", "conceptKey": "adj.famous", "points": 15, "payload": { "speak": "famous", "lang": "en-GB", "accepted": ["famous"] } },
-    { "type": "listening", "conceptKey": "intro.nice-to-meet-you", "points": 15, "payload": { "speak": "Nice to meet you.", "lang": "en-GB", "accepted": ["Nice to meet you.", "Nice to meet you"] } },
+    { "type": "listening", "conceptKey": "people.kids", "points": 15, "payload": { "speak": "kids", "lang": "en-GB", "accepted": ["kids"] } },
+    { "type": "listening", "conceptKey": "people.neighbour", "points": 15, "payload": { "speak": "neighbour", "lang": "en-GB", "accepted": ["neighbour", "neighbor"] } },
+    { "type": "listening", "conceptKey": "school.classmate", "points": 15, "payload": { "speak": "classmate", "lang": "en-GB", "accepted": ["classmate"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "greet.hello",
+      "payload": { "sentence": "{{blank}}! I'm George.", "options": ["Hello", "Help", "Meet", "Nice"], "answer": "Hello", "translation": "Cześć! Jestem George." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.nice",
+      "payload": { "sentence": "My new classmate is very {{blank}}.", "options": ["nice", "meet", "bag", "kids"], "answer": "nice", "translation": "Mój nowy kolega z klasy jest bardzo miły." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "verb.meet",
+      "payload": { "sentence": "Nice to {{blank}} you, George.", "options": ["meet", "bag", "eat", "nice"], "answer": "meet", "translation": "Miło cię poznać, George." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.bag",
+      "payload": { "sentence": "My books are in my {{blank}}.", "options": ["bag", "neighbour", "kids", "classmate"], "answer": "bag", "translation": "Moje książki są w plecaku." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.famous",
+      "payload": { "sentence": "My neighbour is {{blank}}! He's on TV.", "options": ["famous", "kids", "bag", "hello"], "answer": "famous", "translation": "Mój sąsiad jest sławny! Jest w telewizji." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "people.kids",
+      "payload": { "sentence": "The {{blank}} are at school.", "options": ["kids", "bag", "neighbour", "classmate"], "answer": "kids", "translation": "Dzieciaki są w szkole." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "people.neighbour",
+      "payload": { "sentence": "Lucas lives next to us. He's our new {{blank}}.", "options": ["neighbour", "bag", "kids", "famous"], "answer": "neighbour", "translation": "Lucas mieszka obok nas. Jest naszym nowym sąsiadem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "school.classmate",
+      "payload": { "sentence": "Sam is in my class. He's my {{blank}}.", "options": ["classmate", "bag", "kids", "famous"], "answer": "classmate", "translation": "Sam jest w mojej klasie. To mój kolega z klasy." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "intro.nice-to-meet-you",
+      "payload": { "sentence": "A: Hello, I'm George. B: {{blank}} to meet you.", "options": ["Nice", "Hello", "Famous", "Go"], "answer": "Nice", "translation": "A: Cześć, jestem George. B: Miło cię poznać." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.lets-go",
+      "payload": { "sentence": "It's late. Let's {{blank}}!", "options": ["go", "nice", "hello", "famous"], "answer": "go", "translation": "Jest późno. Chodźmy!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Mum, {{blank}} is Lucas.", "options": ["this", "these", "my", "are"], "answer": "this", "translation": "Mamo, to jest Lucas." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Lucas, this is {{blank}} mum.", "options": ["my", "I", "me", "you"], "answer": "my", "translation": "Lucas, to jest moja mama." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Nice to meet you, Anna. B: Nice to meet you {{blank}}.", "options": ["too", "two", "to", "is"], "answer": "too", "translation": "A: Miło cię poznać, Anno. B: Ciebie także miło poznać." }
+    },
     {
       "type": "sentence_order",
-      "conceptKey": "intro.nice-to-meet-you",
       "points": 15,
       "payload": { "prompt": "Miło cię poznać.", "tokens": ["Nice", "to", "meet", "you."], "solution": ["Nice", "to", "meet", "you."] }
     },
     {
       "type": "sentence_order",
-      "conceptKey": "intro.this-is-my-mum",
       "points": 15,
-      "payload": { "prompt": "Lucas, to jest moja mama.", "tokens": ["Lucas,", "this", "is", "my", "mum."], "solution": ["Lucas,", "this", "is", "my", "mum."] }
+      "payload": { "prompt": "To jest moja mama.", "tokens": ["This", "is", "my", "mum."], "solution": ["This", "is", "my", "mum."] }
     },
     {
       "type": "sentence_order",
-      "conceptKey": "intro.he-is-my-classmate",
       "points": 15,
       "payload": { "prompt": "To mój kolega z klasy.", "tokens": ["He", "is", "my", "classmate."], "solution": ["He", "is", "my", "classmate."] }
     },
     {
       "type": "sentence_order",
-      "conceptKey": "people.neighbour",
       "points": 15,
-      "payload": { "prompt": "On jest naszym nowym sąsiadem.", "tokens": ["He's", "our", "new", "neighbour."], "solution": ["He's", "our", "new", "neighbour."] }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "intro.nice-to-meet-you",
-      "payload": { "sentence": "A: Hello, I'm George. B: {{blank}}", "options": ["Nice to meet you, George.", "Very well, thanks.", "I've got it.", "Be careful!"], "answer": "Nice to meet you, George.", "translation": "A: Cześć, jestem George. B: Miło cię poznać, George." }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "intro.hello-lucas",
-      "payload": { "sentence": "A: Mum, this is Sam. B: {{blank}}", "options": ["Hello, Sam.", "He's my classmate.", "Hold this, please.", "No idea."], "answer": "Hello, Sam.", "translation": "A: Mamo, to jest Sam. B: Cześć, Sam." }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "intro.nice-to-meet-you",
-      "payload": { "sentence": "A: Kate, this is my sister, Lisa. B: {{blank}}", "options": ["Hi, Lisa. Nice to meet you.", "Be careful!", "She's my friend.", "Let's go."], "answer": "Hi, Lisa. Nice to meet you.", "translation": "A: Kate, to jest moja siostra Lisa. B: Cześć, Lisa. Miło cię poznać." }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "intro.nice-to-meet-you-too",
-      "payload": { "sentence": "A: Nice to meet you, Anna. B: {{blank}}", "options": ["Nice to meet you too.", "That's nice.", "Thank you.", "No idea."], "answer": "Nice to meet you too.", "translation": "A: Miło cię poznać, Anno. B: Ciebie także miło poznać." }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "intro.this-is-my-mum",
-      "payload": { "sentence": "Mum, {{blank}} is Lucas.", "options": ["this", "these", "he", "it"], "answer": "this", "translation": "Mamo, to jest Lucas." }
-    },
-    {
-      "type": "fill_blank_choice",
-      "conceptKey": "people.neighbour",
-      "payload": { "sentence": "Lucas lives next to us. He's our new {{blank}}.", "options": ["neighbour", "classmate", "cousin", "friend"], "answer": "neighbour", "translation": "Lucas mieszka obok nas. Jest naszym nowym sąsiadem." }
+      "payload": { "prompt": "To nasz nowy sąsiad.", "tokens": ["He's", "our", "new", "neighbour."], "solution": ["He's", "our", "new", "neighbour."] }
     }
   ]
 }

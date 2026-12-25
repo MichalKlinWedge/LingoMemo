@@ -29,15 +29,13 @@
     { "key": "nat.italian", "tags": ["🇮🇹"], "terms": { "pl": [{ "text": "włoski", "pos": "adjective" }], "en": [{ "text": "Italian", "pos": "adjective", "ipa": "/ɪˈtæliən/" }] } },
     { "key": "nat.spanish", "tags": ["🇪🇸"], "terms": { "pl": [{ "text": "hiszpański", "pos": "adjective" }], "en": [{ "text": "Spanish", "pos": "adjective", "ipa": "/ˈspænɪʃ/" }] } },
     { "key": "say.bye-now", "tags": ["👋"], "terms": { "pl": [{ "text": "Do zobaczenia!", "pos": "phrase" }], "en": [{ "text": "Bye now!", "pos": "phrase" }] } },
-    { "key": "thing.family-album", "tags": ["📔"], "terms": { "pl": [{ "text": "rodzinny album ze zdjęciami", "pos": "noun" }], "en": [{ "text": "family album", "pos": "noun" }] } },
+    { "key": "thing.family-album", "tags": ["📔"], "terms": { "pl": [{ "text": "album", "pos": "noun" }], "en": [{ "text": "album", "pos": "noun", "ipa": "/ˈælbəm/" }] } },
     { "key": "say.help", "tags": ["🆘"], "terms": { "pl": [{ "text": "Pomocy!", "pos": "phrase" }], "en": [{ "text": "Help!", "pos": "phrase" }] } },
     { "key": "adj.hungry", "tags": ["🍽️"], "terms": { "pl": [{ "text": "głodny", "pos": "adjective" }], "en": [{ "text": "hungry", "pos": "adjective", "ipa": "/ˈhʌŋgri/" }] } },
-    { "key": "say.in-the-photo", "tags": ["🖼️"], "terms": { "pl": [{ "text": "na zdjęciu", "pos": "phrase" }], "en": [{ "text": "in the photo", "pos": "phrase" }] } },
+    { "key": "say.in-the-photo", "tags": ["🖼️"], "terms": { "pl": [{ "text": "zdjęcie", "pos": "noun" }, { "text": "fotografia", "pos": "noun", "isPrimary": false }], "en": [{ "text": "photo", "pos": "noun", "ipa": "/ˈfəʊtəʊ/" }] } },
     { "key": "say.no-idea", "tags": ["🤷"], "terms": { "pl": [{ "text": "Nie mam pojęcia.", "pos": "phrase" }], "en": [{ "text": "No idea.", "pos": "phrase" }] } },
     { "key": "say.sorry", "tags": ["🙏"], "terms": { "pl": [{ "text": "Przepraszam.", "pos": "phrase" }], "en": [{ "text": "Sorry.", "pos": "phrase" }] } },
-    { "key": "thing.superhero", "tags": ["🦸"], "terms": { "pl": [{ "text": "superbohater", "pos": "noun" }], "en": [{ "text": "superhero", "pos": "noun", "ipa": "/ˈsuːpəˌhɪərəʊ/" }] } },
-    { "key": "say.what-about-you", "tags": ["❓"], "terms": { "pl": [{ "text": "A co z tobą?", "pos": "phrase" }], "en": [{ "text": "What about you?", "pos": "phrase" }] } },
-    { "key": "say.youre-right", "tags": ["✅"], "terms": { "pl": [{ "text": "Masz rację.", "pos": "phrase" }], "en": [{ "text": "You're right.", "pos": "phrase" }] } }
+    { "key": "thing.superhero", "tags": ["🦸"], "terms": { "pl": [{ "text": "superbohater", "pos": "noun" }], "en": [{ "text": "superhero", "pos": "noun", "ipa": "/ˈsuːpəˌhɪərəʊ/" }] } }
   ],
   "exercises": [
     { "type": "translate_ab", "conceptKey": "country.poland", "payload": { "prompt": "Polska", "accepted": ["Poland"] } },
@@ -55,9 +53,9 @@
     { "type": "translate_ab", "conceptKey": "nat.italian", "payload": { "prompt": "włoski", "accepted": ["Italian"] } },
     { "type": "translate_ab", "conceptKey": "nat.spanish", "payload": { "prompt": "hiszpański", "accepted": ["Spanish"] } },
     { "type": "translate_ab", "conceptKey": "adj.hungry", "payload": { "prompt": "głodny", "accepted": ["hungry"] } },
-    { "type": "translate_ab", "conceptKey": "thing.superhero", "payload": { "prompt": "superbohater", "accepted": ["superhero", "a superhero"] } },
-    { "type": "translate_ab", "conceptKey": "thing.family-album", "payload": { "prompt": "rodzinny album ze zdjęciami", "accepted": ["family album", "a family album"] } },
-    { "type": "translate_ab", "conceptKey": "say.in-the-photo", "payload": { "prompt": "na zdjęciu", "accepted": ["in the photo"] } },
+    { "type": "translate_ab", "conceptKey": "thing.superhero", "payload": { "prompt": "superbohater", "accepted": ["superhero"] } },
+    { "type": "translate_ab", "conceptKey": "thing.family-album", "payload": { "prompt": "album", "accepted": ["album"] } },
+    { "type": "translate_ab", "conceptKey": "say.in-the-photo", "payload": { "prompt": "zdjęcie", "accepted": ["photo"] } },
     {
       "type": "translate_ab",
       "conceptKey": "say.bye-now",
@@ -77,16 +75,6 @@
       "type": "translate_ab",
       "conceptKey": "say.sorry",
       "payload": { "prompt": "Przepraszam.", "accepted": ["Sorry.", "Sorry"], "options": ["Sorry.", "Help!", "Bye now!", "No idea."] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.what-about-you",
-      "payload": { "prompt": "A co z tobą?", "accepted": ["What about you?", "What about you"], "options": ["What about you?", "You're right.", "No idea.", "Help!"] }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.youre-right",
-      "payload": { "prompt": "Masz rację.", "accepted": ["You're right.", "Youre right", "You are right."], "options": ["You're right.", "No idea.", "What about you?", "Sorry."] }
     },
     { "type": "translate_ba", "conceptKey": "country.uk", "payload": { "prompt": "the UK", "accepted": ["Wielka Brytania"] } },
     { "type": "translate_ba", "conceptKey": "nat.british", "payload": { "prompt": "British", "accepted": ["brytyjski"] } },
@@ -146,9 +134,7 @@
           { "a": "Do zobaczenia!", "b": "Bye now!" },
           { "a": "Pomocy!", "b": "Help!" },
           { "a": "Nie mam pojęcia.", "b": "No idea." },
-          { "a": "Przepraszam.", "b": "Sorry." },
-          { "a": "A co z tobą?", "b": "What about you?" },
-          { "a": "Masz rację.", "b": "You're right." }
+          { "a": "Przepraszam.", "b": "Sorry." }
         ]
       }
     },
@@ -221,6 +207,41 @@
       "type": "fill_blank_choice",
       "conceptKey": "nat.french",
       "payload": { "sentence": "Marie is from France. She's {{blank}}.", "options": ["French", "France", "Frenchish", "Francish"], "answer": "French", "translation": "Marie jest z Francji. Jest Francuzką." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.in-the-photo",
+      "payload": { "sentence": "My mum is in this {{blank}}.", "options": ["photo", "superhero", "hungry", "Poland"], "answer": "photo", "translation": "Moja mama jest na tym zdjęciu." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.family-album",
+      "payload": { "sentence": "The photos are in our family {{blank}}.", "options": ["album", "superhero", "hungry", "China"], "answer": "album", "translation": "Zdjęcia są w naszym rodzinnym albumie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.hungry",
+      "payload": { "sentence": "I'm {{blank}}. Where's my cake?", "options": ["hungry", "album", "photo", "superhero"], "answer": "hungry", "translation": "Jestem głodny. Gdzie jest moje ciasto?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.no-idea",
+      "payload": { "sentence": "A: Where is Lucas? B: No {{blank}}.", "options": ["idea", "photo", "album", "sorry"], "answer": "idea", "translation": "A: Gdzie jest Lucas? B: Nie mam pojęcia." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.bye-now",
+      "payload": { "sentence": "Bye {{blank}}! See you at school.", "options": ["now", "photo", "hungry", "idea"], "answer": "now", "translation": "Do zobaczenia! Do zobaczenia w szkole." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "A co z tobą?", "tokens": ["What", "about", "you?"], "solution": ["What", "about", "you?"] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Masz rację.", "tokens": ["You're", "right."], "solution": ["You're", "right."] }
     }
   ]
 }

@@ -23,9 +23,9 @@
     { "key": "family.aunt", "tags": ["👩‍🦱"], "terms": { "pl": [{ "text": "ciocia", "pos": "noun" }], "en": [{ "text": "aunt", "pos": "noun", "ipa": "/ɑːnt/" }] } },
     { "key": "family.uncle", "tags": ["👨‍🦰"], "terms": { "pl": [{ "text": "wujek", "pos": "noun" }], "en": [{ "text": "uncle", "pos": "noun", "ipa": "/ˈʌŋkəl/" }] } },
     { "key": "family.cousin", "tags": ["🧒"], "terms": { "pl": [{ "text": "kuzyn", "pos": "noun" }, { "text": "kuzynka", "pos": "noun", "isPrimary": false }], "en": [{ "text": "cousin", "pos": "noun", "ipa": "/ˈkʌzən/" }] } },
-    { "key": "place.at-school", "tags": ["🏫"], "terms": { "pl": [{ "text": "w szkole", "pos": "phrase" }], "en": [{ "text": "at school", "pos": "phrase", "ipa": "/ət ˈskuːl/" }] } },
-    { "key": "place.at-a-party", "tags": ["🎈"], "terms": { "pl": [{ "text": "na przyjęciu", "pos": "phrase" }], "en": [{ "text": "at a party", "pos": "phrase", "ipa": "/ət ə ˈpɑːti/" }] } },
-    { "key": "place.on-holiday", "tags": ["🏖️"], "terms": { "pl": [{ "text": "na wakacjach", "pos": "phrase" }], "en": [{ "text": "on holiday", "pos": "phrase", "ipa": "/ɒn ˈhɒlədeɪ/" }] } }
+    { "key": "place.at-school", "tags": ["🏫"], "terms": { "pl": [{ "text": "szkoła", "pos": "noun" }], "en": [{ "text": "school", "pos": "noun", "ipa": "/skuːl/" }] } },
+    { "key": "place.at-a-party", "tags": ["🎈"], "terms": { "pl": [{ "text": "przyjęcie", "pos": "noun" }, { "text": "impreza", "pos": "noun", "isPrimary": false }], "en": [{ "text": "party", "pos": "noun", "ipa": "/ˈpɑːti/" }] } },
+    { "key": "place.on-holiday", "tags": ["🏖️"], "terms": { "pl": [{ "text": "wakacje", "pos": "noun" }], "en": [{ "text": "holiday", "pos": "noun", "ipa": "/ˈhɒlədeɪ/" }] } }
   ],
   "exercises": [
     { "type": "translate_ab", "conceptKey": "family.grandfather", "payload": { "prompt": "dziadek (krótko, jak mówi dziecko)", "accepted": ["grandad", "granddad"] } },
@@ -55,22 +55,22 @@
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "French - the USA - Polish. The odd one out is {{blank}}.", "options": ["the USA", "French", "Polish"], "answer": "the USA", "translation": "the USA to państwo, a nie narodowość." }
+      "payload": { "sentence": "French - Italy - Polish. The odd one out is {{blank}}.", "options": ["Italy", "French", "Polish"], "answer": "Italy", "translation": "Italy to państwo, a nie narodowość." }
     },
     {
       "type": "fill_blank_choice",
       "conceptKey": "place.at-school",
-      "payload": { "sentence": "Desks and chairs in rows. We're {{blank}}.", "options": ["at school", "in the park", "in the garden"], "answer": "at school", "translation": "Ławki i krzesła w rzędach. Jesteśmy w szkole." }
+      "payload": { "sentence": "Desks and chairs in rows. We're at {{blank}}.", "options": ["school", "party", "holiday"], "answer": "school", "translation": "Ławki i krzesła w rzędach. Jesteśmy w szkole." }
     },
     {
       "type": "fill_blank_choice",
       "conceptKey": "place.at-a-party",
-      "payload": { "sentence": "Balloons and a cake. We're {{blank}}.", "options": ["at a party", "at home", "on holiday"], "answer": "at a party", "translation": "Balony i tort. Jesteśmy na przyjęciu." }
+      "payload": { "sentence": "Balloons and a cake. We're at a {{blank}}.", "options": ["party", "holiday", "home"], "answer": "party", "translation": "Balony i tort. Jesteśmy na przyjęciu." }
     },
     {
       "type": "fill_blank_choice",
       "conceptKey": "place.on-holiday",
-      "payload": { "sentence": "The sea and the sand. We're {{blank}}.", "options": ["on holiday", "at home", "in the garden"], "answer": "on holiday", "translation": "Morze i piasek. Jesteśmy na wakacjach." }
+      "payload": { "sentence": "The sea and the sand. We're on {{blank}}.", "options": ["holiday", "school", "home"], "answer": "holiday", "translation": "Morze i piasek. Jesteśmy na wakacjach." }
     },
     {
       "type": "fill_blank_choice",
@@ -160,6 +160,9 @@
     {
       "type": "fill_blank_choice",
       "payload": { "sentence": "Mum: Nice to {{blank}} you too, David.", "options": ["meet", "Nice", "this", "He"], "answer": "meet", "translation": "Ciebie także miło poznać, Davidzie." }
-    }
+    },
+    { "type": "translate_ab", "conceptKey": "place.at-school", "payload": { "prompt": "szkoła", "accepted": ["school"] } },
+    { "type": "translate_ab", "conceptKey": "place.at-a-party", "payload": { "prompt": "przyjęcie", "accepted": ["party"] } },
+    { "type": "translate_ab", "conceptKey": "place.on-holiday", "payload": { "prompt": "wakacje", "accepted": ["holiday"] } }
   ]
 }

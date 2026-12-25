@@ -20,8 +20,8 @@
     { "key": "country.northern-ireland", "tags": ["☘️"], "terms": { "pl": [{ "text": "Irlandia Północna", "pos": "noun" }], "en": [{ "text": "Northern Ireland", "pos": "noun", "ipa": "/ˌnɔːðən ˈaɪələnd/" }] } },
     { "key": "country.australia", "tags": ["🇦🇺"], "terms": { "pl": [{ "text": "Australia", "pos": "noun" }], "en": [{ "text": "Australia", "pos": "noun", "ipa": "/ɒˈstreɪliə/" }] } },
     { "key": "country.canada", "tags": ["🇨🇦"], "terms": { "pl": [{ "text": "Kanada", "pos": "noun" }], "en": [{ "text": "Canada", "pos": "noun", "ipa": "/ˈkænədə/" }] } },
-    { "key": "word.capital-city", "tags": ["🏛️"], "terms": { "pl": [{ "text": "stolica", "pos": "noun" }], "en": [{ "text": "capital city", "pos": "noun", "ipa": "/ˈkæpətl ˈsɪti/" }] } },
-    { "key": "word.official-language", "tags": ["🗣️"], "terms": { "pl": [{ "text": "język urzędowy", "pos": "noun" }], "en": [{ "text": "official language", "pos": "noun", "ipa": "/əˈfɪʃəl ˈlæŋgwɪdʒ/" }] } }
+    { "key": "word.capital-city", "tags": ["🏛️"], "terms": { "pl": [{ "text": "stolica", "pos": "noun" }], "en": [{ "text": "capital", "pos": "noun", "ipa": "/ˈkæpətl/" }] } },
+    { "key": "word.official-language", "tags": ["🗣️"], "terms": { "pl": [{ "text": "język", "pos": "noun" }], "en": [{ "text": "language", "pos": "noun", "ipa": "/ˈlæŋgwɪdʒ/" }] } }
   ],
   "exercises": [
     { "type": "translate_ab", "conceptKey": "country.england", "payload": { "prompt": "Anglia", "accepted": ["England"] } },
@@ -30,12 +30,12 @@
     { "type": "translate_ab", "conceptKey": "country.northern-ireland", "payload": { "prompt": "Irlandia Północna", "accepted": ["Northern Ireland"] } },
     { "type": "translate_ab", "conceptKey": "country.australia", "payload": { "prompt": "Australia", "accepted": ["Australia"] } },
     { "type": "translate_ab", "conceptKey": "country.canada", "payload": { "prompt": "Kanada", "accepted": ["Canada"] } },
-    { "type": "translate_ab", "conceptKey": "word.capital-city", "payload": { "prompt": "stolica", "accepted": ["capital city", "the capital city", "capital"] } },
-    { "type": "translate_ab", "conceptKey": "word.official-language", "payload": { "prompt": "język urzędowy", "accepted": ["official language", "the official language"] } },
+    { "type": "translate_ab", "conceptKey": "word.capital-city", "payload": { "prompt": "stolica", "accepted": ["capital", "capital city"] } },
+    { "type": "translate_ab", "conceptKey": "word.official-language", "payload": { "prompt": "język", "accepted": ["language"] } },
     { "type": "translate_ba", "conceptKey": "country.scotland", "payload": { "prompt": "Scotland", "accepted": ["Szkocja"] } },
     { "type": "translate_ba", "conceptKey": "country.wales", "payload": { "prompt": "Wales", "accepted": ["Walia"] } },
-    { "type": "translate_ba", "conceptKey": "word.capital-city", "payload": { "prompt": "capital city", "accepted": ["stolica"] } },
-    { "type": "translate_ba", "conceptKey": "word.official-language", "payload": { "prompt": "official language", "accepted": ["język urzędowy"] } },
+    { "type": "translate_ba", "conceptKey": "word.capital-city", "payload": { "prompt": "capital", "accepted": ["stolica"] } },
+    { "type": "translate_ba", "conceptKey": "word.official-language", "payload": { "prompt": "language", "accepted": ["język"] } },
     {
       "type": "match_pairs",
       "points": 20,
@@ -80,11 +80,11 @@
     },
     { "type": "listening", "conceptKey": "country.scotland", "points": 15, "payload": { "speak": "Scotland", "lang": "en-GB", "accepted": ["Scotland"] } },
     { "type": "listening", "conceptKey": "country.australia", "points": 15, "payload": { "speak": "Australia", "lang": "en-GB", "accepted": ["Australia"] } },
-    { "type": "listening", "conceptKey": "word.capital-city", "points": 15, "payload": { "speak": "capital city", "lang": "en-GB", "accepted": ["capital city"] } },
+    { "type": "listening", "conceptKey": "word.capital-city", "points": 15, "payload": { "speak": "capital", "lang": "en-GB", "accepted": ["capital"] } },
     {
       "type": "fill_blank_choice",
       "conceptKey": "country.scotland",
-      "payload": { "sentence": "Scotland is in {{blank}}.", "options": ["the UK", "the USA", "Australia", "Canada"], "answer": "the UK", "translation": "Szkocja leży w Wielkiej Brytanii." }
+      "payload": { "sentence": "Scotland is in the {{blank}}.", "options": ["UK", "USA", "party", "park"], "answer": "UK", "translation": "Szkocja leży w Wielkiej Brytanii." }
     },
     {
       "type": "fill_blank_choice",
@@ -93,7 +93,7 @@
     },
     {
       "type": "fill_blank_choice",
-      "payload": { "sentence": "Many people speak Spanish in {{blank}}.", "options": ["the USA", "the UK", "Australia", "Poland"], "answer": "the USA", "translation": "Wiele osób mówi po hiszpańsku w Stanach Zjednoczonych." }
+      "payload": { "sentence": "Many people speak Spanish in the {{blank}}.", "options": ["USA", "UK", "capital", "language"], "answer": "USA", "translation": "Wiele osób mówi po hiszpańsku w Stanach Zjednoczonych." }
     },
     {
       "type": "fill_blank_choice",
@@ -113,7 +113,7 @@
     {
       "type": "fill_blank_choice",
       "conceptKey": "word.official-language",
-      "payload": { "sentence": "English is the {{blank}} language of the UK.", "options": ["official", "capital", "interesting", "favourite"], "answer": "official", "translation": "Angielski jest językiem urzędowym Wielkiej Brytanii." }
+      "payload": { "sentence": "English is the official {{blank}} of the UK.", "options": ["language", "capital", "school", "country"], "answer": "language", "translation": "Angielski jest językiem urzędowym Wielkiej Brytanii." }
     },
     {
       "type": "fill_blank_choice",
@@ -142,7 +142,7 @@
     {
       "type": "fill_blank_choice",
       "conceptKey": "country.northern-ireland",
-      "payload": { "sentence": "Belfast is in {{blank}}.", "options": ["Northern Ireland", "Scotland", "Wales", "Canada"], "answer": "Northern Ireland", "translation": "Belfast leży w Irlandii Północnej." }
+      "payload": { "sentence": "Belfast is in Northern {{blank}}.", "options": ["Ireland", "Scotland", "Wales", "England"], "answer": "Ireland", "translation": "Belfast leży w Irlandii Północnej." }
     },
     {
       "type": "fill_blank_choice",
