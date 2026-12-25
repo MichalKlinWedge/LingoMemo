@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit3", "title": "UNIT 3", "sortOrder": 4 },
+  "lesson": {
+    "slug": "4u3-where-is-it",
+    "title": "Where is it?",
+    "icon": "📦",
+    "kind": "standard",
+    "sortOrder": 3,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u3-inside-the-house",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "prep.behind", "image": "2026/przyimek-behind.svg", "tags": ["🙈"], "terms": { "pl": [{ "text": "za", "pos": "other" }], "en": [{ "text": "behind", "pos": "other", "ipa": "/bɪˈhaɪnd/" }] } },
+    { "key": "prep.in", "image": "2026/przyimek-in.svg", "tags": ["📦"], "terms": { "pl": [{ "text": "w", "pos": "other" }], "en": [{ "text": "in", "pos": "other", "ipa": "/ɪn/" }] } },
+    { "key": "prep.in-front-of", "image": "2026/przyimek-in-front-of.svg", "tags": ["🧍"], "terms": { "pl": [{ "text": "przed", "pos": "other" }], "en": [{ "text": "in front of", "pos": "other", "ipa": "/ɪn ˈfrʌnt əv/" }] } },
+    { "key": "prep.next-to", "image": "2026/przyimek-next-to.svg", "tags": ["👫"], "terms": { "pl": [{ "text": "obok", "pos": "other" }], "en": [{ "text": "next to", "pos": "other", "ipa": "/ˈnekst tə/" }] } },
+    { "key": "prep.on", "image": "2026/przyimek-on.svg", "tags": ["🔝"], "terms": { "pl": [{ "text": "na", "pos": "other" }], "en": [{ "text": "on", "pos": "other", "ipa": "/ɒn/" }] } },
+    { "key": "prep.under", "image": "2026/przyimek-under.svg", "tags": ["⬇️"], "terms": { "pl": [{ "text": "pod", "pos": "other" }], "en": [{ "text": "under", "pos": "other", "ipa": "/ˈʌndə/" }] } },
+    { "key": "thing.phone", "image": "2026/rzecz-smartphone.svg", "tags": ["📞"], "terms": { "pl": [{ "text": "telefon", "pos": "noun" }], "en": [{ "text": "phone", "pos": "noun", "ipa": "/fəʊn/" }] } },
+    { "key": "food.milk", "image": "2026/rzecz-milk.svg", "tags": ["🥛"], "terms": { "pl": [{ "text": "mleko", "pos": "noun" }], "en": [{ "text": "milk", "pos": "noun", "ipa": "/mɪlk/" }] } },
+    { "key": "food.orange-juice", "image": "2026/rzecz-orange-juice.svg", "tags": ["🍊"], "terms": { "pl": [{ "text": "sok pomarańczowy", "pos": "noun" }], "en": [{ "text": "orange juice", "pos": "noun", "ipa": "/ˈɒrəndʒ dʒuːs/" }] } },
+    { "key": "food.sweets", "image": "2026/rzecz-sweets.svg", "tags": ["🍬"], "terms": { "pl": [{ "text": "słodycze", "pos": "noun" }, { "text": "cukierki", "pos": "noun", "isPrimary": false }], "en": [{ "text": "sweets", "pos": "noun", "ipa": "/swiːts/" }] } },
+    { "key": "thing.carton", "tags": ["🧃"], "terms": { "pl": [{ "text": "karton", "pos": "noun" }, { "text": "pudełko", "pos": "noun", "isPrimary": false }], "en": [{ "text": "carton", "pos": "noun", "ipa": "/ˈkɑːtn/" }] } },
+    { "key": "adj.wrong", "tags": ["❌"], "terms": { "pl": [{ "text": "niepoprawny", "pos": "adjective" }, { "text": "zły", "pos": "adjective", "isPrimary": false }, { "text": "błędny", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "wrong", "pos": "adjective", "ipa": "/rɒŋ/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "prep.behind", "payload": { "prompt": "za", "accepted": ["behind"] } },
+    { "type": "translate_ab", "conceptKey": "prep.in", "payload": { "prompt": "w", "accepted": ["in"] } },
+    { "type": "translate_ab", "conceptKey": "prep.in-front-of", "payload": { "prompt": "przed", "accepted": ["in front of"] } },
+    { "type": "translate_ab", "conceptKey": "prep.next-to", "payload": { "prompt": "obok", "accepted": ["next to"] } },
+    { "type": "translate_ab", "conceptKey": "prep.on", "payload": { "prompt": "na", "accepted": ["on"] } },
+    { "type": "translate_ab", "conceptKey": "prep.under", "payload": { "prompt": "pod", "accepted": ["under"] } },
+    { "type": "translate_ab", "conceptKey": "thing.phone", "payload": { "prompt": "telefon", "accepted": ["phone"] } },
+    { "type": "translate_ab", "conceptKey": "food.milk", "payload": { "prompt": "mleko", "accepted": ["milk"] } },
+    { "type": "translate_ab", "conceptKey": "food.orange-juice", "payload": { "prompt": "sok pomarańczowy", "accepted": ["orange juice"] } },
+    { "type": "translate_ab", "conceptKey": "food.sweets", "payload": { "prompt": "słodycze", "accepted": ["sweets"] } },
+    { "type": "translate_ab", "conceptKey": "thing.carton", "payload": { "prompt": "karton", "accepted": ["carton"] } },
+    { "type": "translate_ab", "conceptKey": "adj.wrong", "payload": { "prompt": "niepoprawny", "accepted": ["wrong"] } },
+    { "type": "translate_ba", "conceptKey": "prep.behind", "payload": { "prompt": "behind", "accepted": ["za"] } },
+    { "type": "translate_ba", "conceptKey": "prep.in", "payload": { "prompt": "in", "accepted": ["w"] } },
+    { "type": "translate_ba", "conceptKey": "prep.in-front-of", "payload": { "prompt": "in front of", "accepted": ["przed"] } },
+    { "type": "translate_ba", "conceptKey": "prep.next-to", "payload": { "prompt": "next to", "accepted": ["obok"] } },
+    { "type": "translate_ba", "conceptKey": "prep.on", "payload": { "prompt": "on", "accepted": ["na"] } },
+    { "type": "translate_ba", "conceptKey": "prep.under", "payload": { "prompt": "under", "accepted": ["pod"] } },
+    { "type": "translate_ba", "conceptKey": "thing.phone", "payload": { "prompt": "phone", "accepted": ["telefon"] } },
+    { "type": "translate_ba", "conceptKey": "food.milk", "payload": { "prompt": "milk", "accepted": ["mleko"] } },
+    { "type": "translate_ba", "conceptKey": "food.orange-juice", "payload": { "prompt": "orange juice", "accepted": ["sok pomarańczowy"] } },
+    { "type": "translate_ba", "conceptKey": "food.sweets", "payload": { "prompt": "sweets", "accepted": ["słodycze", "cukierki"] } },
+    { "type": "translate_ba", "conceptKey": "thing.carton", "payload": { "prompt": "carton", "accepted": ["karton", "pudełko"] } },
+    { "type": "translate_ba", "conceptKey": "adj.wrong", "payload": { "prompt": "wrong", "accepted": ["niepoprawny", "zły", "błędny"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — gdzie to jest.",
+        "pairs": [
+          { "a": "za", "b": "behind" },
+          { "a": "w", "b": "in" },
+          { "a": "przed", "b": "in front of" },
+          { "a": "obok", "b": "next to" },
+          { "a": "na", "b": "on" },
+          { "a": "pod", "b": "under" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — rzeczy.",
+        "pairs": [
+          { "a": "telefon", "b": "phone" },
+          { "a": "mleko", "b": "milk" },
+          { "a": "sok pomarańczowy", "b": "orange juice" },
+          { "a": "słodycze", "b": "sweets" },
+          { "a": "karton", "b": "carton" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj miejsce.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "za", "b": "behind" },
+          { "a": "przed", "b": "in front of" },
+          { "a": "obok", "b": "next to" },
+          { "a": "na", "b": "on" },
+          { "a": "pod", "b": "under" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "telefon", "b": "phone" },
+          { "a": "mleko", "b": "milk" },
+          { "a": "sok pomarańczowy", "b": "orange juice" },
+          { "a": "słodycze", "b": "sweets" },
+          { "a": "niepoprawny", "b": "wrong" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "prep.behind", "points": 15, "payload": { "speak": "behind", "lang": "en-GB", "accepted": ["behind"] } },
+    { "type": "listening", "conceptKey": "prep.under", "points": 15, "payload": { "speak": "under", "lang": "en-GB", "accepted": ["under"] } },
+    { "type": "listening", "conceptKey": "prep.on", "points": 15, "payload": { "speak": "on", "lang": "en-GB", "accepted": ["on"] } },
+    { "type": "listening", "conceptKey": "food.milk", "points": 15, "payload": { "speak": "milk", "lang": "en-GB", "accepted": ["milk"] } },
+    { "type": "listening", "conceptKey": "food.sweets", "points": 15, "payload": { "speak": "sweets", "lang": "en-GB", "accepted": ["sweets"] } },
+    { "type": "listening", "conceptKey": "thing.phone", "points": 15, "payload": { "speak": "phone", "lang": "en-GB", "accepted": ["phone"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.behind",
+      "payload": { "sentence": "I can't see the cat. It's {{blank}} the sofa.", "options": ["behind", "on", "in", "in front of"], "answer": "behind", "translation": "Nie widzę kota. Jest za sofą." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.in",
+      "payload": { "sentence": "The milk is {{blank}} the fridge.", "options": ["in", "on", "behind", "under"], "answer": "in", "translation": "Mleko jest w lodówce." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.in-front-of",
+      "payload": { "sentence": "The red car is {{blank}} the house.", "options": ["in front of", "in", "on", "under"], "answer": "in front of", "translation": "Czerwony samochód jest przed domem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.next-to",
+      "payload": { "sentence": "My desk is {{blank}} my bed.", "options": ["next to", "in", "on", "under"], "answer": "next to", "translation": "Moje biurko jest obok łóżka." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.on",
+      "payload": { "sentence": "The book is {{blank}} the table.", "options": ["on", "in", "under", "behind"], "answer": "on", "translation": "Książka jest na stole." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.under",
+      "payload": { "sentence": "My shoes are {{blank}} the bed.", "options": ["under", "on", "in", "next to"], "answer": "under", "translation": "Moje buty są pod łóżkiem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "thing.phone",
+      "payload": { "sentence": "There's a photo of my dog on my {{blank}}.", "options": ["phone", "milk", "fridge", "garden"], "answer": "phone", "translation": "W moim telefonie jest zdjęcie mojego psa." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "food.sweets",
+      "payload": { "sentence": "The {{blank}} are in my pocket. They're yummy!", "options": ["sweets", "milk", "beds", "walls"], "answer": "sweets", "translation": "Słodycze są w mojej kieszeni. Są pyszne!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.wrong",
+      "payload": { "sentence": "This answer is {{blank}}. 2 and 2 is 4, not 5.", "options": ["wrong", "yummy", "cool", "fantastic"], "answer": "wrong", "translation": "Ta odpowiedź jest niepoprawna. 2 i 2 to 4, nie 5." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} a cat under the table.", "options": ["is", "are", "am", "be"], "answer": "is", "translation": "Pod stołem jest kot." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} two phones on the desk.", "options": ["are", "is", "am", "be"], "answer": "are", "translation": "Na biurku są dwa telefony." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} some sweets in the box.", "options": ["are", "is", "am", "be"], "answer": "are", "translation": "W pudełku są słodycze." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Na krześle jest plecak.", "tokens": ["There", "is", "a", "bag", "on", "the", "chair."], "solution": ["There", "is", "a", "bag", "on", "the", "chair."] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Pod łóżkiem są dwie książki.", "tokens": ["There", "are", "two", "books", "under", "the", "bed."], "solution": ["There", "are", "two", "books", "under", "the", "bed."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.behind",
+      "payload": {
+        "prompt": "behind",
+        "speak": "behind",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-behind.svg", "2026/przyimek-on.svg", "2026/przyimek-under.svg", "2026/przyimek-in.svg"],
+        "answer": "2026/przyimek-behind.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.in",
+      "payload": {
+        "prompt": "in",
+        "speak": "in",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-in.svg", "2026/przyimek-next-to.svg", "2026/przyimek-under.svg", "2026/przyimek-in-front-of.svg"],
+        "answer": "2026/przyimek-in.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.in-front-of",
+      "payload": {
+        "prompt": "in front of",
+        "speak": "in front of",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-in-front-of.svg", "2026/przyimek-behind.svg", "2026/przyimek-on.svg", "2026/przyimek-next-to.svg"],
+        "answer": "2026/przyimek-in-front-of.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.next-to",
+      "payload": {
+        "prompt": "next to",
+        "speak": "next to",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-next-to.svg", "2026/przyimek-in.svg", "2026/przyimek-under.svg", "2026/przyimek-on.svg"],
+        "answer": "2026/przyimek-next-to.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.on",
+      "payload": {
+        "prompt": "on",
+        "speak": "on",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-on.svg", "2026/przyimek-under.svg", "2026/przyimek-behind.svg", "2026/przyimek-next-to.svg"],
+        "answer": "2026/przyimek-on.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.under",
+      "payload": {
+        "prompt": "under",
+        "speak": "under",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-under.svg", "2026/przyimek-on.svg", "2026/przyimek-in.svg", "2026/przyimek-behind.svg"],
+        "answer": "2026/przyimek-under.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "thing.phone",
+      "payload": {
+        "prompt": "phone",
+        "speak": "phone",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-smartphone.svg", "2026/rzecz-milk.svg", "2026/rzecz-sweets.svg", "2026/rzecz-box.svg"],
+        "answer": "2026/rzecz-smartphone.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "food.milk",
+      "payload": {
+        "prompt": "milk",
+        "speak": "milk",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-milk.svg", "2026/rzecz-orange-juice.svg", "2026/rzecz-sweets.svg", "2026/rzecz-smartphone.svg"],
+        "answer": "2026/rzecz-milk.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "food.orange-juice",
+      "payload": {
+        "prompt": "orange juice",
+        "speak": "orange juice",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-orange-juice.svg", "2026/rzecz-milk.svg", "2026/rzecz-sweets.svg", "2026/rzecz-sandwich.svg"],
+        "answer": "2026/rzecz-orange-juice.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "food.sweets",
+      "payload": {
+        "prompt": "sweets",
+        "speak": "sweets",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-sweets.svg", "2026/rzecz-milk.svg", "2026/rzecz-orange-juice.svg", "2026/rzecz-sandwich.svg"],
+        "answer": "2026/rzecz-sweets.svg"
+      }
+    }
+  ]
+}

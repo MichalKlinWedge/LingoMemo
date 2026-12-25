@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit3", "title": "UNIT 3", "sortOrder": 4 },
+  "lesson": {
+    "slug": "4u3-household-objects",
+    "title": "Household objects",
+    "icon": "💡",
+    "kind": "standard",
+    "sortOrder": 6,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u3-having-a-guest",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "home.carpet", "image": "2026/rzecz-carpet.svg", "tags": ["🟥"], "terms": { "pl": [{ "text": "dywan", "pos": "noun" }], "en": [{ "text": "carpet", "pos": "noun", "ipa": "/ˈkɑːpɪt/" }] } },
+    { "key": "home.cushion", "image": "2026/rzecz-cushion.svg", "tags": ["🛋️"], "terms": { "pl": [{ "text": "poduszka", "pos": "noun" }, { "text": "poduszka ozdobna", "pos": "noun", "isPrimary": false }], "en": [{ "text": "cushion", "pos": "noun", "ipa": "/ˈkʊʃən/" }] } },
+    { "key": "home.lamp", "image": "2026/rzecz-lamp.svg", "tags": ["💡"], "terms": { "pl": [{ "text": "lampa", "pos": "noun" }], "en": [{ "text": "lamp", "pos": "noun", "ipa": "/læmp/" }] } },
+    { "key": "home.plant", "image": "2026/rzecz-plant.svg", "tags": ["🪴"], "terms": { "pl": [{ "text": "roślina", "pos": "noun" }, { "text": "roślina doniczkowa", "pos": "noun", "isPrimary": false }], "en": [{ "text": "plant", "pos": "noun", "ipa": "/plɑːnt/" }] } },
+    { "key": "home.poster", "image": "2026/rzecz-poster.svg", "tags": ["🖼️"], "terms": { "pl": [{ "text": "plakat", "pos": "noun" }], "en": [{ "text": "poster", "pos": "noun", "ipa": "/ˈpəʊstə/" }] } },
+    { "key": "home.television", "image": "2026/rzecz-television.svg", "tags": ["📺"], "terms": { "pl": [{ "text": "telewizor", "pos": "noun" }], "en": [{ "text": "television", "pos": "noun", "ipa": "/ˈtelɪvɪʒən/" }, { "text": "TV", "pos": "noun", "isPrimary": false }] } },
+    { "key": "home.shelves", "image": "2026/rzecz-shelves.svg", "tags": ["📚"], "terms": { "pl": [{ "text": "półki", "pos": "noun" }], "en": [{ "text": "shelves", "pos": "noun", "ipa": "/ʃelvz/" }] } },
+    { "key": "word.object", "tags": ["📦"], "terms": { "pl": [{ "text": "przedmiot", "pos": "noun" }, { "text": "rzecz", "pos": "noun", "isPrimary": false }], "en": [{ "text": "object", "pos": "noun", "ipa": "/ˈɒbdʒekt/" }] } },
+    { "key": "verb.relax", "tags": ["😌"], "terms": { "pl": [{ "text": "odpoczywać", "pos": "verb" }, { "text": "relaksować się", "pos": "verb", "isPrimary": false }], "en": [{ "text": "relax", "pos": "verb", "ipa": "/rɪˈlæks/" }] } },
+    { "key": "adj.tiny", "tags": ["🐜"], "terms": { "pl": [{ "text": "maleńki", "pos": "adjective" }, { "text": "mały", "pos": "adjective", "isPrimary": false }, { "text": "malutki", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "tiny", "pos": "adjective", "ipa": "/ˈtaɪni/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "home.carpet", "payload": { "prompt": "dywan", "accepted": ["carpet"] } },
+    { "type": "translate_ab", "conceptKey": "home.cushion", "payload": { "prompt": "poduszka", "accepted": ["cushion"] } },
+    { "type": "translate_ab", "conceptKey": "home.lamp", "payload": { "prompt": "lampa", "accepted": ["lamp"] } },
+    { "type": "translate_ab", "conceptKey": "home.plant", "payload": { "prompt": "roślina", "accepted": ["plant"] } },
+    { "type": "translate_ab", "conceptKey": "home.poster", "payload": { "prompt": "plakat", "accepted": ["poster"] } },
+    { "type": "translate_ab", "conceptKey": "home.television", "payload": { "prompt": "telewizor", "accepted": ["television", "TV"] } },
+    { "type": "translate_ab", "conceptKey": "home.shelves", "payload": { "prompt": "półki", "accepted": ["shelves"] } },
+    { "type": "translate_ab", "conceptKey": "word.object", "payload": { "prompt": "przedmiot", "accepted": ["object"] } },
+    { "type": "translate_ab", "conceptKey": "verb.relax", "payload": { "prompt": "odpoczywać", "accepted": ["relax"] } },
+    { "type": "translate_ab", "conceptKey": "adj.tiny", "payload": { "prompt": "maleńki", "accepted": ["tiny"] } },
+    { "type": "translate_ba", "conceptKey": "home.carpet", "payload": { "prompt": "carpet", "accepted": ["dywan"] } },
+    { "type": "translate_ba", "conceptKey": "home.cushion", "payload": { "prompt": "cushion", "accepted": ["poduszka", "poduszka ozdobna"] } },
+    { "type": "translate_ba", "conceptKey": "home.lamp", "payload": { "prompt": "lamp", "accepted": ["lampa"] } },
+    { "type": "translate_ba", "conceptKey": "home.plant", "payload": { "prompt": "plant", "accepted": ["roślina", "roślina doniczkowa"] } },
+    { "type": "translate_ba", "conceptKey": "home.poster", "payload": { "prompt": "poster", "accepted": ["plakat"] } },
+    { "type": "translate_ba", "conceptKey": "home.television", "payload": { "prompt": "television", "accepted": ["telewizor"] } },
+    { "type": "translate_ba", "conceptKey": "home.shelves", "payload": { "prompt": "shelves", "accepted": ["półki"] } },
+    { "type": "translate_ba", "conceptKey": "word.object", "payload": { "prompt": "object", "accepted": ["przedmiot", "rzecz"] } },
+    { "type": "translate_ba", "conceptKey": "verb.relax", "payload": { "prompt": "relax", "accepted": ["odpoczywać", "relaksować się"] } },
+    { "type": "translate_ba", "conceptKey": "adj.tiny", "payload": { "prompt": "tiny", "accepted": ["maleńki", "mały", "malutki"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — rzeczy w pokoju.",
+        "pairs": [
+          { "a": "dywan", "b": "carpet" },
+          { "a": "poduszka", "b": "cushion" },
+          { "a": "lampa", "b": "lamp" },
+          { "a": "roślina", "b": "plant" },
+          { "a": "plakat", "b": "poster" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — mój pokój.",
+        "pairs": [
+          { "a": "telewizor", "b": "television" },
+          { "a": "półki", "b": "shelves" },
+          { "a": "przedmiot", "b": "object" },
+          { "a": "odpoczywać", "b": "relax" },
+          { "a": "maleńki", "b": "tiny" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj rzecz.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "dywan", "b": "carpet" },
+          { "a": "poduszka", "b": "cushion" },
+          { "a": "lampa", "b": "lamp" },
+          { "a": "roślina", "b": "plant" },
+          { "a": "plakat", "b": "poster" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "telewizor", "b": "television" },
+          { "a": "półki", "b": "shelves" },
+          { "a": "przedmiot", "b": "object" },
+          { "a": "odpoczywać", "b": "relax" },
+          { "a": "maleńki", "b": "tiny" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "home.carpet", "points": 15, "payload": { "speak": "carpet", "lang": "en-GB", "accepted": ["carpet"] } },
+    { "type": "listening", "conceptKey": "home.lamp", "points": 15, "payload": { "speak": "lamp", "lang": "en-GB", "accepted": ["lamp"] } },
+    { "type": "listening", "conceptKey": "home.plant", "points": 15, "payload": { "speak": "plant", "lang": "en-GB", "accepted": ["plant"] } },
+    { "type": "listening", "conceptKey": "home.poster", "points": 15, "payload": { "speak": "poster", "lang": "en-GB", "accepted": ["poster"] } },
+    { "type": "listening", "conceptKey": "verb.relax", "points": 15, "payload": { "speak": "relax", "lang": "en-GB", "accepted": ["relax"] } },
+    { "type": "listening", "conceptKey": "adj.tiny", "points": 15, "payload": { "speak": "tiny", "lang": "en-GB", "accepted": ["tiny"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.carpet",
+      "payload": { "sentence": "The cat sleeps on the {{blank}} on the floor.", "options": ["carpet", "lamp", "poster", "plant"], "answer": "carpet", "translation": "Kot śpi na dywanie na podłodze." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.cushion",
+      "payload": { "sentence": "There's a pink {{blank}} on the sofa.", "options": ["cushion", "wall", "floor", "window"], "answer": "cushion", "translation": "Na sofie jest różowa poduszka." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.lamp",
+      "payload": { "sentence": "I can't see my book. Where's the {{blank}}?", "options": ["lamp", "cushion", "carpet", "poster"], "answer": "lamp", "translation": "Nie widzę mojej książki. Gdzie jest lampa?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.plant",
+      "payload": { "sentence": "This green {{blank}} needs water.", "options": ["plant", "lamp", "poster", "cushion"], "answer": "plant", "translation": "Ta zielona roślina potrzebuje wody." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.poster",
+      "payload": { "sentence": "There's a {{blank}} of my favourite singer on the wall.", "options": ["poster", "carpet", "lamp", "cushion"], "answer": "poster", "translation": "Na ścianie jest plakat z moim ulubionym piosenkarzem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.television",
+      "payload": { "sentence": "We watch films on our new {{blank}}.", "options": ["television", "carpet", "plant", "lamp"], "answer": "television", "translation": "Oglądamy filmy na naszym nowym telewizorze." }
+    },
+    {
+      "type": "fill_blank_typing",
+      "conceptKey": "home.television",
+      "points": 15,
+      "payload": { "sentence": "We watch films on our new {{blank}}.", "translation": "Oglądamy filmy na naszym nowym telewizorze.", "accepted": ["television", "TV"] }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.shelves",
+      "payload": { "sentence": "My comic books are on the {{blank}}.", "options": ["shelves", "lamps", "plants", "posters"], "answer": "shelves", "translation": "Moje komiksy są na półkach." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "verb.relax",
+      "payload": { "sentence": "I sit on the sofa and {{blank}}.", "options": ["relax", "show", "spell", "open"], "answer": "relax", "translation": "Siadam na sofie i odpoczywam." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.tiny",
+      "payload": { "sentence": "This house isn't big. It's {{blank}}!", "options": ["tiny", "long", "yummy", "happy"], "answer": "tiny", "translation": "Ten dom nie jest duży. Jest maleńki!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} a lamp on my desk.", "options": ["is", "are", "am", "be"], "answer": "is", "translation": "Na moim biurku jest lampa." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} three cushions on the bed.", "options": ["are", "is", "am", "be"], "answer": "are", "translation": "Na łóżku są trzy poduszki." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There isn't {{blank}} carpet in the kitchen.", "options": ["a", "any", "two", "some"], "answer": "a", "translation": "W kuchni nie ma dywanu." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Plakat jest na ścianie.", "tokens": ["The", "poster", "is", "on", "the", "wall."], "solution": ["The", "poster", "is", "on", "the", "wall."] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Obok sofy jest roślina.", "tokens": ["There", "is", "a", "plant", "next", "to", "the", "sofa."], "solution": ["There", "is", "a", "plant", "next", "to", "the", "sofa."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.carpet",
+      "payload": {
+        "prompt": "carpet",
+        "speak": "carpet",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-carpet.svg", "2026/rzecz-lamp.svg", "2026/rzecz-plant.svg", "2026/rzecz-television.svg"],
+        "answer": "2026/rzecz-carpet.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.cushion",
+      "payload": {
+        "prompt": "cushion",
+        "speak": "cushion",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-cushion.svg", "2026/rzecz-lamp.svg", "2026/rzecz-shelves.svg", "2026/rzecz-plant.svg"],
+        "answer": "2026/rzecz-cushion.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.lamp",
+      "payload": {
+        "prompt": "lamp",
+        "speak": "lamp",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-lamp.svg", "2026/rzecz-cushion.svg", "2026/rzecz-poster.svg", "2026/rzecz-carpet.svg"],
+        "answer": "2026/rzecz-lamp.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.plant",
+      "payload": {
+        "prompt": "plant",
+        "speak": "plant",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-plant.svg", "2026/rzecz-poster.svg", "2026/rzecz-lamp.svg", "2026/rzecz-television.svg"],
+        "answer": "2026/rzecz-plant.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.poster",
+      "payload": {
+        "prompt": "poster",
+        "speak": "poster",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-poster.svg", "2026/rzecz-cushion.svg", "2026/rzecz-plant.svg", "2026/rzecz-shelves.svg"],
+        "answer": "2026/rzecz-poster.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.television",
+      "payload": {
+        "prompt": "television",
+        "speak": "television",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-television.svg", "2026/rzecz-carpet.svg", "2026/rzecz-lamp.svg", "2026/rzecz-cushion.svg"],
+        "answer": "2026/rzecz-television.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.shelves",
+      "payload": {
+        "prompt": "shelves",
+        "speak": "shelves",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-shelves.svg", "2026/rzecz-television.svg", "2026/rzecz-carpet.svg", "2026/rzecz-plant.svg"],
+        "answer": "2026/rzecz-shelves.svg"
+      }
+    }
+  ]
+}

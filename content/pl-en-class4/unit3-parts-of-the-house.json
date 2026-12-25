@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit3", "title": "UNIT 3", "sortOrder": 4 },
+  "lesson": {
+    "slug": "4u3-parts-of-the-house",
+    "title": "Parts of the house",
+    "icon": "🏠",
+    "kind": "standard",
+    "sortOrder": 1,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "en-4-unit2/4u2-test",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "home.bathroom", "image": "2026/dom-bathroom.svg", "tags": ["🚿"], "terms": { "pl": [{ "text": "łazienka", "pos": "noun" }], "en": [{ "text": "bathroom", "pos": "noun", "ipa": "/ˈbɑːθruːm/" }] } },
+    { "key": "home.bedroom", "image": "2026/dom-bedroom.svg", "tags": ["🛌"], "terms": { "pl": [{ "text": "sypialnia", "pos": "noun" }], "en": [{ "text": "bedroom", "pos": "noun", "ipa": "/ˈbedruːm/" }] } },
+    { "key": "home.door", "image": "2026/dom-door.svg", "tags": ["🚪"], "terms": { "pl": [{ "text": "drzwi", "pos": "noun" }], "en": [{ "text": "door", "pos": "noun", "ipa": "/dɔː/" }] } },
+    { "key": "home.floor", "tags": ["🟫"], "terms": { "pl": [{ "text": "podłoga", "pos": "noun" }], "en": [{ "text": "floor", "pos": "noun", "ipa": "/flɔː/" }] } },
+    { "key": "home.garage", "image": "2026/dom-garage.svg", "tags": ["🚗"], "terms": { "pl": [{ "text": "garaż", "pos": "noun" }], "en": [{ "text": "garage", "pos": "noun", "ipa": "/ˈgærɪdʒ/" }] } },
+    { "key": "home.garden", "image": "2026/dom-garden.svg", "tags": ["🌷"], "terms": { "pl": [{ "text": "ogród", "pos": "noun" }], "en": [{ "text": "garden", "pos": "noun", "ipa": "/ˈgɑːdn/" }] } },
+    { "key": "home.kitchen", "image": "2026/dom-kitchen.svg", "tags": ["🍳"], "terms": { "pl": [{ "text": "kuchnia", "pos": "noun" }], "en": [{ "text": "kitchen", "pos": "noun", "ipa": "/ˈkɪtʃɪn/" }] } },
+    { "key": "home.living-room", "image": "2026/dom-living-room.svg", "tags": ["📺"], "terms": { "pl": [{ "text": "salon", "pos": "noun" }, { "text": "pokój dzienny", "pos": "noun", "isPrimary": false }], "en": [{ "text": "living room", "pos": "noun", "ipa": "/ˈlɪvɪŋ ruːm/" }] } },
+    { "key": "home.wall", "tags": ["🧱"], "terms": { "pl": [{ "text": "ściana", "pos": "noun" }], "en": [{ "text": "wall", "pos": "noun", "ipa": "/wɔːl/" }] } },
+    { "key": "home.window", "image": "2026/dom-window.svg", "tags": ["🪟"], "terms": { "pl": [{ "text": "okno", "pos": "noun" }], "en": [{ "text": "window", "pos": "noun", "ipa": "/ˈwɪndəʊ/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "home.bathroom", "payload": { "prompt": "łazienka", "accepted": ["bathroom"] } },
+    { "type": "translate_ab", "conceptKey": "home.bedroom", "payload": { "prompt": "sypialnia", "accepted": ["bedroom"] } },
+    { "type": "translate_ab", "conceptKey": "home.door", "payload": { "prompt": "drzwi", "accepted": ["door"] } },
+    { "type": "translate_ab", "conceptKey": "home.floor", "payload": { "prompt": "podłoga", "accepted": ["floor"] } },
+    { "type": "translate_ab", "conceptKey": "home.garage", "payload": { "prompt": "garaż", "accepted": ["garage"] } },
+    { "type": "translate_ab", "conceptKey": "home.garden", "payload": { "prompt": "ogród", "accepted": ["garden"] } },
+    { "type": "translate_ab", "conceptKey": "home.kitchen", "payload": { "prompt": "kuchnia", "accepted": ["kitchen"] } },
+    { "type": "translate_ab", "conceptKey": "home.living-room", "payload": { "prompt": "salon", "accepted": ["living room"] } },
+    { "type": "translate_ab", "conceptKey": "home.wall", "payload": { "prompt": "ściana", "accepted": ["wall"] } },
+    { "type": "translate_ab", "conceptKey": "home.window", "payload": { "prompt": "okno", "accepted": ["window"] } },
+    { "type": "translate_ba", "conceptKey": "home.bathroom", "payload": { "prompt": "bathroom", "accepted": ["łazienka"] } },
+    { "type": "translate_ba", "conceptKey": "home.bedroom", "payload": { "prompt": "bedroom", "accepted": ["sypialnia"] } },
+    { "type": "translate_ba", "conceptKey": "home.door", "payload": { "prompt": "door", "accepted": ["drzwi"] } },
+    { "type": "translate_ba", "conceptKey": "home.floor", "payload": { "prompt": "floor", "accepted": ["podłoga"] } },
+    { "type": "translate_ba", "conceptKey": "home.garage", "payload": { "prompt": "garage", "accepted": ["garaż"] } },
+    { "type": "translate_ba", "conceptKey": "home.garden", "payload": { "prompt": "garden", "accepted": ["ogród"] } },
+    { "type": "translate_ba", "conceptKey": "home.kitchen", "payload": { "prompt": "kitchen", "accepted": ["kuchnia"] } },
+    { "type": "translate_ba", "conceptKey": "home.living-room", "payload": { "prompt": "living room", "accepted": ["salon", "pokój dzienny"] } },
+    { "type": "translate_ba", "conceptKey": "home.wall", "payload": { "prompt": "wall", "accepted": ["ściana"] } },
+    { "type": "translate_ba", "conceptKey": "home.window", "payload": { "prompt": "window", "accepted": ["okno"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — pokoje i miejsca.",
+        "pairs": [
+          { "a": "łazienka", "b": "bathroom" },
+          { "a": "sypialnia", "b": "bedroom" },
+          { "a": "kuchnia", "b": "kitchen" },
+          { "a": "salon", "b": "living room" },
+          { "a": "garaż", "b": "garage" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — części domu.",
+        "pairs": [
+          { "a": "drzwi", "b": "door" },
+          { "a": "podłoga", "b": "floor" },
+          { "a": "ściana", "b": "wall" },
+          { "a": "okno", "b": "window" },
+          { "a": "ogród", "b": "garden" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj pokój.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "łazienka", "b": "bathroom" },
+          { "a": "sypialnia", "b": "bedroom" },
+          { "a": "kuchnia", "b": "kitchen" },
+          { "a": "salon", "b": "living room" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj część domu.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "drzwi", "b": "door" },
+          { "a": "podłoga", "b": "floor" },
+          { "a": "garaż", "b": "garage" },
+          { "a": "ogród", "b": "garden" },
+          { "a": "okno", "b": "window" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "home.bedroom", "points": 15, "payload": { "speak": "bedroom", "lang": "en-GB", "accepted": ["bedroom"] } },
+    { "type": "listening", "conceptKey": "home.door", "points": 15, "payload": { "speak": "door", "lang": "en-GB", "accepted": ["door"] } },
+    { "type": "listening", "conceptKey": "home.floor", "points": 15, "payload": { "speak": "floor", "lang": "en-GB", "accepted": ["floor"] } },
+    { "type": "listening", "conceptKey": "home.garden", "points": 15, "payload": { "speak": "garden", "lang": "en-GB", "accepted": ["garden"] } },
+    { "type": "listening", "conceptKey": "home.kitchen", "points": 15, "payload": { "speak": "kitchen", "lang": "en-GB", "accepted": ["kitchen"] } },
+    { "type": "listening", "conceptKey": "home.wall", "points": 15, "payload": { "speak": "wall", "lang": "en-GB", "accepted": ["wall"] } },
+    { "type": "listening", "conceptKey": "home.window", "points": 15, "payload": { "speak": "window", "lang": "en-GB", "accepted": ["window"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.bathroom",
+      "payload": { "sentence": "Wash your hands in the {{blank}}.", "options": ["bathroom", "bedroom", "garage", "living room"], "answer": "bathroom", "translation": "Umyj ręce w łazience." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.bedroom",
+      "payload": { "sentence": "I sleep in my {{blank}}.", "options": ["bedroom", "kitchen", "garage", "garden"], "answer": "bedroom", "translation": "Śpię w swojej sypialni." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.door",
+      "payload": { "sentence": "Open the {{blank}}, please. Grandma is here!", "options": ["door", "wall", "floor", "garden"], "answer": "door", "translation": "Otwórz drzwi, proszę. Babcia przyszła!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.floor",
+      "payload": { "sentence": "Your trainers are on the {{blank}}. Put them away!", "options": ["floor", "door", "garage", "window"], "answer": "floor", "translation": "Twoje buty sportowe są na podłodze. Odłóż je!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.garage",
+      "payload": { "sentence": "Dad's car is in the {{blank}}.", "options": ["garage", "bathroom", "kitchen", "bedroom"], "answer": "garage", "translation": "Samochód taty jest w garażu." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.garden",
+      "payload": { "sentence": "We play football in the {{blank}}.", "options": ["garden", "bathroom", "wall", "kitchen"], "answer": "garden", "translation": "Gramy w piłkę nożną w ogrodzie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.kitchen",
+      "payload": { "sentence": "I eat breakfast in the {{blank}}.", "options": ["kitchen", "garage", "bathroom", "wall"], "answer": "kitchen", "translation": "Jem śniadanie w kuchni." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.living-room",
+      "payload": { "sentence": "We watch films in the {{blank}}.", "options": ["living room", "garage", "bathroom", "garden"], "answer": "living room", "translation": "Oglądamy filmy w salonie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.wall",
+      "payload": { "sentence": "There is a clock on the {{blank}}.", "options": ["wall", "garden", "garage", "bedroom"], "answer": "wall", "translation": "Na ścianie jest zegar." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.window",
+      "payload": { "sentence": "It's cold. Close the {{blank}}, please.", "options": ["window", "floor", "wall", "garden"], "answer": "window", "translation": "Zimno. Zamknij okno, proszę." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "The kitchen {{blank}} big.", "options": ["is", "are", "am", "be"], "answer": "is", "translation": "Kuchnia jest duża." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "The windows {{blank}} small.", "options": ["are", "is", "am", "be"], "answer": "are", "translation": "Okna są małe." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Mój dom jest duży.", "tokens": ["My", "house", "is", "big."], "solution": ["My", "house", "is", "big."] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Drzwi są białe.", "tokens": ["The", "door", "is", "white."], "solution": ["The", "door", "is", "white."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.bathroom",
+      "payload": {
+        "prompt": "bathroom",
+        "speak": "bathroom",
+        "lang": "en-GB",
+        "options": ["2026/dom-bathroom.svg", "2026/dom-kitchen.svg", "2026/dom-garage.svg", "2026/dom-garden.svg"],
+        "answer": "2026/dom-bathroom.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.bedroom",
+      "payload": {
+        "prompt": "bedroom",
+        "speak": "bedroom",
+        "lang": "en-GB",
+        "options": ["2026/dom-bedroom.svg", "2026/dom-kitchen.svg", "2026/dom-garage.svg", "2026/dom-bathroom.svg"],
+        "answer": "2026/dom-bedroom.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.door",
+      "payload": {
+        "prompt": "door",
+        "speak": "door",
+        "lang": "en-GB",
+        "options": ["2026/dom-door.svg", "2026/dom-window.svg", "2026/dom-garden.svg", "2026/dom-garage.svg"],
+        "answer": "2026/dom-door.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.garage",
+      "payload": {
+        "prompt": "garage",
+        "speak": "garage",
+        "lang": "en-GB",
+        "options": ["2026/dom-garage.svg", "2026/dom-garden.svg", "2026/dom-living-room.svg", "2026/dom-door.svg"],
+        "answer": "2026/dom-garage.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.garden",
+      "payload": {
+        "prompt": "garden",
+        "speak": "garden",
+        "lang": "en-GB",
+        "options": ["2026/dom-garden.svg", "2026/dom-garage.svg", "2026/dom-bedroom.svg", "2026/dom-window.svg"],
+        "answer": "2026/dom-garden.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.kitchen",
+      "payload": {
+        "prompt": "kitchen",
+        "speak": "kitchen",
+        "lang": "en-GB",
+        "options": ["2026/dom-kitchen.svg", "2026/dom-bathroom.svg", "2026/dom-living-room.svg", "2026/dom-garden.svg"],
+        "answer": "2026/dom-kitchen.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.living-room",
+      "payload": {
+        "prompt": "living room",
+        "speak": "living room",
+        "lang": "en-GB",
+        "options": ["2026/dom-living-room.svg", "2026/dom-bedroom.svg", "2026/dom-kitchen.svg", "2026/dom-garage.svg"],
+        "answer": "2026/dom-living-room.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.window",
+      "payload": {
+        "prompt": "window",
+        "speak": "window",
+        "lang": "en-GB",
+        "options": ["2026/dom-window.svg", "2026/dom-door.svg", "2026/dom-garden.svg", "2026/dom-bathroom.svg"],
+        "answer": "2026/dom-window.svg"
+      }
+    }
+  ]
+}

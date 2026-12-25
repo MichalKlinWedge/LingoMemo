@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit3", "title": "UNIT 3", "sortOrder": 4 },
+  "lesson": {
+    "slug": "4u3-inside-the-house",
+    "title": "Inside the house",
+    "icon": "🛋️",
+    "kind": "standard",
+    "sortOrder": 2,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u3-parts-of-the-house",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "home.armchair", "image": "2026/rzecz-armchair.svg", "tags": ["💺"], "terms": { "pl": [{ "text": "fotel", "pos": "noun" }], "en": [{ "text": "armchair", "pos": "noun", "ipa": "/ˈɑːmtʃeə/" }] } },
+    { "key": "home.bath", "image": "2026/rzecz-bath.svg", "tags": ["🛁"], "terms": { "pl": [{ "text": "wanna", "pos": "noun" }], "en": [{ "text": "bath", "pos": "noun", "ipa": "/bɑːθ/" }] } },
+    { "key": "home.bed", "image": "2026/rzecz-bed.svg", "tags": ["🛏️"], "terms": { "pl": [{ "text": "łóżko", "pos": "noun" }], "en": [{ "text": "bed", "pos": "noun", "ipa": "/bed/" }] } },
+    { "key": "room.chair", "image": "2026/rzecz-chair.svg", "tags": ["🪑"], "terms": { "pl": [{ "text": "krzesło", "pos": "noun" }], "en": [{ "text": "chair", "pos": "noun", "ipa": "/tʃeə/", "forms": [{ "label": "liczba mnoga", "text": "chairs" }] }] } },
+    { "key": "home.desk", "image": "2026/rzecz-desk.svg", "tags": ["✏️"], "terms": { "pl": [{ "text": "biurko", "pos": "noun" }, { "text": "ławka", "pos": "noun", "isPrimary": false }], "en": [{ "text": "desk", "pos": "noun", "ipa": "/desk/" }] } },
+    { "key": "home.fridge", "image": "2026/rzecz-fridge.svg", "tags": ["🧊"], "terms": { "pl": [{ "text": "lodówka", "pos": "noun" }], "en": [{ "text": "fridge", "pos": "noun", "ipa": "/frɪdʒ/" }] } },
+    { "key": "home.sofa", "image": "2026/rzecz-sofa.svg", "tags": ["🛋️"], "terms": { "pl": [{ "text": "sofa", "pos": "noun" }, { "text": "kanapa", "pos": "noun", "isPrimary": false }], "en": [{ "text": "sofa", "pos": "noun", "ipa": "/ˈsəʊfə/" }] } },
+    { "key": "spell.table", "image": "2026/rzecz-table.svg", "tags": ["🍽️"], "terms": { "pl": [{ "text": "stół", "pos": "noun" }], "en": [{ "text": "table", "pos": "noun", "ipa": "/ˈteɪbəl/" }] } },
+    { "key": "home.wardrobe", "image": "2026/rzecz-wardrobe.svg", "tags": ["👗"], "terms": { "pl": [{ "text": "szafa", "pos": "noun" }], "en": [{ "text": "wardrobe", "pos": "noun", "ipa": "/ˈwɔːdrəʊb/" }] } },
+    { "key": "adv.inside", "tags": ["📥"], "terms": { "pl": [{ "text": "wewnątrz", "pos": "adverb" }, { "text": "w środku", "pos": "adverb", "isPrimary": false }], "en": [{ "text": "inside", "pos": "adverb", "ipa": "/ɪnˈsaɪd/" }] } },
+    { "key": "word.part", "tags": ["🧩"], "terms": { "pl": [{ "text": "część", "pos": "noun" }], "en": [{ "text": "part", "pos": "noun", "ipa": "/pɑːt/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "home.armchair", "payload": { "prompt": "fotel", "accepted": ["armchair"] } },
+    { "type": "translate_ab", "conceptKey": "home.bath", "payload": { "prompt": "wanna", "accepted": ["bath"] } },
+    { "type": "translate_ab", "conceptKey": "home.bed", "payload": { "prompt": "łóżko", "accepted": ["bed"] } },
+    { "type": "translate_ab", "conceptKey": "room.chair", "payload": { "prompt": "krzesło", "accepted": ["chair"] } },
+    { "type": "translate_ab", "conceptKey": "home.desk", "payload": { "prompt": "biurko", "accepted": ["desk"] } },
+    { "type": "translate_ab", "conceptKey": "home.fridge", "payload": { "prompt": "lodówka", "accepted": ["fridge"] } },
+    { "type": "translate_ab", "conceptKey": "home.sofa", "payload": { "prompt": "sofa", "accepted": ["sofa"] } },
+    { "type": "translate_ab", "conceptKey": "spell.table", "payload": { "prompt": "stół", "accepted": ["table"] } },
+    { "type": "translate_ab", "conceptKey": "home.wardrobe", "payload": { "prompt": "szafa", "accepted": ["wardrobe"] } },
+    { "type": "translate_ab", "conceptKey": "adv.inside", "payload": { "prompt": "wewnątrz", "accepted": ["inside"] } },
+    { "type": "translate_ab", "conceptKey": "word.part", "payload": { "prompt": "część", "accepted": ["part"] } },
+    { "type": "translate_ba", "conceptKey": "home.armchair", "payload": { "prompt": "armchair", "accepted": ["fotel"] } },
+    { "type": "translate_ba", "conceptKey": "home.bath", "payload": { "prompt": "bath", "accepted": ["wanna"] } },
+    { "type": "translate_ba", "conceptKey": "home.bed", "payload": { "prompt": "bed", "accepted": ["łóżko"] } },
+    { "type": "translate_ba", "conceptKey": "room.chair", "payload": { "prompt": "chair", "accepted": ["krzesło"] } },
+    { "type": "translate_ba", "conceptKey": "home.desk", "payload": { "prompt": "desk", "accepted": ["biurko", "ławka"] } },
+    { "type": "translate_ba", "conceptKey": "home.fridge", "payload": { "prompt": "fridge", "accepted": ["lodówka"] } },
+    { "type": "translate_ba", "conceptKey": "home.sofa", "payload": { "prompt": "sofa", "accepted": ["sofa", "kanapa"] } },
+    { "type": "translate_ba", "conceptKey": "spell.table", "payload": { "prompt": "table", "accepted": ["stół"] } },
+    { "type": "translate_ba", "conceptKey": "home.wardrobe", "payload": { "prompt": "wardrobe", "accepted": ["szafa"] } },
+    { "type": "translate_ba", "conceptKey": "adv.inside", "payload": { "prompt": "inside", "accepted": ["wewnątrz", "w środku"] } },
+    { "type": "translate_ba", "conceptKey": "word.part", "payload": { "prompt": "part", "accepted": ["część"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — meble.",
+        "pairs": [
+          { "a": "fotel", "b": "armchair" },
+          { "a": "łóżko", "b": "bed" },
+          { "a": "krzesło", "b": "chair" },
+          { "a": "biurko", "b": "desk" },
+          { "a": "szafa", "b": "wardrobe" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — co jest w domu.",
+        "pairs": [
+          { "a": "wanna", "b": "bath" },
+          { "a": "lodówka", "b": "fridge" },
+          { "a": "sofa", "b": "sofa" },
+          { "a": "stół", "b": "table" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj mebel.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "fotel", "b": "armchair" },
+          { "a": "łóżko", "b": "bed" },
+          { "a": "biurko", "b": "desk" },
+          { "a": "szafa", "b": "wardrobe" },
+          { "a": "stół", "b": "table" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "wanna", "b": "bath" },
+          { "a": "lodówka", "b": "fridge" },
+          { "a": "krzesło", "b": "chair" },
+          { "a": "część", "b": "part" },
+          { "a": "wewnątrz", "b": "inside" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "home.bath", "points": 15, "payload": { "speak": "bath", "lang": "en-GB", "accepted": ["bath"] } },
+    { "type": "listening", "conceptKey": "home.bed", "points": 15, "payload": { "speak": "bed", "lang": "en-GB", "accepted": ["bed"] } },
+    { "type": "listening", "conceptKey": "room.chair", "points": 15, "payload": { "speak": "chair", "lang": "en-GB", "accepted": ["chair"] } },
+    { "type": "listening", "conceptKey": "home.desk", "points": 15, "payload": { "speak": "desk", "lang": "en-GB", "accepted": ["desk"] } },
+    { "type": "listening", "conceptKey": "home.fridge", "points": 15, "payload": { "speak": "fridge", "lang": "en-GB", "accepted": ["fridge"] } },
+    { "type": "listening", "conceptKey": "home.sofa", "points": 15, "payload": { "speak": "sofa", "lang": "en-GB", "accepted": ["sofa"] } },
+    { "type": "listening", "conceptKey": "spell.table", "points": 15, "payload": { "speak": "table", "lang": "en-GB", "accepted": ["table"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.armchair",
+      "payload": { "sentence": "Grandpa sits in his big {{blank}} and reads a book.", "options": ["armchair", "fridge", "wardrobe", "desk"], "answer": "armchair", "translation": "Dziadek siedzi w swoim dużym fotelu i czyta książkę." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.bath",
+      "payload": { "sentence": "The water in the {{blank}} is warm.", "options": ["bath", "desk", "sofa", "wardrobe"], "answer": "bath", "translation": "Woda w wannie jest ciepła." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.bed",
+      "payload": { "sentence": "I sleep in a big {{blank}}.", "options": ["bed", "fridge", "bath", "table"], "answer": "bed", "translation": "Śpię w dużym łóżku." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "room.chair",
+      "payload": { "sentence": "Sit on this {{blank}}, please.", "options": ["chair", "fridge", "wardrobe", "window"], "answer": "chair", "translation": "Usiądź na tym krześle, proszę." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.desk",
+      "payload": { "sentence": "I do my homework at my {{blank}}.", "options": ["desk", "bath", "fridge", "wardrobe"], "answer": "desk", "translation": "Odrabiam lekcje przy biurku." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.fridge",
+      "payload": { "sentence": "The sandwiches are cold. They're in the {{blank}}.", "options": ["fridge", "wardrobe", "armchair", "desk"], "answer": "fridge", "translation": "Kanapki są zimne. Są w lodówce." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.sofa",
+      "payload": { "sentence": "Mum and Dad sit on the {{blank}} and watch a film.", "options": ["sofa", "fridge", "wardrobe", "window"], "answer": "sofa", "translation": "Mama i tata siedzą na sofie i oglądają film." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "spell.table",
+      "payload": { "sentence": "The birthday cake is on the {{blank}}.", "options": ["table", "bath", "window", "garden"], "answer": "table", "translation": "Tort urodzinowy jest na stole." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.wardrobe",
+      "payload": { "sentence": "My jackets and trousers are in the {{blank}}.", "options": ["wardrobe", "fridge", "bath", "table"], "answer": "wardrobe", "translation": "Moje kurtki i spodnie są w szafie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adv.inside",
+      "payload": { "sentence": "It's cold in the garden, but it's warm {{blank}}.", "options": ["inside", "part", "table", "wall"], "answer": "inside", "translation": "W ogrodzie jest zimno, ale wewnątrz jest ciepło." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "word.part",
+      "payload": { "sentence": "The kitchen is a {{blank}} of the house.", "options": ["part", "wall", "bed", "chair"], "answer": "part", "translation": "Kuchnia to część domu." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "This sofa {{blank}} new.", "options": ["is", "are", "am", "be"], "answer": "is", "translation": "Ta sofa jest nowa." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "These chairs {{blank}} old.", "options": ["are", "is", "am", "be"], "answer": "are", "translation": "Te krzesła są stare." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Moje biurko jest brązowe.", "tokens": ["My", "desk", "is", "brown."], "solution": ["My", "desk", "is", "brown."] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Lodówka jest w kuchni.", "tokens": ["The", "fridge", "is", "in", "the", "kitchen."], "solution": ["The", "fridge", "is", "in", "the", "kitchen."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.armchair",
+      "payload": {
+        "prompt": "armchair",
+        "speak": "armchair",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-armchair.svg", "2026/rzecz-fridge.svg", "2026/rzecz-table.svg", "2026/rzecz-bath.svg"],
+        "answer": "2026/rzecz-armchair.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.bath",
+      "payload": {
+        "prompt": "bath",
+        "speak": "bath",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-bath.svg", "2026/rzecz-bed.svg", "2026/rzecz-wardrobe.svg", "2026/rzecz-chair.svg"],
+        "answer": "2026/rzecz-bath.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.bed",
+      "payload": {
+        "prompt": "bed",
+        "speak": "bed",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-bed.svg", "2026/rzecz-fridge.svg", "2026/rzecz-desk.svg", "2026/rzecz-bath.svg"],
+        "answer": "2026/rzecz-bed.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "room.chair",
+      "payload": {
+        "prompt": "chair",
+        "speak": "chair",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-chair.svg", "2026/rzecz-sofa.svg", "2026/rzecz-wardrobe.svg", "2026/rzecz-fridge.svg"],
+        "answer": "2026/rzecz-chair.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.desk",
+      "payload": {
+        "prompt": "desk",
+        "speak": "desk",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-desk.svg", "2026/rzecz-bed.svg", "2026/rzecz-sofa.svg", "2026/rzecz-fridge.svg"],
+        "answer": "2026/rzecz-desk.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.fridge",
+      "payload": {
+        "prompt": "fridge",
+        "speak": "fridge",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-fridge.svg", "2026/rzecz-armchair.svg", "2026/rzecz-table.svg", "2026/rzecz-bath.svg"],
+        "answer": "2026/rzecz-fridge.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.sofa",
+      "payload": {
+        "prompt": "sofa",
+        "speak": "sofa",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-sofa.svg", "2026/rzecz-table.svg", "2026/rzecz-wardrobe.svg", "2026/rzecz-bath.svg"],
+        "answer": "2026/rzecz-sofa.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "spell.table",
+      "payload": {
+        "prompt": "table",
+        "speak": "table",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-table.svg", "2026/rzecz-sofa.svg", "2026/rzecz-bed.svg", "2026/rzecz-fridge.svg"],
+        "answer": "2026/rzecz-table.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.wardrobe",
+      "payload": {
+        "prompt": "wardrobe",
+        "speak": "wardrobe",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-wardrobe.svg", "2026/rzecz-bed.svg", "2026/rzecz-chair.svg", "2026/rzecz-sofa.svg"],
+        "answer": "2026/rzecz-wardrobe.svg"
+      }
+    }
+  ]
+}

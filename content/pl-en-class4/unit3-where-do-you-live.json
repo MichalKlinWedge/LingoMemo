@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit3", "title": "UNIT 3", "sortOrder": 4 },
+  "lesson": {
+    "slug": "4u3-where-do-you-live",
+    "title": "Where do you live?",
+    "icon": "🏘️",
+    "kind": "standard",
+    "sortOrder": 7,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u3-household-objects",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "house.flat", "tags": ["🔑"], "terms": { "pl": [{ "text": "mieszkanie", "pos": "noun" }], "en": [{ "text": "flat", "pos": "noun", "ipa": "/flæt/" }] } },
+    { "key": "house.block-of-flats", "image": "2026/dom-block-of-flats.svg", "tags": ["🏢"], "terms": { "pl": [{ "text": "blok mieszkalny", "pos": "noun" }, { "text": "blok", "pos": "noun", "isPrimary": false }], "en": [{ "text": "block of flats", "pos": "noun", "ipa": "/blɒk əv ˈflæts/" }] } },
+    { "key": "house.cottage", "image": "2026/dom-cottage.svg", "tags": ["🛖"], "terms": { "pl": [{ "text": "domek na wsi", "pos": "noun" }, { "text": "domek", "pos": "noun", "isPrimary": false }, { "text": "chata", "pos": "noun", "isPrimary": false }], "en": [{ "text": "cottage", "pos": "noun", "ipa": "/ˈkɒtɪdʒ/" }] } },
+    { "key": "house.houseboat", "image": "2026/dom-houseboat.svg", "tags": ["🛥️"], "terms": { "pl": [{ "text": "łódź mieszkalna", "pos": "noun" }, { "text": "barka mieszkalna", "pos": "noun", "isPrimary": false }], "en": [{ "text": "houseboat", "pos": "noun", "ipa": "/ˈhaʊsbəʊt/" }] } },
+    { "key": "house.tree-house", "image": "2026/dom-tree-house.svg", "tags": ["🌳"], "terms": { "pl": [{ "text": "domek na drzewie", "pos": "noun" }], "en": [{ "text": "tree-house", "pos": "noun", "ipa": "/ˈtriː haʊs/" }, { "text": "treehouse", "pos": "noun", "isPrimary": false }] } },
+    { "key": "place.city", "image": "2026/dom-city.svg", "tags": ["🏙️"], "terms": { "pl": [{ "text": "miasto", "pos": "noun" }], "en": [{ "text": "city", "pos": "noun", "ipa": "/ˈsɪti/" }] } },
+    { "key": "place.country", "image": "2026/dom-country.svg", "tags": ["🚜"], "terms": { "pl": [{ "text": "wieś", "pos": "noun" }, { "text": "kraj", "pos": "noun", "isPrimary": false }], "en": [{ "text": "country", "pos": "noun", "ipa": "/ˈkʌntri/" }] } },
+    { "key": "word.view", "tags": ["🌄"], "terms": { "pl": [{ "text": "widok", "pos": "noun" }], "en": [{ "text": "view", "pos": "noun", "ipa": "/vjuː/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "house.flat", "payload": { "prompt": "mieszkanie", "accepted": ["flat"] } },
+    { "type": "translate_ab", "conceptKey": "house.block-of-flats", "payload": { "prompt": "blok mieszkalny", "accepted": ["block of flats"] } },
+    { "type": "translate_ab", "conceptKey": "house.cottage", "payload": { "prompt": "domek na wsi", "accepted": ["cottage"] } },
+    { "type": "translate_ab", "conceptKey": "house.houseboat", "payload": { "prompt": "łódź mieszkalna", "accepted": ["houseboat"] } },
+    { "type": "translate_ab", "conceptKey": "house.tree-house", "payload": { "prompt": "domek na drzewie", "accepted": ["tree-house", "treehouse"] } },
+    { "type": "translate_ab", "conceptKey": "place.city", "payload": { "prompt": "miasto", "accepted": ["city"] } },
+    { "type": "translate_ab", "conceptKey": "place.country", "payload": { "prompt": "wieś", "accepted": ["country"] } },
+    { "type": "translate_ab", "conceptKey": "word.view", "payload": { "prompt": "widok", "accepted": ["view"] } },
+    { "type": "translate_ba", "conceptKey": "house.flat", "payload": { "prompt": "flat", "accepted": ["mieszkanie"] } },
+    { "type": "translate_ba", "conceptKey": "house.block-of-flats", "payload": { "prompt": "block of flats", "accepted": ["blok mieszkalny", "blok"] } },
+    { "type": "translate_ba", "conceptKey": "house.cottage", "payload": { "prompt": "cottage", "accepted": ["domek na wsi", "domek", "chata"] } },
+    { "type": "translate_ba", "conceptKey": "house.houseboat", "payload": { "prompt": "houseboat", "accepted": ["łódź mieszkalna", "barka mieszkalna"] } },
+    { "type": "translate_ba", "conceptKey": "house.tree-house", "payload": { "prompt": "tree-house", "accepted": ["domek na drzewie"] } },
+    { "type": "translate_ba", "conceptKey": "place.city", "payload": { "prompt": "city", "accepted": ["miasto"] } },
+    { "type": "translate_ba", "conceptKey": "place.country", "payload": { "prompt": "country", "accepted": ["wieś", "kraj"] } },
+    { "type": "translate_ba", "conceptKey": "word.view", "payload": { "prompt": "view", "accepted": ["widok"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — gdzie mieszkają ludzie.",
+        "pairs": [
+          { "a": "mieszkanie", "b": "flat" },
+          { "a": "domek na wsi", "b": "cottage" },
+          { "a": "łódź mieszkalna", "b": "houseboat" },
+          { "a": "domek na drzewie", "b": "tree-house" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — okolica.",
+        "pairs": [
+          { "a": "miasto", "b": "city" },
+          { "a": "wieś", "b": "country" },
+          { "a": "widok", "b": "view" },
+          { "a": "ulica", "b": "street" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — rodzaje domów.",
+        "pairs": [
+          { "a": "dom wolnostojący", "b": "detached house" },
+          { "a": "bliźniak", "b": "semi-detached house" },
+          { "a": "szeregowiec", "b": "terraced house" },
+          { "a": "blok mieszkalny", "b": "block of flats" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj dom.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "mieszkanie", "b": "flat" },
+          { "a": "blok mieszkalny", "b": "block of flats" },
+          { "a": "domek na wsi", "b": "cottage" },
+          { "a": "łódź mieszkalna", "b": "houseboat" },
+          { "a": "domek na drzewie", "b": "tree-house" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "miasto", "b": "city" },
+          { "a": "wieś", "b": "country" },
+          { "a": "widok", "b": "view" },
+          { "a": "mieszkanie", "b": "flat" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "house.flat", "points": 15, "payload": { "speak": "flat", "lang": "en-GB", "accepted": ["flat"] } },
+    { "type": "listening", "conceptKey": "house.cottage", "points": 15, "payload": { "speak": "cottage", "lang": "en-GB", "accepted": ["cottage"] } },
+    { "type": "listening", "conceptKey": "place.city", "points": 15, "payload": { "speak": "city", "lang": "en-GB", "accepted": ["city"] } },
+    { "type": "listening", "conceptKey": "place.country", "points": 15, "payload": { "speak": "country", "lang": "en-GB", "accepted": ["country"] } },
+    { "type": "listening", "conceptKey": "word.view", "points": 15, "payload": { "speak": "view", "lang": "en-GB", "accepted": ["view"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "house.flat",
+      "payload": { "sentence": "We live in a small {{blank}} with two bedrooms.", "options": ["flat", "fridge", "street", "garden"], "answer": "flat", "translation": "Mieszkamy w małym mieszkaniu z dwiema sypialniami." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "house.block-of-flats",
+      "payload": { "sentence": "There are forty flats in this {{blank}}.", "options": ["block of flats", "houseboat", "tree-house", "cottage"], "answer": "block of flats", "translation": "W tym bloku jest czterdzieści mieszkań." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "house.cottage",
+      "payload": { "sentence": "Granny's {{blank}} is small and old. It's in the country.", "options": ["cottage", "city", "street", "view"], "answer": "cottage", "translation": "Domek babci jest mały i stary. Jest na wsi." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "house.houseboat",
+      "payload": { "sentence": "My uncle lives on a {{blank}} on the river.", "options": ["houseboat", "cottage", "flat", "street"], "answer": "houseboat", "translation": "Mój wujek mieszka na łodzi mieszkalnej na rzece." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "house.tree-house",
+      "payload": { "sentence": "There's a {{blank}} in the big tree. We play there!", "options": ["tree-house", "houseboat", "city", "street"], "answer": "tree-house", "translation": "Na dużym drzewie jest domek. Bawimy się tam!" }
+    },
+    {
+      "type": "fill_blank_typing",
+      "conceptKey": "house.tree-house",
+      "points": 15,
+      "payload": { "sentence": "There's a {{blank}} in the big tree. We play there!", "translation": "Na dużym drzewie jest domek. Bawimy się tam!", "accepted": ["tree-house", "treehouse"] }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "place.city",
+      "payload": { "sentence": "There are lots of streets and shops in the {{blank}}.", "options": ["city", "fridge", "tree-house", "cottage"], "answer": "city", "translation": "W mieście jest dużo ulic i sklepów." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "place.country",
+      "payload": { "sentence": "There are lots of farms in the {{blank}}.", "options": ["country", "houseboat", "flat", "bathroom"], "answer": "country", "translation": "Na wsi jest dużo gospodarstw." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "word.view",
+      "payload": { "sentence": "I like the {{blank}} from this window.", "options": ["view", "door", "wall", "carpet"], "answer": "view", "translation": "Podoba mi się widok z tego okna." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} two bedrooms in our flat.", "options": ["are", "is", "am", "be"], "answer": "are", "translation": "W naszym mieszkaniu są dwie sypialnie." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} a garden behind the cottage.", "options": ["is", "are", "am", "be"], "answer": "is", "translation": "Za domkiem jest ogród." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "I {{blank}} in a big city.", "options": ["live", "is", "am", "are"], "answer": "live", "translation": "Mieszkam w dużym mieście." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Mieszkam w mieszkaniu.", "tokens": ["I", "live", "in", "a", "flat."], "solution": ["I", "live", "in", "a", "flat."] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Nasz dom jest na wsi.", "tokens": ["Our", "house", "is", "in", "the", "country."], "solution": ["Our", "house", "is", "in", "the", "country."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "house.block-of-flats",
+      "payload": {
+        "prompt": "block of flats",
+        "speak": "block of flats",
+        "lang": "en-GB",
+        "options": ["2026/dom-block-of-flats.svg", "2026/dom-cottage.svg", "2026/dom-houseboat.svg", "2026/dom-tree-house.svg"],
+        "answer": "2026/dom-block-of-flats.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "house.cottage",
+      "payload": {
+        "prompt": "cottage",
+        "speak": "cottage",
+        "lang": "en-GB",
+        "options": ["2026/dom-cottage.svg", "2026/dom-block-of-flats.svg", "2026/dom-houseboat.svg", "2026/dom-terraced-house.svg"],
+        "answer": "2026/dom-cottage.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "house.houseboat",
+      "payload": {
+        "prompt": "houseboat",
+        "speak": "houseboat",
+        "lang": "en-GB",
+        "options": ["2026/dom-houseboat.svg", "2026/dom-tree-house.svg", "2026/dom-cottage.svg", "2026/dom-block-of-flats.svg"],
+        "answer": "2026/dom-houseboat.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "house.tree-house",
+      "payload": {
+        "prompt": "tree-house",
+        "speak": "tree-house",
+        "lang": "en-GB",
+        "options": ["2026/dom-tree-house.svg", "2026/dom-houseboat.svg", "2026/dom-block-of-flats.svg", "2026/dom-semi-detached-house.svg"],
+        "answer": "2026/dom-tree-house.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "place.city",
+      "payload": {
+        "prompt": "city",
+        "speak": "city",
+        "lang": "en-GB",
+        "options": ["2026/dom-city.svg", "2026/dom-country.svg", "2026/dom-houseboat.svg", "2026/dom-tree-house.svg"],
+        "answer": "2026/dom-city.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "place.country",
+      "payload": {
+        "prompt": "country",
+        "speak": "country",
+        "lang": "en-GB",
+        "options": ["2026/dom-country.svg", "2026/dom-city.svg", "2026/dom-houseboat.svg", "2026/dom-block-of-flats.svg"],
+        "answer": "2026/dom-country.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "payload": {
+        "prompt": "detached house",
+        "speak": "detached house",
+        "lang": "en-GB",
+        "options": ["2026/dom-detached-house.svg", "2026/dom-terraced-house.svg", "2026/dom-block-of-flats.svg", "2026/dom-houseboat.svg"],
+        "answer": "2026/dom-detached-house.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "payload": {
+        "prompt": "semi-detached house",
+        "speak": "semi-detached house",
+        "lang": "en-GB",
+        "options": ["2026/dom-semi-detached-house.svg", "2026/dom-terraced-house.svg", "2026/dom-detached-house.svg", "2026/dom-block-of-flats.svg"],
+        "answer": "2026/dom-semi-detached-house.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "payload": {
+        "prompt": "terraced house",
+        "speak": "terraced house",
+        "lang": "en-GB",
+        "options": ["2026/dom-terraced-house.svg", "2026/dom-semi-detached-house.svg", "2026/dom-cottage.svg", "2026/dom-tree-house.svg"],
+        "answer": "2026/dom-terraced-house.svg"
+      }
+    }
+  ]
+}

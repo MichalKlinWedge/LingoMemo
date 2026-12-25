@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit3", "title": "UNIT 3", "sortOrder": 4 },
+  "lesson": {
+    "slug": "4u3-test",
+    "title": "Test: In the house",
+    "icon": "🏁",
+    "kind": "standard",
+    "sortOrder": 8,
+    "xpReward": 100,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u3-where-do-you-live",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "home.kitchen", "image": "2026/dom-kitchen.svg", "tags": ["🍳"], "terms": { "pl": [{ "text": "kuchnia", "pos": "noun" }], "en": [{ "text": "kitchen", "pos": "noun", "ipa": "/ˈkɪtʃɪn/" }] } },
+    { "key": "home.bathroom", "image": "2026/dom-bathroom.svg", "tags": ["🚿"], "terms": { "pl": [{ "text": "łazienka", "pos": "noun" }], "en": [{ "text": "bathroom", "pos": "noun", "ipa": "/ˈbɑːθruːm/" }] } },
+    { "key": "home.living-room", "image": "2026/dom-living-room.svg", "tags": ["📺"], "terms": { "pl": [{ "text": "salon", "pos": "noun" }, { "text": "pokój dzienny", "pos": "noun", "isPrimary": false }], "en": [{ "text": "living room", "pos": "noun", "ipa": "/ˈlɪvɪŋ ruːm/" }] } },
+    { "key": "home.garden", "image": "2026/dom-garden.svg", "tags": ["🌷"], "terms": { "pl": [{ "text": "ogród", "pos": "noun" }], "en": [{ "text": "garden", "pos": "noun", "ipa": "/ˈgɑːdn/" }] } },
+    { "key": "home.fridge", "image": "2026/rzecz-fridge.svg", "tags": ["🧊"], "terms": { "pl": [{ "text": "lodówka", "pos": "noun" }], "en": [{ "text": "fridge", "pos": "noun", "ipa": "/frɪdʒ/" }] } },
+    { "key": "home.wardrobe", "image": "2026/rzecz-wardrobe.svg", "tags": ["👗"], "terms": { "pl": [{ "text": "szafa", "pos": "noun" }], "en": [{ "text": "wardrobe", "pos": "noun", "ipa": "/ˈwɔːdrəʊb/" }] } },
+    { "key": "home.sofa", "image": "2026/rzecz-sofa.svg", "tags": ["🛋️"], "terms": { "pl": [{ "text": "sofa", "pos": "noun" }, { "text": "kanapa", "pos": "noun", "isPrimary": false }], "en": [{ "text": "sofa", "pos": "noun", "ipa": "/ˈsəʊfə/" }] } },
+    { "key": "home.lamp", "image": "2026/rzecz-lamp.svg", "tags": ["💡"], "terms": { "pl": [{ "text": "lampa", "pos": "noun" }], "en": [{ "text": "lamp", "pos": "noun", "ipa": "/læmp/" }] } },
+    { "key": "home.cushion", "image": "2026/rzecz-cushion.svg", "tags": ["🛋️"], "terms": { "pl": [{ "text": "poduszka", "pos": "noun" }, { "text": "poduszka ozdobna", "pos": "noun", "isPrimary": false }], "en": [{ "text": "cushion", "pos": "noun", "ipa": "/ˈkʊʃən/" }] } },
+    { "key": "prep.under", "image": "2026/przyimek-under.svg", "tags": ["⬇️"], "terms": { "pl": [{ "text": "pod", "pos": "other" }], "en": [{ "text": "under", "pos": "other", "ipa": "/ˈʌndə/" }] } },
+    { "key": "prep.next-to", "image": "2026/przyimek-next-to.svg", "tags": ["👫"], "terms": { "pl": [{ "text": "obok", "pos": "other" }], "en": [{ "text": "next to", "pos": "other", "ipa": "/ˈnekst tə/" }] } },
+    { "key": "prep.behind", "image": "2026/przyimek-behind.svg", "tags": ["🙈"], "terms": { "pl": [{ "text": "za", "pos": "other" }], "en": [{ "text": "behind", "pos": "other", "ipa": "/bɪˈhaɪnd/" }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "home.kitchen", "payload": { "prompt": "kuchnia", "accepted": ["kitchen"] } },
+    { "type": "translate_ab", "conceptKey": "home.bathroom", "payload": { "prompt": "łazienka", "accepted": ["bathroom"] } },
+    { "type": "translate_ab", "conceptKey": "home.living-room", "payload": { "prompt": "salon", "accepted": ["living room"] } },
+    { "type": "translate_ab", "conceptKey": "home.garden", "payload": { "prompt": "ogród", "accepted": ["garden"] } },
+    { "type": "translate_ab", "conceptKey": "home.fridge", "payload": { "prompt": "lodówka", "accepted": ["fridge"] } },
+    { "type": "translate_ab", "conceptKey": "home.wardrobe", "payload": { "prompt": "szafa", "accepted": ["wardrobe"] } },
+    { "type": "translate_ab", "conceptKey": "home.sofa", "payload": { "prompt": "sofa", "accepted": ["sofa"] } },
+    { "type": "translate_ab", "conceptKey": "home.lamp", "payload": { "prompt": "lampa", "accepted": ["lamp"] } },
+    { "type": "translate_ab", "conceptKey": "home.cushion", "payload": { "prompt": "poduszka", "accepted": ["cushion"] } },
+    { "type": "translate_ab", "conceptKey": "prep.under", "payload": { "prompt": "pod", "accepted": ["under"] } },
+    { "type": "translate_ab", "conceptKey": "prep.next-to", "payload": { "prompt": "obok", "accepted": ["next to"] } },
+    { "type": "translate_ab", "conceptKey": "prep.behind", "payload": { "prompt": "za", "accepted": ["behind"] } },
+    { "type": "translate_ba", "conceptKey": "home.kitchen", "payload": { "prompt": "kitchen", "accepted": ["kuchnia"] } },
+    { "type": "translate_ba", "conceptKey": "home.bathroom", "payload": { "prompt": "bathroom", "accepted": ["łazienka"] } },
+    { "type": "translate_ba", "conceptKey": "home.living-room", "payload": { "prompt": "living room", "accepted": ["salon", "pokój dzienny"] } },
+    { "type": "translate_ba", "conceptKey": "home.garden", "payload": { "prompt": "garden", "accepted": ["ogród"] } },
+    { "type": "translate_ba", "conceptKey": "home.fridge", "payload": { "prompt": "fridge", "accepted": ["lodówka"] } },
+    { "type": "translate_ba", "conceptKey": "home.wardrobe", "payload": { "prompt": "wardrobe", "accepted": ["szafa"] } },
+    { "type": "translate_ba", "conceptKey": "home.sofa", "payload": { "prompt": "sofa", "accepted": ["sofa", "kanapa"] } },
+    { "type": "translate_ba", "conceptKey": "home.lamp", "payload": { "prompt": "lamp", "accepted": ["lampa"] } },
+    { "type": "translate_ba", "conceptKey": "home.cushion", "payload": { "prompt": "cushion", "accepted": ["poduszka", "poduszka ozdobna"] } },
+    { "type": "translate_ba", "conceptKey": "prep.under", "payload": { "prompt": "under", "accepted": ["pod"] } },
+    { "type": "translate_ba", "conceptKey": "prep.next-to", "payload": { "prompt": "next to", "accepted": ["obok"] } },
+    { "type": "translate_ba", "conceptKey": "prep.behind", "payload": { "prompt": "behind", "accepted": ["za"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — części domu.",
+        "pairs": [
+          { "a": "kuchnia", "b": "kitchen" },
+          { "a": "łazienka", "b": "bathroom" },
+          { "a": "salon", "b": "living room" },
+          { "a": "ogród", "b": "garden" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — co jest w domu.",
+        "pairs": [
+          { "a": "lodówka", "b": "fridge" },
+          { "a": "szafa", "b": "wardrobe" },
+          { "a": "sofa", "b": "sofa" },
+          { "a": "lampa", "b": "lamp" },
+          { "a": "poduszka", "b": "cushion" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "kuchnia", "b": "kitchen" },
+          { "a": "ogród", "b": "garden" },
+          { "a": "lodówka", "b": "fridge" },
+          { "a": "lampa", "b": "lamp" },
+          { "a": "pod", "b": "under" },
+          { "a": "za", "b": "behind" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "home.kitchen", "points": 15, "payload": { "speak": "kitchen", "lang": "en-GB", "accepted": ["kitchen"] } },
+    { "type": "listening", "conceptKey": "home.garden", "points": 15, "payload": { "speak": "garden", "lang": "en-GB", "accepted": ["garden"] } },
+    { "type": "listening", "conceptKey": "home.lamp", "points": 15, "payload": { "speak": "lamp", "lang": "en-GB", "accepted": ["lamp"] } },
+    { "type": "listening", "conceptKey": "prep.under", "points": 15, "payload": { "speak": "under", "lang": "en-GB", "accepted": ["under"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.fridge",
+      "payload": { "sentence": "It's cold inside. The milk is in it. It's a {{blank}}.", "options": ["fridge", "wardrobe", "sofa", "lamp"], "answer": "fridge", "translation": "W środku jest zimno. Jest w niej mleko. To lodówka." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "home.wardrobe",
+      "payload": { "sentence": "My coat and my shirts are in it. It's a {{blank}}.", "options": ["wardrobe", "fridge", "cushion", "lamp"], "answer": "wardrobe", "translation": "Są w niej mój płaszcz i moje koszule. To szafa." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.behind",
+      "payload": { "sentence": "The garden is {{blank}} the house.", "options": ["behind", "on", "in", "under"], "answer": "behind", "translation": "Ogród jest za domem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.under",
+      "payload": { "sentence": "The dog is {{blank}} the table.", "options": ["under", "on", "in", "next to"], "answer": "under", "translation": "Pies jest pod stołem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "prep.next-to",
+      "payload": { "sentence": "The bathroom is {{blank}} my bedroom.", "options": ["next to", "on", "under", "in"], "answer": "next to", "translation": "Łazienka jest obok mojej sypialni." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} five rooms in our house.", "options": ["are", "is", "am", "be"], "answer": "are", "translation": "W naszym domu jest pięć pokoi." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} a garage, so the car is in the street.", "options": ["isn't", "aren't", "are", "am"], "answer": "isn't", "translation": "Nie ma garażu, więc samochód jest na ulicy." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} any posters in the kitchen.", "options": ["aren't", "isn't", "is", "am"], "answer": "aren't", "translation": "W kuchni nie ma żadnych plakatów." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} there a lamp in the living room?", "options": ["Is", "Are", "Am", "Be"], "answer": "Is", "translation": "Czy w salonie jest lampa?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} there any plants in the bathroom?", "options": ["Are", "Is", "Am", "Be"], "answer": "Are", "translation": "Czy w łazience są jakieś rośliny?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Are there any chairs in the garden? B: No, there {{blank}}.", "options": ["aren't", "isn't", "are", "is"], "answer": "aren't", "translation": "A: Czy w ogrodzie są jakieś krzesła? B: Nie, nie ma." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: {{blank}} you like a cupcake? B: Yes, please.", "options": ["Would", "Are", "Is", "Am"], "answer": "Would", "translation": "A: Czy masz ochotę na babeczkę? B: Tak, poproszę." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: {{blank}} the kitchen, please? B: It's downstairs.", "options": ["Where's", "What's", "Who's", "How's"], "answer": "Where's", "translation": "A: Gdzie jest kuchnia? B: Jest na dole." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "I can {{blank}} you my bedroom.", "options": ["show", "sit", "eat", "close"], "answer": "show", "translation": "Mogę ci pokazać moją sypialnię." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Na sofie jest poduszka.", "tokens": ["There", "is", "a", "cushion", "on", "the", "sofa."], "solution": ["There", "is", "a", "cushion", "on", "the", "sofa."] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Czy w kuchni jest okno?", "tokens": ["Is", "there", "a", "window", "in", "the", "kitchen?"], "solution": ["Is", "there", "a", "window", "in", "the", "kitchen?"] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.kitchen",
+      "payload": {
+        "prompt": "kitchen",
+        "speak": "kitchen",
+        "lang": "en-GB",
+        "options": ["2026/dom-kitchen.svg", "2026/dom-bathroom.svg", "2026/dom-living-room.svg", "2026/dom-garden.svg"],
+        "answer": "2026/dom-kitchen.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.bathroom",
+      "payload": {
+        "prompt": "bathroom",
+        "speak": "bathroom",
+        "lang": "en-GB",
+        "options": ["2026/dom-bathroom.svg", "2026/dom-kitchen.svg", "2026/dom-garage.svg", "2026/dom-garden.svg"],
+        "answer": "2026/dom-bathroom.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.living-room",
+      "payload": {
+        "prompt": "living room",
+        "speak": "living room",
+        "lang": "en-GB",
+        "options": ["2026/dom-living-room.svg", "2026/dom-bedroom.svg", "2026/dom-kitchen.svg", "2026/dom-garage.svg"],
+        "answer": "2026/dom-living-room.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.garden",
+      "payload": {
+        "prompt": "garden",
+        "speak": "garden",
+        "lang": "en-GB",
+        "options": ["2026/dom-garden.svg", "2026/dom-garage.svg", "2026/dom-bedroom.svg", "2026/dom-window.svg"],
+        "answer": "2026/dom-garden.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.fridge",
+      "payload": {
+        "prompt": "fridge",
+        "speak": "fridge",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-fridge.svg", "2026/rzecz-armchair.svg", "2026/rzecz-table.svg", "2026/rzecz-bath.svg"],
+        "answer": "2026/rzecz-fridge.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.wardrobe",
+      "payload": {
+        "prompt": "wardrobe",
+        "speak": "wardrobe",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-wardrobe.svg", "2026/rzecz-bed.svg", "2026/rzecz-chair.svg", "2026/rzecz-sofa.svg"],
+        "answer": "2026/rzecz-wardrobe.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.sofa",
+      "payload": {
+        "prompt": "sofa",
+        "speak": "sofa",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-sofa.svg", "2026/rzecz-table.svg", "2026/rzecz-wardrobe.svg", "2026/rzecz-bath.svg"],
+        "answer": "2026/rzecz-sofa.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.lamp",
+      "payload": {
+        "prompt": "lamp",
+        "speak": "lamp",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-lamp.svg", "2026/rzecz-cushion.svg", "2026/rzecz-poster.svg", "2026/rzecz-carpet.svg"],
+        "answer": "2026/rzecz-lamp.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "home.cushion",
+      "payload": {
+        "prompt": "cushion",
+        "speak": "cushion",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-cushion.svg", "2026/rzecz-lamp.svg", "2026/rzecz-shelves.svg", "2026/rzecz-plant.svg"],
+        "answer": "2026/rzecz-cushion.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.under",
+      "payload": {
+        "prompt": "under",
+        "speak": "under",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-under.svg", "2026/przyimek-on.svg", "2026/przyimek-in.svg", "2026/przyimek-behind.svg"],
+        "answer": "2026/przyimek-under.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.next-to",
+      "payload": {
+        "prompt": "next to",
+        "speak": "next to",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-next-to.svg", "2026/przyimek-in.svg", "2026/przyimek-under.svg", "2026/przyimek-on.svg"],
+        "answer": "2026/przyimek-next-to.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "prep.behind",
+      "payload": {
+        "prompt": "behind",
+        "speak": "behind",
+        "lang": "en-GB",
+        "options": ["2026/przyimek-behind.svg", "2026/przyimek-on.svg", "2026/przyimek-under.svg", "2026/przyimek-in.svg"],
+        "answer": "2026/przyimek-behind.svg"
+      }
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit3", "title": "UNIT 3", "sortOrder": 4 },
+  "lesson": {
+    "slug": "4u3-having-a-guest",
+    "title": "Having a guest",
+    "icon": "🙋",
+    "kind": "standard",
+    "sortOrder": 5,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u3-is-there-a-parrot",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "food.apple", "image": "2026/rzecz-apple.svg", "tags": ["🍎"], "terms": { "pl": [{ "text": "jabłko", "pos": "noun" }], "en": [{ "text": "apple", "pos": "noun", "ipa": "/ˈæpəl/" }] } },
+    { "key": "food.ice-cream", "image": "2026/rzecz-ice-cream.svg", "tags": ["🍦"], "terms": { "pl": [{ "text": "lody", "pos": "noun" }, { "text": "lód", "pos": "noun", "isPrimary": false }], "en": [{ "text": "ice cream", "pos": "noun", "ipa": "/aɪs ˈkriːm/" }] } },
+    { "key": "food.ketchup", "image": "2026/rzecz-ketchup.svg", "tags": ["🍅"], "terms": { "pl": [{ "text": "keczup", "pos": "noun" }, { "text": "ketchup", "pos": "noun", "isPrimary": false }], "en": [{ "text": "ketchup", "pos": "noun", "ipa": "/ˈketʃəp/" }] } },
+    { "key": "adv.upstairs", "tags": ["⬆️"], "terms": { "pl": [{ "text": "na górze", "pos": "adverb" }], "en": [{ "text": "upstairs", "pos": "adverb", "ipa": "/ʌpˈsteəz/" }] } },
+    { "key": "adv.downstairs", "tags": ["⬇️"], "terms": { "pl": [{ "text": "na dole", "pos": "adverb" }], "en": [{ "text": "downstairs", "pos": "adverb", "ipa": "/daʊnˈsteəz/" }] } },
+    { "key": "verb.show", "tags": ["👉"], "terms": { "pl": [{ "text": "pokazać", "pos": "verb" }], "en": [{ "text": "show", "pos": "verb", "ipa": "/ʃəʊ/" }] } },
+    { "key": "say.come-in", "tags": ["🏠"], "terms": { "pl": [{ "text": "Wejdź!", "pos": "phrase" }, { "text": "Proszę, wejdź!", "pos": "phrase", "isPrimary": false }], "en": [{ "text": "Come in!", "pos": "phrase", "ipa": "/kʌm ɪn/" }, { "text": "Please, come in!", "pos": "phrase", "isPrimary": false }] } },
+    { "key": "say.thank-you", "tags": ["🙏"], "terms": { "pl": [{ "text": "Dziękuję.", "pos": "phrase" }, { "text": "Dzięki.", "pos": "phrase", "isPrimary": false }], "en": [{ "text": "Thank you.", "pos": "phrase", "ipa": "/ˈθæŋk juː/" }, { "text": "Thanks.", "pos": "phrase", "isPrimary": false }] } },
+    { "key": "say.yes-please", "tags": ["😊"], "terms": { "pl": [{ "text": "Tak, poproszę.", "pos": "phrase" }], "en": [{ "text": "Yes, please.", "pos": "phrase", "ipa": "/jes pliːz/" }] } },
+    { "key": "say.no-thank-you", "tags": ["🙅"], "terms": { "pl": [{ "text": "Nie, dziękuję.", "pos": "phrase" }], "en": [{ "text": "No, thank you.", "pos": "phrase", "ipa": "/nəʊ ˈθæŋk juː/" }, { "text": "No, thanks.", "pos": "phrase", "isPrimary": false }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "food.apple", "payload": { "prompt": "jabłko", "accepted": ["apple"] } },
+    { "type": "translate_ab", "conceptKey": "food.ice-cream", "payload": { "prompt": "lody", "accepted": ["ice cream"] } },
+    { "type": "translate_ab", "conceptKey": "food.ketchup", "payload": { "prompt": "keczup", "accepted": ["ketchup"] } },
+    { "type": "translate_ab", "conceptKey": "adv.upstairs", "payload": { "prompt": "na górze", "accepted": ["upstairs"] } },
+    { "type": "translate_ab", "conceptKey": "adv.downstairs", "payload": { "prompt": "na dole", "accepted": ["downstairs"] } },
+    { "type": "translate_ab", "conceptKey": "verb.show", "payload": { "prompt": "pokazać", "accepted": ["show"] } },
+    { "type": "translate_ab", "conceptKey": "say.come-in", "payload": { "prompt": "Wejdź!", "accepted": ["Come in!", "Come in", "Please, come in!"], "options": ["Come in!", "Thank you.", "Yes, please.", "No, thank you."] } },
+    { "type": "translate_ab", "conceptKey": "say.thank-you", "payload": { "prompt": "Dziękuję.", "accepted": ["Thank you.", "Thank you", "Thanks."], "options": ["Thank you.", "Come in!", "Yes, please.", "Bye now!"] } },
+    { "type": "translate_ab", "conceptKey": "say.yes-please", "payload": { "prompt": "Tak, poproszę.", "accepted": ["Yes, please.", "Yes, please"], "options": ["Yes, please.", "No, thank you.", "Come in!", "Bye now!"] } },
+    { "type": "translate_ab", "conceptKey": "say.no-thank-you", "payload": { "prompt": "Nie, dziękuję.", "accepted": ["No, thank you.", "No, thank you", "No, thanks."], "options": ["No, thank you.", "Yes, please.", "Come in!", "Bye now!"] } },
+    { "type": "translate_ba", "conceptKey": "food.apple", "payload": { "prompt": "apple", "accepted": ["jabłko"] } },
+    { "type": "translate_ba", "conceptKey": "food.ice-cream", "payload": { "prompt": "ice cream", "accepted": ["lody", "lód"] } },
+    { "type": "translate_ba", "conceptKey": "food.ketchup", "payload": { "prompt": "ketchup", "accepted": ["keczup", "ketchup"] } },
+    { "type": "translate_ba", "conceptKey": "adv.upstairs", "payload": { "prompt": "upstairs", "accepted": ["na górze"] } },
+    { "type": "translate_ba", "conceptKey": "adv.downstairs", "payload": { "prompt": "downstairs", "accepted": ["na dole"] } },
+    { "type": "translate_ba", "conceptKey": "verb.show", "payload": { "prompt": "show", "accepted": ["pokazać"] } },
+    { "type": "translate_ba", "conceptKey": "say.come-in", "payload": { "prompt": "Come in!", "accepted": ["Wejdź!", "Proszę, wejdź!"] } },
+    { "type": "translate_ba", "conceptKey": "say.thank-you", "payload": { "prompt": "Thank you.", "accepted": ["Dziękuję.", "Dzięki."] } },
+    { "type": "translate_ba", "conceptKey": "say.yes-please", "payload": { "prompt": "Yes, please.", "accepted": ["Tak, poproszę."] } },
+    { "type": "translate_ba", "conceptKey": "say.no-thank-you", "payload": { "prompt": "No, thank you.", "accepted": ["Nie, dziękuję."] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — jedzenie i miejsca.",
+        "pairs": [
+          { "a": "jabłko", "b": "apple" },
+          { "a": "lody", "b": "ice cream" },
+          { "a": "keczup", "b": "ketchup" },
+          { "a": "na górze", "b": "upstairs" },
+          { "a": "na dole", "b": "downstairs" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — gdy przychodzi gość.",
+        "pairs": [
+          { "a": "Wejdź!", "b": "Come in!" },
+          { "a": "Dziękuję.", "b": "Thank you." },
+          { "a": "Tak, poproszę.", "b": "Yes, please." },
+          { "a": "Nie, dziękuję.", "b": "No, thank you." }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "jabłko", "b": "apple" },
+          { "a": "lody", "b": "ice cream" },
+          { "a": "keczup", "b": "ketchup" },
+          { "a": "na górze", "b": "upstairs" },
+          { "a": "na dole", "b": "downstairs" },
+          { "a": "pokazać", "b": "show" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj zwrot.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "Wejdź!", "b": "Come in!" },
+          { "a": "Dziękuję.", "b": "Thank you." },
+          { "a": "Tak, poproszę.", "b": "Yes, please." },
+          { "a": "Nie, dziękuję.", "b": "No, thank you." }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "food.apple", "points": 15, "payload": { "speak": "apple", "lang": "en-GB", "accepted": ["apple"] } },
+    { "type": "listening", "conceptKey": "food.ketchup", "points": 15, "payload": { "speak": "ketchup", "lang": "en-GB", "accepted": ["ketchup"] } },
+    { "type": "listening", "conceptKey": "adv.upstairs", "points": 15, "payload": { "speak": "upstairs", "lang": "en-GB", "accepted": ["upstairs"] } },
+    { "type": "listening", "conceptKey": "adv.downstairs", "points": 15, "payload": { "speak": "downstairs", "lang": "en-GB", "accepted": ["downstairs"] } },
+    { "type": "listening", "conceptKey": "verb.show", "points": 15, "payload": { "speak": "show", "lang": "en-GB", "accepted": ["show"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "food.apple",
+      "payload": { "sentence": "This {{blank}} is red. It's yummy!", "options": ["apple", "milk", "sofa", "window"], "answer": "apple", "translation": "To jabłko jest czerwone. Jest pyszne!" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "food.ice-cream",
+      "payload": { "sentence": "It's very warm. I'd like an {{blank}}, please.", "options": ["ice cream", "ketchup", "sofa", "jumper"], "answer": "ice cream", "translation": "Jest bardzo ciepło. Poproszę lody." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "food.ketchup",
+      "payload": { "sentence": "I like hot dogs with {{blank}}.", "options": ["ketchup", "ice cream", "milk", "sweets"], "answer": "ketchup", "translation": "Lubię hot dogi z keczupem." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adv.upstairs",
+      "payload": { "sentence": "My bedroom isn't downstairs. It's {{blank}}.", "options": ["upstairs", "downstairs", "under", "on"], "answer": "upstairs", "translation": "Moja sypialnia nie jest na dole. Jest na górze." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adv.downstairs",
+      "payload": { "sentence": "The garage isn't upstairs. It's {{blank}}.", "options": ["downstairs", "upstairs", "under", "on"], "answer": "downstairs", "translation": "Garaż nie jest na górze. Jest na dole." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "verb.show",
+      "payload": { "sentence": "Let me {{blank}} you my new bedroom.", "options": ["show", "eat", "sit", "close"], "answer": "show", "translation": "Pozwól, że pokażę ci moją nową sypialnię." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.come-in",
+      "payload": { "sentence": "A: Hi, Ola! {{blank}} B: Thanks. Your house is lovely.", "options": ["Come in!", "No, thank you.", "Yes, please.", "Yuk!"], "answer": "Come in!", "translation": "A: Cześć, Ola! Wejdź! B: Dzięki. Twój dom jest uroczy." }
+    },
+    {
+      "type": "fill_blank_typing",
+      "conceptKey": "say.come-in",
+      "points": 15,
+      "payload": { "sentence": "A: Hi, Ola! {{blank}} B: Thanks. Your house is lovely.", "translation": "A: Cześć, Ola! Wejdź! B: Dzięki. Twój dom jest uroczy.", "accepted": ["Come in!", "Please, come in!"] }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "say.thank-you",
+      "payload": { "sentence": "A: Here you are. B: {{blank}}", "options": ["Thank you.", "Come in!", "It's downstairs.", "Yuk!"], "answer": "Thank you.", "translation": "A: Proszę bardzo. B: Dziękuję." }
+    },
+    {
+      "type": "fill_blank_typing",
+      "conceptKey": "say.thank-you",
+      "points": 15,
+      "payload": { "sentence": "A: Here you are. B: {{blank}}", "translation": "A: Proszę bardzo. B: Dziękuję.", "accepted": ["Thank you.", "Thanks."] }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} you like an apple?", "options": ["Would", "Are", "Is", "Am"], "answer": "Would", "translation": "Czy masz ochotę na jabłko?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} the bathroom, please?", "options": ["Where's", "What's", "Who's", "How's"], "answer": "Where's", "translation": "Gdzie jest łazienka?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Would you like an ice cream? B: Yes, {{blank}}.", "options": ["please", "sorry", "hello", "wrong"], "answer": "please", "translation": "A: Masz ochotę na lody? B: Tak, poproszę." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Pozwól, że ci pokażę.", "tokens": ["Let", "me", "show", "you."], "solution": ["Let", "me", "show", "you."] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Czy masz ochotę na kanapkę?", "tokens": ["Would", "you", "like", "a", "sandwich?"], "solution": ["Would", "you", "like", "a", "sandwich?"] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "food.apple",
+      "payload": {
+        "prompt": "apple",
+        "speak": "apple",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-apple.svg", "2026/rzecz-ice-cream.svg", "2026/rzecz-ketchup.svg", "2026/rzecz-sandwich.svg"],
+        "answer": "2026/rzecz-apple.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "food.ice-cream",
+      "payload": {
+        "prompt": "ice cream",
+        "speak": "ice cream",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-ice-cream.svg", "2026/rzecz-apple.svg", "2026/rzecz-ketchup.svg", "2026/rzecz-sandwich.svg"],
+        "answer": "2026/rzecz-ice-cream.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "food.ketchup",
+      "payload": {
+        "prompt": "ketchup",
+        "speak": "ketchup",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-ketchup.svg", "2026/rzecz-apple.svg", "2026/rzecz-ice-cream.svg", "2026/rzecz-milk.svg"],
+        "answer": "2026/rzecz-ketchup.svg"
+      }
+    }
+  ]
+}

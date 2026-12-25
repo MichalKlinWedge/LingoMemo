@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "course": "pl-en-class4",
+  "unit": { "slug": "en-4-unit3", "title": "UNIT 3", "sortOrder": 4 },
+  "lesson": {
+    "slug": "4u3-is-there-a-parrot",
+    "title": "Is there a parrot?",
+    "icon": "🦜",
+    "kind": "standard",
+    "sortOrder": 4,
+    "xpReward": 50,
+    "passThreshold": 0.8,
+    "prerequisiteLessonSlug": "4u3-where-is-it",
+    "isPublished": true
+  },
+  "concepts": [
+    { "key": "adj.bad", "tags": ["👎"], "terms": { "pl": [{ "text": "zły", "pos": "adjective" }], "en": [{ "text": "bad", "pos": "adjective", "ipa": "/bæd/" }] } },
+    { "key": "food.cupcake", "image": "2026/rzecz-cupcake.svg", "tags": ["🧁"], "terms": { "pl": [{ "text": "babeczka", "pos": "noun" }, { "text": "ciastko", "pos": "noun", "isPrimary": false }], "en": [{ "text": "cupcake", "pos": "noun", "ipa": "/ˈkʌpkeɪk/" }] } },
+    { "key": "adj.naughty", "tags": ["😈"], "terms": { "pl": [{ "text": "niegrzeczny", "pos": "adjective" }], "en": [{ "text": "naughty", "pos": "adjective", "ipa": "/ˈnɔːti/" }] } },
+    { "key": "adv.only", "tags": ["☝️"], "terms": { "pl": [{ "text": "tylko", "pos": "adverb" }], "en": [{ "text": "only", "pos": "adverb", "ipa": "/ˈəʊnli/" }] } },
+    { "key": "animal.parrot", "image": "2026/rzecz-parrot.svg", "tags": ["🦜"], "terms": { "pl": [{ "text": "papuga", "pos": "noun" }], "en": [{ "text": "parrot", "pos": "noun", "ipa": "/ˈpærət/" }] } },
+    { "key": "adj.silly", "tags": ["🤪"], "terms": { "pl": [{ "text": "niemądry", "pos": "adjective" }, { "text": "głupi", "pos": "adjective", "isPrimary": false }], "en": [{ "text": "silly", "pos": "adjective", "ipa": "/ˈsɪli/" }] } },
+    { "key": "place.street", "tags": ["🛣️"], "terms": { "pl": [{ "text": "ulica", "pos": "noun" }], "en": [{ "text": "street", "pos": "noun", "ipa": "/striːt/" }] } },
+    { "key": "word.tree", "image": "2026/rzecz-tree.svg", "tags": ["🌳"], "terms": { "pl": [{ "text": "drzewo", "pos": "noun" }], "en": [{ "text": "tree", "pos": "noun", "ipa": "/triː/" }] } },
+    { "key": "say.wait", "tags": ["✋"], "terms": { "pl": [{ "text": "Poczekaj!", "pos": "phrase" }], "en": [{ "text": "Wait!", "pos": "phrase", "ipa": "/weɪt/" }] } },
+    { "key": "say.yuk", "tags": ["🤢"], "terms": { "pl": [{ "text": "Fuj!", "pos": "phrase" }], "en": [{ "text": "Yuk!", "pos": "phrase", "ipa": "/jʌk/" }, { "text": "Yuck!", "pos": "phrase", "isPrimary": false }] } }
+  ],
+  "exercises": [
+    { "type": "translate_ab", "conceptKey": "adj.bad", "payload": { "prompt": "zły", "accepted": ["bad"] } },
+    { "type": "translate_ab", "conceptKey": "food.cupcake", "payload": { "prompt": "babeczka", "accepted": ["cupcake"] } },
+    { "type": "translate_ab", "conceptKey": "adj.naughty", "payload": { "prompt": "niegrzeczny", "accepted": ["naughty"] } },
+    { "type": "translate_ab", "conceptKey": "adv.only", "payload": { "prompt": "tylko", "accepted": ["only"] } },
+    { "type": "translate_ab", "conceptKey": "animal.parrot", "payload": { "prompt": "papuga", "accepted": ["parrot"] } },
+    { "type": "translate_ab", "conceptKey": "adj.silly", "payload": { "prompt": "niemądry", "accepted": ["silly"] } },
+    { "type": "translate_ab", "conceptKey": "place.street", "payload": { "prompt": "ulica", "accepted": ["street"] } },
+    { "type": "translate_ab", "conceptKey": "word.tree", "payload": { "prompt": "drzewo", "accepted": ["tree"] } },
+    { "type": "translate_ab", "conceptKey": "say.wait", "payload": { "prompt": "Poczekaj!", "accepted": ["Wait!", "Wait", "Hang on!"], "options": ["Wait!", "Yuk!", "Bye now!", "Help!"] } },
+    { "type": "translate_ab", "conceptKey": "say.yuk", "payload": { "prompt": "Fuj!", "accepted": ["Yuk!", "Yuk", "Yuck!"], "options": ["Yuk!", "Wait!", "Help!", "Bye now!"] } },
+    { "type": "translate_ba", "conceptKey": "adj.bad", "payload": { "prompt": "bad", "accepted": ["zły"] } },
+    { "type": "translate_ba", "conceptKey": "food.cupcake", "payload": { "prompt": "cupcake", "accepted": ["babeczka", "ciastko"] } },
+    { "type": "translate_ba", "conceptKey": "adj.naughty", "payload": { "prompt": "naughty", "accepted": ["niegrzeczny"] } },
+    { "type": "translate_ba", "conceptKey": "adv.only", "payload": { "prompt": "only", "accepted": ["tylko"] } },
+    { "type": "translate_ba", "conceptKey": "animal.parrot", "payload": { "prompt": "parrot", "accepted": ["papuga"] } },
+    { "type": "translate_ba", "conceptKey": "adj.silly", "payload": { "prompt": "silly", "accepted": ["niemądry", "głupi"] } },
+    { "type": "translate_ba", "conceptKey": "place.street", "payload": { "prompt": "street", "accepted": ["ulica"] } },
+    { "type": "translate_ba", "conceptKey": "word.tree", "payload": { "prompt": "tree", "accepted": ["drzewo"] } },
+    { "type": "translate_ba", "conceptKey": "say.wait", "payload": { "prompt": "Wait!", "accepted": ["Poczekaj!"] } },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — rzeczy i miejsca.",
+        "pairs": [
+          { "a": "babeczka", "b": "cupcake" },
+          { "a": "papuga", "b": "parrot" },
+          { "a": "ulica", "b": "street" },
+          { "a": "drzewo", "b": "tree" }
+        ]
+      }
+    },
+    {
+      "type": "match_pairs",
+      "points": 20,
+      "payload": {
+        "instruction": "Połącz w pary — jaki jest.",
+        "pairs": [
+          { "a": "zły", "b": "bad" },
+          { "a": "niegrzeczny", "b": "naughty" },
+          { "a": "niemądry", "b": "silly" },
+          { "a": "tylko", "b": "only" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "babeczka", "b": "cupcake" },
+          { "a": "papuga", "b": "parrot" },
+          { "a": "ulica", "b": "street" },
+          { "a": "drzewo", "b": "tree" },
+          { "a": "tylko", "b": "only" }
+        ]
+      }
+    },
+    {
+      "type": "listen_match",
+      "points": 20,
+      "payload": {
+        "instruction": "Posłuchaj i dopasuj słowo.",
+        "lang": "en-GB",
+        "pairs": [
+          { "a": "zły", "b": "bad" },
+          { "a": "niegrzeczny", "b": "naughty" },
+          { "a": "niemądry", "b": "silly" },
+          { "a": "Poczekaj!", "b": "Wait!" },
+          { "a": "Fuj!", "b": "Yuk!" }
+        ]
+      }
+    },
+    { "type": "listening", "conceptKey": "adj.bad", "points": 15, "payload": { "speak": "bad", "lang": "en-GB", "accepted": ["bad"] } },
+    { "type": "listening", "conceptKey": "adv.only", "points": 15, "payload": { "speak": "only", "lang": "en-GB", "accepted": ["only"] } },
+    { "type": "listening", "conceptKey": "animal.parrot", "points": 15, "payload": { "speak": "parrot", "lang": "en-GB", "accepted": ["parrot"] } },
+    { "type": "listening", "conceptKey": "adj.silly", "points": 15, "payload": { "speak": "silly", "lang": "en-GB", "accepted": ["silly"] } },
+    { "type": "listening", "conceptKey": "place.street", "points": 15, "payload": { "speak": "street", "lang": "en-GB", "accepted": ["street"] } },
+    { "type": "listening", "conceptKey": "word.tree", "points": 15, "payload": { "speak": "tree", "lang": "en-GB", "accepted": ["tree"] } },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.bad",
+      "payload": { "sentence": "This film isn't cool. It's {{blank}}.", "options": ["bad", "yummy", "fantastic", "happy"], "answer": "bad", "translation": "Ten film nie jest fajny. Jest zły." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "food.cupcake",
+      "payload": { "sentence": "I'm hungry. Can I have a {{blank}}, please?", "options": ["cupcake", "street", "tree", "parrot"], "answer": "cupcake", "translation": "Jestem głodny. Czy mogę prosić babeczkę?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.naughty",
+      "payload": { "sentence": "The dog is on my bed again! It's very {{blank}}.", "options": ["naughty", "yummy", "short", "boring"], "answer": "naughty", "translation": "Pies znowu jest na moim łóżku! Jest bardzo niegrzeczny." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adv.only",
+      "payload": { "sentence": "There is {{blank}} one cupcake on the table.", "options": ["only", "near", "silly", "under"], "answer": "only", "translation": "Na stole jest tylko jedna babeczka." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "animal.parrot",
+      "payload": { "sentence": "My {{blank}} is green and it can say hello.", "options": ["parrot", "cupcake", "tree", "street"], "answer": "parrot", "translation": "Moja papuga jest zielona i umie mówić „cześć”." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "adj.silly",
+      "payload": { "sentence": "Don't be {{blank}}! A sofa can't eat cupcakes.", "options": ["silly", "long", "short", "new"], "answer": "silly", "translation": "Nie bądź niemądry! Sofa nie może jeść babeczek." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "place.street",
+      "payload": { "sentence": "My school is in this {{blank}}.", "options": ["street", "tree", "fridge", "parrot"], "answer": "street", "translation": "Moja szkoła jest na tej ulicy." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "word.tree",
+      "payload": { "sentence": "There is a big {{blank}} in the garden.", "options": ["tree", "street", "kitchen", "garage"], "answer": "tree", "translation": "W ogrodzie jest duże drzewo." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} a desk in the garden.", "options": ["isn't", "aren't", "are", "am"], "answer": "isn't", "translation": "W ogrodzie nie ma biurka." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "There {{blank}} any cats in the garage.", "options": ["aren't", "isn't", "is", "am"], "answer": "aren't", "translation": "W garażu nie ma żadnych kotów." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} there a parrot in the tree?", "options": ["Is", "Are", "Am", "Be"], "answer": "Is", "translation": "Czy na drzewie jest papuga?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "{{blank}} there any cupcakes in the fridge?", "options": ["Are", "Is", "Am", "Be"], "answer": "Are", "translation": "Czy w lodówce są jakieś babeczki?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "Are there {{blank}} trees in your street?", "options": ["any", "a", "an", "one"], "answer": "any", "translation": "Czy na twojej ulicy są jakieś drzewa?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "payload": { "sentence": "A: Is there a sofa in the living room? B: Yes, there {{blank}}.", "options": ["is", "are", "isn't", "aren't"], "answer": "is", "translation": "A: Czy w salonie jest sofa? B: Tak, jest." }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Czy w ogrodzie jest drzewo?", "tokens": ["Is", "there", "a", "tree", "in", "the", "garden?"], "solution": ["Is", "there", "a", "tree", "in", "the", "garden?"] }
+    },
+    {
+      "type": "sentence_order",
+      "points": 15,
+      "payload": { "prompt": "Nie ma żadnych słodyczy.", "tokens": ["There", "aren't", "any", "sweets."], "solution": ["There", "aren't", "any", "sweets."] }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "food.cupcake",
+      "payload": {
+        "prompt": "cupcake",
+        "speak": "cupcake",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-cupcake.svg", "2026/rzecz-parrot.svg", "2026/rzecz-tree.svg", "2026/rzecz-sandwich.svg"],
+        "answer": "2026/rzecz-cupcake.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "animal.parrot",
+      "payload": {
+        "prompt": "parrot",
+        "speak": "parrot",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-parrot.svg", "2026/rzecz-tree.svg", "2026/rzecz-cupcake.svg", "2026/rzecz-chair.svg"],
+        "answer": "2026/rzecz-parrot.svg"
+      }
+    },
+    {
+      "type": "image_choice",
+      "conceptKey": "word.tree",
+      "payload": {
+        "prompt": "tree",
+        "speak": "tree",
+        "lang": "en-GB",
+        "options": ["2026/rzecz-tree.svg", "2026/rzecz-parrot.svg", "2026/rzecz-cupcake.svg", "2026/dom-door.svg"],
+        "answer": "2026/rzecz-tree.svg"
+      }
+    }
+  ]
+}
