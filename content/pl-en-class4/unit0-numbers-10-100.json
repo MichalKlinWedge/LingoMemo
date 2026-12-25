@@ -24,12 +24,12 @@
     { "key": "num.70", "image": "2026/liczba-70.svg", "tags": ["🔢"], "terms": { "pl": [{ "text": "siedemdziesiąt", "pos": "other" }], "en": [{ "text": "seventy", "pos": "other", "ipa": "/ˈsevənti/" }] } },
     { "key": "num.80", "image": "2026/liczba-80.svg", "tags": ["🔢"], "terms": { "pl": [{ "text": "osiemdziesiąt", "pos": "other" }], "en": [{ "text": "eighty", "pos": "other", "ipa": "/ˈeɪti/" }] } },
     { "key": "num.90", "image": "2026/liczba-90.svg", "tags": ["🔢"], "terms": { "pl": [{ "text": "dziewięćdziesiąt", "pos": "other" }], "en": [{ "text": "ninety", "pos": "other", "ipa": "/ˈnaɪnti/" }] } },
-    { "key": "num.100", "image": "2026/liczba-100.svg", "tags": ["💯"], "terms": { "pl": [{ "text": "sto", "pos": "other" }], "en": [{ "text": "a hundred", "pos": "other" }] } }
+    { "key": "num.100", "image": "2026/liczba-100.svg", "tags": ["💯"], "terms": { "pl": [{ "text": "sto", "pos": "other" }], "en": [{ "text": "hundred", "pos": "other" }] } }
   ],
   "exercises": [
     { "type": "translate_ab", "conceptKey": "num.10", "payload": { "prompt": "dziesięć", "accepted": ["ten"] } },
     { "type": "translate_ab", "conceptKey": "num.20", "payload": { "prompt": "dwadzieścia", "accepted": ["twenty"] } },
-    { "type": "translate_ab", "conceptKey": "num.21", "payload": { "prompt": "dwadzieścia jeden", "accepted": ["twenty-one", "twenty one"] } },
+    { "type": "translate_ab", "conceptKey": "num.21", "payload": { "prompt": "dwadzieścia jeden", "accepted": ["twenty-one"] } },
     { "type": "translate_ab", "conceptKey": "num.30", "payload": { "prompt": "trzydzieści", "accepted": ["thirty"] } },
     { "type": "translate_ab", "conceptKey": "num.40", "payload": { "prompt": "czterdzieści", "accepted": ["forty"] } },
     { "type": "translate_ab", "conceptKey": "num.50", "payload": { "prompt": "pięćdziesiąt", "accepted": ["fifty"] } },
@@ -37,12 +37,12 @@
     { "type": "translate_ab", "conceptKey": "num.70", "payload": { "prompt": "siedemdziesiąt", "accepted": ["seventy"] } },
     { "type": "translate_ab", "conceptKey": "num.80", "payload": { "prompt": "osiemdziesiąt", "accepted": ["eighty"] } },
     { "type": "translate_ab", "conceptKey": "num.90", "payload": { "prompt": "dziewięćdziesiąt", "accepted": ["ninety"] } },
-    { "type": "translate_ab", "conceptKey": "num.100", "payload": { "prompt": "sto", "accepted": ["a hundred", "hundred", "one hundred"] } },
+    { "type": "translate_ab", "conceptKey": "num.100", "payload": { "prompt": "sto", "accepted": ["hundred", "a hundred", "one hundred"] } },
     { "type": "translate_ba", "conceptKey": "num.30", "payload": { "prompt": "thirty", "accepted": ["trzydzieści"] } },
     { "type": "translate_ba", "conceptKey": "num.50", "payload": { "prompt": "fifty", "accepted": ["pięćdziesiąt"] } },
     { "type": "translate_ba", "conceptKey": "num.70", "payload": { "prompt": "seventy", "accepted": ["siedemdziesiąt"] } },
     { "type": "translate_ba", "conceptKey": "num.90", "payload": { "prompt": "ninety", "accepted": ["dziewięćdziesiąt"] } },
-    { "type": "translate_ba", "conceptKey": "num.100", "payload": { "prompt": "a hundred", "accepted": ["sto"] } },
+    { "type": "translate_ba", "conceptKey": "num.100", "payload": { "prompt": "hundred", "accepted": ["sto"] } },
     {
       "type": "match_pairs",
       "points": 20,
@@ -67,7 +67,7 @@
           { "a": "siedemdziesiąt", "b": "seventy" },
           { "a": "osiemdziesiąt", "b": "eighty" },
           { "a": "dziewięćdziesiąt", "b": "ninety" },
-          { "a": "sto", "b": "a hundred" },
+          { "a": "sto", "b": "hundred" },
           { "a": "dwadzieścia jeden", "b": "twenty-one" }
         ]
       }
@@ -84,14 +84,14 @@
           { "a": "sześćdziesiąt", "b": "sixty" },
           { "a": "osiemdziesiąt", "b": "eighty" },
           { "a": "dziewięćdziesiąt", "b": "ninety" },
-          { "a": "sto", "b": "a hundred" }
+          { "a": "sto", "b": "hundred" }
         ]
       }
     },
-    { "type": "listening", "conceptKey": "num.21", "points": 15, "payload": { "speak": "twenty-one", "lang": "en-GB", "accepted": ["twenty-one", "twenty one"] } },
+    { "type": "listening", "conceptKey": "num.21", "points": 15, "payload": { "speak": "twenty-one", "lang": "en-GB", "accepted": ["twenty-one"] } },
     { "type": "listening", "conceptKey": "num.50", "points": 15, "payload": { "speak": "fifty", "lang": "en-GB", "accepted": ["fifty"] } },
     { "type": "listening", "conceptKey": "num.70", "points": 15, "payload": { "speak": "seventy", "lang": "en-GB", "accepted": ["seventy"] } },
-    { "type": "listening", "conceptKey": "num.100", "points": 15, "payload": { "speak": "a hundred", "lang": "en-GB", "accepted": ["a hundred", "hundred"] } },
+    { "type": "listening", "conceptKey": "num.100", "points": 15, "payload": { "speak": "hundred", "lang": "en-GB", "accepted": ["hundred", "a hundred"] } },
     {
       "type": "fill_blank_choice",
       "conceptKey": "num.40",
@@ -201,8 +201,8 @@
       "type": "image_choice",
       "conceptKey": "num.100",
       "payload": {
-        "prompt": "a hundred",
-        "speak": "a hundred",
+        "prompt": "hundred",
+        "speak": "hundred",
         "lang": "en-GB",
         "options": ["2026/liczba-100.svg", "2026/liczba-10.svg", "2026/liczba-90.svg", "2026/liczba-1.svg"],
         "answer": "2026/liczba-100.svg"

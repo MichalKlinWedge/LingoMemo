@@ -25,8 +25,7 @@
     { "key": "colour.red", "image": "2026/kolor-red.svg", "tags": ["🔴"], "terms": { "pl": [{ "text": "czerwony", "pos": "adjective" }], "en": [{ "text": "red", "pos": "adjective" }] } },
     { "key": "colour.white", "image": "2026/kolor-white.svg", "tags": ["⚪"], "terms": { "pl": [{ "text": "biały", "pos": "adjective" }], "en": [{ "text": "white", "pos": "adjective" }] } },
     { "key": "colour.yellow", "image": "2026/kolor-yellow.svg", "tags": ["🟡"], "terms": { "pl": [{ "text": "żółty", "pos": "adjective" }], "en": [{ "text": "yellow", "pos": "adjective" }] } },
-    { "key": "ask.favourite-colour", "tags": ["❓"], "terms": { "pl": [{ "text": "Jaki jest twój ulubiony kolor?", "pos": "phrase" }], "en": [{ "text": "What's your favourite colour?", "pos": "phrase" }] } },
-    { "key": "say.favourite-colour", "tags": ["💜"], "terms": { "pl": [{ "text": "Fioletowy.", "pos": "phrase" }], "en": [{ "text": "It's purple.", "pos": "phrase" }] } }
+    { "key": "ask.favourite-colour", "tags": ["🎨"], "terms": { "pl": [{ "text": "kolor", "pos": "noun" }], "en": [{ "text": "colour", "pos": "noun" }] } }
   ],
   "exercises": [
     { "type": "translate_ab", "conceptKey": "colour.black", "payload": { "prompt": "czarny", "accepted": ["black"] } },
@@ -40,29 +39,13 @@
     { "type": "translate_ab", "conceptKey": "colour.red", "payload": { "prompt": "czerwony", "accepted": ["red"] } },
     { "type": "translate_ab", "conceptKey": "colour.white", "payload": { "prompt": "biały", "accepted": ["white"] } },
     { "type": "translate_ab", "conceptKey": "colour.yellow", "payload": { "prompt": "żółty", "accepted": ["yellow"] } },
+    { "type": "translate_ab", "conceptKey": "ask.favourite-colour", "payload": { "prompt": "kolor", "accepted": ["colour", "color"] } },
+    { "type": "translate_ba", "conceptKey": "ask.favourite-colour", "payload": { "prompt": "colour", "accepted": ["kolor"] } },
     { "type": "translate_ba", "conceptKey": "colour.brown", "payload": { "prompt": "brown", "accepted": ["brązowy"] } },
     { "type": "translate_ba", "conceptKey": "colour.grey", "payload": { "prompt": "grey", "accepted": ["szary"] } },
     { "type": "translate_ba", "conceptKey": "colour.purple", "payload": { "prompt": "purple", "accepted": ["fioletowy"] } },
     { "type": "translate_ba", "conceptKey": "colour.pink", "payload": { "prompt": "pink", "accepted": ["różowy"] } },
     { "type": "translate_ba", "conceptKey": "colour.white", "payload": { "prompt": "white", "accepted": ["biały"] } },
-    {
-      "type": "translate_ab",
-      "conceptKey": "ask.favourite-colour",
-      "payload": {
-        "prompt": "Jaki jest twój ulubiony kolor?",
-        "accepted": ["What's your favourite colour?", "Whats your favourite colour?", "What's your favorite color?"],
-        "options": ["What's your favourite colour?", "What's your name?", "How do you spell that?", "It's purple."]
-      }
-    },
-    {
-      "type": "translate_ab",
-      "conceptKey": "say.favourite-colour",
-      "payload": {
-        "prompt": "Fioletowy.",
-        "accepted": ["It's purple.", "Its purple.", "It is purple."],
-        "options": ["It's purple.", "It's pink.", "It's brown.", "It's grey."]
-      }
-    },
     {
       "type": "match_pairs",
       "points": 20,
@@ -224,8 +207,7 @@
         "pairs": [
           { "a": "czerwony", "b": "red" },
           { "a": "biały", "b": "white" },
-          { "a": "Jaki jest twój ulubiony kolor?", "b": "What's your favourite colour?" },
-          { "a": "Fioletowy.", "b": "It's purple." }
+          { "a": "kolor", "b": "colour" }
         ]
       }
     },
@@ -283,6 +265,21 @@
         "options": ["2026/kolor-green.svg", "2026/kolor-blue.svg", "2026/kolor-yellow.svg", "2026/kolor-grey.svg"],
         "answer": "2026/kolor-green.svg"
       }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "ask.favourite-colour",
+      "payload": { "sentence": "What's your favourite {{blank}}?", "options": ["colour", "red", "grey", "white"], "answer": "colour", "translation": "Jaki jest twój ulubiony kolor?" }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "colour.white",
+      "payload": { "sentence": "The snow is {{blank}}.", "options": ["white", "black", "brown", "red"], "answer": "white", "translation": "Śnieg jest biały." }
+    },
+    {
+      "type": "fill_blank_choice",
+      "conceptKey": "colour.brown",
+      "payload": { "sentence": "The bear is {{blank}}.", "options": ["brown", "green", "purple", "pink"], "answer": "brown", "translation": "Niedźwiedź jest brązowy." }
     }
   ]
 }
